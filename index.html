@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilal İnşaat Gayrimenkul | Esenyurt, İstanbul</title>
+<meta name="description" content="Hilal İnşaat Gayrimenkul: Esenyurt merkezli konut projeleri, satılık ve kiralık daireler, yatırım danışmanlığı. Güvenli, estetik ve fonksiyonel yaşam alanları.">
+<meta property="og:title" content="Hilal İnşaat Gayrimenkul">
+<meta property="og:description" content="Daha güvenli yapılar için stratejik çözümler. Esenyurt, İstanbul.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&q=80&auto=format&fit=crop">
+<meta name="theme-color" content="#14130F">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314130F'/%3E%3Cpath d='M38 12a20 20 0 1 0 14 34A16 16 0 1 1 38 12z' fill='%23C9A56A'/%3E%3Crect x='30' y='24' width='5' height='22' fill='%23F3F0EA'/%3E%3Crect x='38' y='18' width='5' height='28' fill='%23F3F0EA'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+  :root{
+    --ink:#14130F; --ink-2:#1E1C17; --ink-3:#2A2720;
+    --stone:#F4F1EB; --stone-2:#EAE5DB; --paper:#FBFAF7;
+    --muted:#6A655B; --muted-dark:#A39D91;
+    --line:rgba(20,19,15,.12); --line-dark:rgba(244,241,235,.14);
+    --brass:#C9A56A; --brass-ink:#8A6A38;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --max:1280px; --pad:clamp(16px,4vw,48px);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:24px;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 0}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4{margin:0;font-weight:600;text-wrap:balance;letter-spacing:-.02em}
+  p{margin:0;text-wrap:pretty}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .skip{position:absolute;left:16px;top:-64px;z-index:100;background:var(--brass);color:var(--ink);padding:12px 16px;font-weight:600;transition:top .3s var(--ease)}
+  .skip:focus{top:16px}
+  :focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+
+  /* preview ribbon */
+  .ribbon{background:var(--brass);color:var(--ink);font-size:12px;line-height:16px;font-weight:600;text-align:center;padding:8px 16px}
+
+  /* eyebrow */
+  .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:14px;line-height:20px;font-weight:600;color:var(--brass-ink)}
+  .eyebrow::before{content:"";width:24px;height:1px;background:currentColor}
+  .dark .eyebrow{color:var(--brass)}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;font-size:16px;line-height:24px;font-weight:600;border:1px solid transparent;border-radius:2px;transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+  .btn:active{transform:translateY(1px)}
+  .btn i{font-size:18px;transition:transform .3s var(--ease)}
+  .btn:hover i.ph-arrow-right,.btn:hover i.ph-arrow-up-right{transform:translateX(4px)}
+  .btn-brass{background:var(--brass);color:var(--ink)}
+  .btn-brass:hover{background:#D8B87F}
+  .btn-ghost-light{border-color:rgba(244,241,235,.4);color:var(--stone)}
+  .btn-ghost-light:hover{background:rgba(244,241,235,.1);border-color:var(--stone)}
+  .btn-ink{background:var(--ink);color:var(--stone)}
+  .btn-ink:hover{background:var(--ink-3)}
+  .btn-ghost{border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .link{display:inline-flex;align-items:center;gap:8px;font-weight:600;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:2px;transition:background-size .5s var(--ease)}
+  .link:hover{background-size:100% 1px}
+
+  /* ---------- NAV ---------- */
+  .nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;width:min(calc(100% - 32px),1180px);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 16px;background:rgba(20,19,15,.62);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border:1px solid var(--line-dark);border-radius:4px;color:var(--stone);transition:top .5s var(--ease),background-color .3s var(--ease)}
+  .nav.scrolled{background:rgba(20,19,15,.86)}
+  body.has-ribbon .nav{top:48px}
+  body.has-ribbon .nav.scrolled{top:16px}
+  .brand{display:flex;align-items:center;gap:12px;min-height:44px}
+  .brand svg{width:36px;height:36px;flex:none}
+  .brand-text{display:flex;flex-direction:column;line-height:1}
+  .brand-text b{font-size:16px;font-weight:700;letter-spacing:.06em}
+  .brand-text span{font-size:10px;font-weight:600;letter-spacing:.22em;color:var(--brass);margin-top:4px}
+  .nav-links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+  .nav-links a{display:flex;align-items:center;min-height:44px;padding:0 12px;font-size:14px;line-height:20px;font-weight:500;color:rgba(244,241,235,.78);transition:color .3s var(--ease)}
+  .nav-links a:hover,.nav-links a[aria-current="true"]{color:var(--stone)}
+  .nav-right{display:flex;align-items:center;gap:8px}
+  .lang{display:flex;border:1px solid var(--line-dark);border-radius:2px;overflow:hidden}
+  .lang button{background:none;border:0;min-width:44px;min-height:40px;font-size:12px;font-weight:600;letter-spacing:.08em;color:rgba(244,241,235,.6);transition:color .3s var(--ease),background-color .3s var(--ease)}
+  .lang button[aria-pressed="true"]{background:var(--stone);color:var(--ink)}
+  .nav .btn{min-height:44px;padding:8px 16px;font-size:14px}
+  .menu-btn{display:none;width:44px;height:44px;background:none;border:1px solid var(--line-dark);border-radius:2px;position:relative}
+  .menu-btn span{position:absolute;left:12px;right:12px;height:1.5px;background:var(--stone);transition:transform .5s var(--ease),opacity .3s var(--ease)}
+  .menu-btn span:nth-child(1){top:16px}.menu-btn span:nth-child(2){top:21px}.menu-btn span:nth-child(3){top:26px}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+  .mobile-menu{position:fixed;inset:0;z-index:45;background:rgba(20,19,15,.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);color:var(--stone);display:flex;flex-direction:column;justify-content:center;padding:96px 24px 40px;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s}
+  .mobile-menu.open{opacity:1;visibility:visible}
+  .mobile-menu a{display:block;font-size:36px;line-height:48px;font-weight:600;letter-spacing:-.02em;padding:4px 0;opacity:0;transform:translateY(24px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+  .mobile-menu.open a{opacity:1;transform:none}
+  .mobile-menu .m-foot{margin-top:40px;display:grid;gap:12px}
+  .mobile-menu .m-foot .btn{width:100%;font-size:16px;opacity:1;transform:none;line-height:24px}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:var(--stone);background:var(--ink);overflow:hidden;isolation:isolate}
+  .hero-media{position:absolute;inset:0;z-index:-2}
+  .hero-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:heroIn 2.4s var(--ease) forwards}
+  @keyframes heroIn{to{transform:scale(1)}}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(14,13,10,.52)}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;z-index:-1;background:linear-gradient(to top,rgba(14,13,10,.85),rgba(14,13,10,0))}
+  .hero-inner{padding-top:160px;padding-bottom:48px;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:end}
+  .hero h1{font-size:clamp(40px,6.4vw,84px);line-height:1.02;font-weight:600;letter-spacing:-.035em;max-width:14ch}
+  .hero h1 em{font-style:normal;color:var(--brass)}
+  .hero-sub{margin-top:24px;max-width:560px;font-size:18px;line-height:28px;color:rgba(244,241,235,.82)}
+  .hero-cta{margin-top:40px;display:flex;gap:12px;flex-wrap:wrap}
+  .hero-card{width:300px;background:rgba(20,19,15,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line-dark);padding:24px;border-radius:2px}
+  .hero-card .stars{display:flex;gap:2px;color:var(--brass);font-size:16px}
+  .hero-card .score{display:flex;align-items:baseline;gap:8px;margin-top:12px}
+  .hero-card .score b{font-size:40px;line-height:40px;font-weight:600;letter-spacing:-.02em}
+  .hero-card .score span{font-size:14px;color:rgba(244,241,235,.7)}
+  .hero-card p{margin-top:12px;font-size:14px;line-height:20px;color:rgba(244,241,235,.78)}
+  .hero-card hr{border:0;border-top:1px solid var(--line-dark);margin:16px 0}
+  .hero-card .loc{display:flex;gap:8px;font-size:14px;line-height:20px;color:rgba(244,241,235,.86)}
+  .hero-card .loc i{color:var(--brass);font-size:18px;flex:none}
+  .hero-strip{border-top:1px solid var(--line-dark)}
+  .hero-strip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+  .hero-strip li{display:flex;align-items:center;gap:12px;padding:20px 0;font-size:14px;line-height:20px;font-weight:500;color:rgba(244,241,235,.86)}
+  .hero-strip li+li{padding-left:24px;border-left:1px solid var(--line-dark)}
+  .hero-strip i{font-size:22px;color:var(--brass)}
+  .hero-in{opacity:0;transform:translateY(24px);animation:rise .9s var(--ease) forwards}
+  .d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  /* ---------- SECTION BASE ---------- */
+  section{scroll-margin-top:80px}
+  .sec{padding:clamp(80px,10vw,128px) 0}
+  .sec-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:64px}
+  .sec-head h2{font-size:clamp(32px,4vw,48px);line-height:1.08;margin-top:16px}
+  .sec-head p{color:var(--muted);font-size:18px;line-height:28px;max-width:520px;justify-self:end}
+  .dark{background:var(--ink);color:var(--stone)}
+  .dark .sec-head p{color:var(--muted-dark)}
+
+  /* ---------- MANIFESTO (word reveal) ---------- */
+  .manifesto{background:var(--stone)}
+  .manifesto .wrap{display:grid;grid-template-columns:240px 1fr;gap:48px}
+  .manifesto-text{font-size:clamp(28px,3.6vw,48px);line-height:1.18;font-weight:600;letter-spacing:-.025em;max-width:22ch;max-width:none}
+  .manifesto-text .w{color:rgba(20,19,15,.22);transition:color .6s var(--ease)}
+  .manifesto-text .w.on{color:var(--ink)}
+  .manifesto-text .w.hl.on{color:var(--brass-ink)}
+  .manifesto-foot{margin-top:48px;display:flex;gap:48px;flex-wrap:wrap;color:var(--muted);font-size:14px;line-height:20px}
+  .manifesto-foot b{display:block;color:var(--ink);font-size:16px;line-height:24px;font-weight:600;margin-bottom:4px}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+  .svc{position:relative;padding:32px 24px 32px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;min-height:340px}
+  .svc+.svc{padding-left:24px;border-left:1px solid var(--line)}
+  .svc .num{font-size:12px;line-height:16px;font-weight:600;color:var(--muted);letter-spacing:.08em}
+  .svc i.ic{font-size:40px;color:var(--brass-ink);margin-top:40px;transition:transform .5s var(--ease)}
+  .svc:hover i.ic{transform:translateY(-4px)}
+  .svc h3{font-size:24px;line-height:32px;margin-top:24px}
+  .svc p{margin-top:12px;color:var(--muted);font-size:15px;line-height:24px}
+  .svc .link{margin-top:auto;padding-top:24px;font-size:14px;align-self:flex-start;background-position:0 calc(100% - 0px)}
+
+  /* ---------- PROJECTS ---------- */
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .filters button{min-height:44px;padding:8px 16px;border:1px solid var(--line-dark);background:none;border-radius:2px;font-size:14px;font-weight:600;color:rgba(244,241,235,.72);transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+  .filters button:hover{color:var(--stone);border-color:rgba(244,241,235,.4)}
+  .filters button[aria-pressed="true"]{background:var(--stone);color:var(--ink);border-color:var(--stone)}
+  .proj-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px;flex-wrap:wrap}
+  .proj-head h2{font-size:clamp(32px,4vw,48px);line-height:1.08;margin-top:16px}
+  .proj-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+  .proj{grid-column:span 4;display:flex;flex-direction:column;transition:transform .5s var(--ease)}
+
+  .proj.hide{display:none}
+  .proj-img{position:relative;display:block;width:100%;overflow:hidden;aspect-ratio:4/5;background:var(--ink-3);border-radius:2px}
+  .proj.feature .proj-img{aspect-ratio:auto;height:100%;min-height:420px}
+  .proj-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+  .proj:hover .proj-img img{transform:scale(1.03)}
+  .chip{position:absolute;top:16px;left:16px;display:inline-flex;align-items:center;gap:8px;padding:4px 12px;font-size:12px;line-height:16px;font-weight:600;background:rgba(20,19,15,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--stone);border-radius:2px}
+  .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brass)}
+  .chip.green::before{background:#7FB37A}
+  .chip.blue::before{background:#8FB2D6}
+  .proj-body{padding-top:20px;display:flex;justify-content:space-between;gap:16px;align-items:start}
+  .proj-body h3{font-size:20px;line-height:28px}
+  .proj-body .meta{margin-top:4px;font-size:14px;line-height:20px;color:var(--muted-dark)}
+  .proj-body .go{width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid var(--line-dark);border-radius:2px;transition:background-color .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
+  .proj:hover .go{background:var(--brass);color:var(--ink);border-color:var(--brass)}
+  .proj-specs{display:flex;gap:24px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line-dark);font-size:13px;line-height:20px;color:var(--muted-dark)}
+  .proj-specs b{display:block;color:var(--stone);font-size:14px;font-weight:600}
+  .proj-feature-wrap{grid-column:span 8;display:grid;grid-template-rows:1fr auto}
+
+  /* ---------- PRINCIPLES ---------- */
+  .principles .wrap{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+  .pr-media{position:sticky;top:96px;aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:var(--stone-2)}
+  .pr-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease),transform 1.2s var(--ease);transform:scale(1.04)}
+  .pr-media img.on{opacity:1;transform:none}
+  .pr-list{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line)}
+  .pr-item{border-bottom:1px solid var(--line)}
+  .pr-item button{width:100%;display:grid;grid-template-columns:48px 1fr 24px;gap:16px;align-items:center;text-align:left;background:none;border:0;padding:24px 0;min-height:44px}
+  .pr-item .n{font-size:14px;font-weight:600;color:var(--muted)}
+  .pr-item h3{font-size:24px;line-height:32px;transition:color .3s var(--ease)}
+  .pr-item .pm{font-size:20px;color:var(--muted);transition:transform .5s var(--ease)}
+  .pr-item[data-open="true"] .pm{transform:rotate(45deg);color:var(--brass-ink)}
+  .pr-item[data-open="true"] h3,.pr-item[data-open="true"] .n{color:var(--brass-ink)}
+  .pr-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+  .pr-item[data-open="true"] .pr-panel{grid-template-rows:1fr}
+  .pr-panel>div{overflow:hidden}
+  .pr-panel p{padding:0 0 24px 64px;color:var(--muted);max-width:560px}
+
+  /* ---------- PROCESS ---------- */
+  .process{background:var(--stone)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
+  .step{background:var(--paper);border:1px solid var(--line);padding:32px;border-radius:2px;display:flex;flex-direction:column;min-height:300px;transition:transform .5s var(--ease)}
+  .step:hover{transform:translateY(-2px)}
+  .step-top{display:flex;justify-content:space-between;align-items:center}
+  .step-top span{font-size:48px;line-height:48px;font-weight:600;letter-spacing:-.03em;color:var(--brass-ink)}
+  .step-top i{font-size:28px;color:var(--muted)}
+  .step h3{font-size:24px;line-height:32px;padding-top:64px}
+  .step p{margin-top:12px;color:var(--muted)}
+
+  /* ---------- RESPONSIBILITY ---------- */
+  .resp{position:relative;color:var(--stone);background:var(--ink);overflow:hidden;isolation:isolate}
+  .resp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .resp::before{content:"";position:absolute;inset:0;background:rgba(14,13,10,.62);z-index:-1}
+  .resp .wrap{padding-top:clamp(96px,12vw,160px);padding-bottom:clamp(96px,12vw,160px);display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end}
+  .resp h2{font-size:clamp(32px,4.4vw,56px);line-height:1.06;margin-top:16px}
+  .resp p{color:rgba(244,241,235,.82);font-size:18px;line-height:28px}
+  .resp-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:32px}
+  .resp-tags>span{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--line-dark);font-size:14px;font-weight:500;border-radius:2px;background:rgba(20,19,15,.35)}
+  .resp-tags i{color:var(--brass);font-size:18px}
+
+  /* ---------- REVIEWS ---------- */
+  .reviews-grid{display:grid;grid-template-columns:4fr 8fr;gap:64px;align-items:start}
+  .rating-box{border:1px solid var(--line);padding:32px;border-radius:2px;background:var(--paper)}
+  .rating-box .big{font-size:80px;line-height:80px;font-weight:600;letter-spacing:-.04em}
+  .rating-box .stars{display:flex;gap:4px;color:var(--brass-ink);font-size:20px;margin-top:16px}
+  .rating-box p{margin-top:12px;color:var(--muted);font-size:14px;line-height:20px}
+  .rating-box .link{margin-top:24px;font-size:14px}
+  .quotes{display:grid;gap:24px}
+  .quote{border-top:1px solid var(--line);padding-top:32px}
+  .quote blockquote{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.3;font-weight:500;letter-spacing:-.015em}
+  .quote figcaption{margin-top:20px;display:flex;align-items:center;gap:12px;font-size:14px;line-height:20px;color:var(--muted)}
+  .quote figcaption .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--brass);font-weight:600;font-size:14px}
+  .quote figcaption b{display:block;color:var(--ink);font-weight:600}
+
+  /* ---------- FAQ ---------- */
+  .faq{background:var(--stone)}
+  .faq .wrap{display:grid;grid-template-columns:5fr 7fr;gap:64px}
+  .faq h2{font-size:clamp(32px,4vw,48px);line-height:1.08;margin-top:16px}
+  .faq-intro{margin-top:16px;color:var(--muted);max-width:400px}
+  .faq-intro+.btn{margin-top:32px}
+  details{border-bottom:1px solid var(--line)}
+  details:first-of-type{border-top:1px solid var(--line)}
+  summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font-size:18px;line-height:28px;font-weight:600;cursor:pointer;min-height:44px}
+  summary::-webkit-details-marker{display:none}
+  summary i{font-size:20px;color:var(--muted);flex:none;transition:transform .5s var(--ease)}
+  details[open] summary i{transform:rotate(45deg);color:var(--brass-ink)}
+  details p{padding:0 48px 24px 0;color:var(--muted)}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .contact-info{display:flex;flex-direction:column}
+  .contact-info h2{font-size:clamp(36px,4.6vw,60px);line-height:1.04;margin-top:16px}
+  .contact-list{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line-dark)}
+  .contact-list li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--line-dark)}
+  .contact-list i{font-size:22px;color:var(--brass);margin-top:2px}
+  .contact-list small{display:block;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.06em;color:var(--muted-dark);margin-bottom:4px}
+  .contact-list a,.contact-list span{font-size:16px;line-height:24px;font-weight:500}
+  .contact-list a:hover{color:var(--brass)}
+  .map{position:relative;display:block;margin-top:24px;flex:1;min-height:260px;border-radius:2px;overflow:hidden;border:1px solid var(--line-dark)}
+  .map svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s var(--ease)}
+  .map:hover svg{transform:scale(1.03)}
+  .map-cta{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px;background:rgba(20,19,15,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line-dark);border-radius:2px}
+  .map-cta b{display:block;font-weight:600}
+  .map-cta>span:first-child>span{font-size:14px;line-height:20px;color:var(--muted-dark)}
+  .map-cta .btn{min-height:44px;padding:8px 16px;font-size:14px}
+  .wa-go{display:none;margin-top:12px}
+  .wa-go.show{display:flex}
+  .form{background:var(--ink-2);border:1px solid var(--line-dark);padding:clamp(24px,3vw,40px);border-radius:2px}
+  .form h3{font-size:24px;line-height:32px}
+  .form > p{margin-top:8px;color:var(--muted-dark);font-size:14px;line-height:20px}
+  .field{margin-top:24px}
+  .field label{display:block;font-size:14px;line-height:20px;font-weight:600;margin-bottom:8px}
+  .field input,.field select,.field textarea{width:100%;min-height:48px;padding:12px 16px;font:inherit;font-size:16px;color:var(--stone);background:var(--ink);border:1px solid var(--line-dark);border-radius:2px;transition:border-color .3s var(--ease)}
+  .field textarea{min-height:120px;resize:vertical}
+  .field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23A39D91' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+  .field input:hover,.field select:hover,.field textarea:hover{border-color:rgba(244,241,235,.3)}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brass)}
+  .field .err{display:none;margin-top:8px;font-size:13px;line-height:20px;color:#E9A38F}
+  .field.invalid input,.field.invalid select{border-color:#E9A38F}
+  .field.invalid .err{display:block}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .form .btn{width:100%;margin-top:32px}
+  .form-note{margin-top:16px;font-size:12px;line-height:16px;color:var(--muted-dark);text-align:center}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:var(--stone);border-top:1px solid var(--line-dark)}
+  .foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding:64px 0 48px}
+  .foot-top p{margin-top:16px;color:var(--muted-dark);font-size:14px;line-height:20px;max-width:320px}
+  .foot-top h4{font-size:12px;line-height:16px;letter-spacing:.08em;color:var(--muted-dark);font-weight:600;margin-bottom:16px}
+  .foot-top ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .foot-top ul a{display:inline-flex;min-height:32px;align-items:center;font-size:14px;color:rgba(244,241,235,.82);transition:color .3s var(--ease)}
+  .foot-top ul a:hover{color:var(--brass)}
+  .foot-word{font-size:clamp(56px,13vw,184px);line-height:.9;font-weight:700;letter-spacing:-.05em;color:var(--ink-3);white-space:nowrap;overflow:hidden;user-select:none;padding-bottom:16px}
+  .foot-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 0;border-top:1px solid var(--line-dark);font-size:13px;line-height:20px;color:var(--muted-dark)}
+
+  /* sticky mobile bar */
+  .mbar{display:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1100px){
+    .nav-links{display:none}
+    .menu-btn{display:block}
+    .nav .btn-call{display:none}
+    .services-grid{grid-template-columns:1fr 1fr}
+    .svc:nth-child(3){padding-left:0;border-left:0}
+    .proj{grid-column:span 6}
+    .proj-feature-wrap{grid-column:span 12}
+    .proj.feature .proj-img{min-height:360px}
+  }
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr}
+    .hero-card{width:100%;max-width:420px}
+    .hero-strip ul{grid-template-columns:1fr 1fr}
+    .hero-strip li:nth-child(3){padding-left:0;border-left:0}
+    .hero-strip li:nth-child(n+3){border-top:1px solid var(--line-dark)}
+    .sec-head,.manifesto .wrap,.principles .wrap,.resp .wrap,.reviews-grid,.faq .wrap,.contact-grid{grid-template-columns:1fr}
+    .sec-head{gap:16px;margin-bottom:48px}
+    .sec-head p{justify-self:start}
+    .manifesto .wrap{gap:24px}
+    .pr-media{position:relative;top:0;aspect-ratio:16/10}
+    .steps{grid-template-columns:1fr}
+    .step{min-height:0}
+    .step h3{padding-top:32px}
+    .reviews-grid,.faq .wrap{gap:40px}
+    .foot-top{grid-template-columns:1fr 1fr}
+    .foot-top>div:first-child{grid-column:1/-1}
+  }
+  @media (max-width:640px){
+    body{padding-bottom:72px}
+    .lang{display:none}
+    .nav .btn-brass{display:none}
+    .hero-inner{padding-top:128px;gap:32px}
+    .hero-sub{font-size:16px;line-height:24px}
+    .hero-cta .btn{width:100%}
+    .hero-card{display:none}
+    .hero-strip li{padding:16px 0;font-size:13px}
+    .hero-strip li+li{padding-left:16px}
+    .hero-strip li:nth-child(3){padding-left:0}
+    .services-grid{grid-template-columns:1fr}
+    .svc,.svc+.svc{padding:32px 0;border-left:0;min-height:0}
+    .svc i.ic{margin-top:24px}
+    .proj,.proj-feature-wrap{grid-column:span 12}
+    .proj.feature .proj-img{min-height:0;height:auto;aspect-ratio:4/5}
+    .pr-panel p{padding-left:0}
+    .pr-item button{grid-template-columns:36px 1fr 24px}
+    .pr-item h3{font-size:20px;line-height:28px}
+    .row2{grid-template-columns:1fr}
+    details p{padding-right:0}
+    .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(20,19,15,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line-dark)}
+    .mbar .btn{min-height:48px;padding:8px 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.2s!important;scroll-behavior:auto!important}
+    .hero-in{opacity:1;transform:none}
+    .hero-media img{transform:none}
+    .manifesto-text .w{color:var(--ink)}
+    .manifesto-text .w.hl{color:var(--brass-ink)}
+  }
+</style>
+</head>
+<body class="has-ribbon">
+<a class="skip" href="#main" data-en="Skip to content">İçeriğe geç</a>
+<div class="ribbon" role="note" data-en="Design preview: project images and details are placeholders until final content is supplied.">Tasarım önizlemesi: proje görselleri ve bilgileri, nihai içerik gelene kadar temsilidir.</div>
+
+<!-- NAV -->
+<header>
+  <nav class="nav" aria-label="Ana menü">
+    <a href="#top" class="brand" aria-label="Hilal İnşaat ana sayfa">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M38 10a22 22 0 1 0 16 37A18 18 0 1 1 38 10z" fill="#C9A56A"/><rect x="28" y="26" width="5" height="22" fill="#F4F1EB"/><rect x="36" y="18" width="5" height="30" fill="#F4F1EB"/><rect x="44" y="30" width="5" height="18" fill="#F4F1EB" opacity=".55"/></svg>
+      <span class="brand-text"><b>HİLAL İNŞAAT</b><span data-en="REAL ESTATE">GAYRİMENKUL</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#projeler" data-en="Projects">Projeler</a></li>
+      <li><a href="#hizmetler" data-en="Services">Hizmetler</a></li>
+      <li><a href="#ilkeler" data-en="Approach">Yaklaşımımız</a></li>
+      <li><a href="#hakkimizda" data-en="About">Hakkımızda</a></li>
+      <li><a href="#sss" data-en="FAQ">SSS</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Dil seçimi">
+        <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-brass" href="#iletisim"><span data-en="Book a visit">Randevu alın</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Menüyü aç"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mmenu" aria-hidden="true">
+  <a href="#projeler" data-en="Projects">Projeler</a>
+  <a href="#hizmetler" data-en="Services">Hizmetler</a>
+  <a href="#ilkeler" data-en="Approach">Yaklaşımımız</a>
+  <a href="#hakkimizda" data-en="About">Hakkımızda</a>
+  <a href="#sss" data-en="FAQ">SSS</a>
+  <a href="#iletisim" data-en="Contact">İletişim</a>
+  <div class="m-foot">
+    <div class="lang" role="group" aria-label="Dil seçimi" style="display:flex;align-self:start">
+      <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-media"><img src="img/1545324418-cc1a3fa10c00.jpg" alt="Modern konut bloklarının cepheleri" fetchpriority="high"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow hero-in" data-en="Construction and real estate · Esenyurt, Istanbul">İnşaat ve gayrimenkul · Esenyurt, İstanbul</span>
+      <h1 id="hero-title" class="hero-in d1" style="margin-top:24px" data-en="Strategic solutions for <em>safer</em> buildings.">Daha <em>güvenli</em> yapılar için stratejik çözümler.</h1>
+      <p class="hero-sub hero-in d2" data-en="We build homes that think about tomorrow as much as today. Buy, rent or invest with a team that knows Esenyurt street by street.">Bugünü olduğu kadar yarını da düşünen yaşam alanları kuruyoruz. Esenyurt'u sokak sokak bilen bir ekiple satın alın, kiralayın ya da yatırım yapın.</p>
+      <div class="hero-cta hero-in d3">
+        <a class="btn btn-brass" href="#projeler"><span data-en="View our projects">Projeleri inceleyin</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        <a class="btn btn-ghost-light" href="tel:+905360224634"><i class="ph ph-phone" aria-hidden="true"></i><span>0536 022 46 34</span></a>
+      </div>
+    </div>
+    <aside class="hero-card hero-in d4" aria-label="Google değerlendirmesi">
+      <div class="stars" aria-hidden="true"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+      <div class="score"><b>5,0</b><span data-en="on Google">Google puanı</span></div>
+      <p data-en="&ldquo;The one address for investment and residential apartments.&rdquo;">&ldquo;Yatırım ve oturumluk daire için tek adres.&rdquo;</p>
+      <hr>
+      <div class="loc"><i class="ph ph-map-pin" aria-hidden="true"></i><span data-en="Bağlarçeşme, Esenyurt · Open daily from 08:30">Bağlarçeşme, Esenyurt · Her gün 08:30'dan itibaren açık</span></div>
+    </aside>
+  </div>
+  <div class="hero-strip">
+    <div class="wrap">
+      <ul>
+        <li class="hero-in d2"><i class="ph ph-buildings" aria-hidden="true"></i><span data-en="Residential projects">Konut projeleri</span></li>
+        <li class="hero-in d3"><i class="ph ph-key" aria-hidden="true"></i><span data-en="Sales and rentals">Satış ve kiralama</span></li>
+        <li class="hero-in d4"><i class="ph ph-chart-line-up" aria-hidden="true"></i><span data-en="Investment advisory">Yatırım danışmanlığı</span></li>
+        <li class="hero-in d4"><i class="ph ph-shield-check" aria-hidden="true"></i><span data-en="Safe, modern construction">Güvenli, modern yapı</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="sec manifesto" id="hakkimizda" aria-labelledby="about-title">
+  <div class="wrap">
+    <div><span class="eyebrow" id="about-title" data-en="About us">Hakkımızda</span></div>
+    <div>
+      <p class="manifesto-text" data-reveal data-en="We create homes that raise the quality of life, [safe], [aesthetic] and [functional], thought through down to the finest detail.">Yaşam kalitesini yükselten, [güvenli], [estetik] ve [fonksiyonel] olanı birleştiren, en ince ayrıntısına kadar düşünülmüş yaşam alanları kuruyoruz.</p>
+      <div class="manifesto-foot">
+        <div><b data-en="Respect for the environment">Çevreye saygı</b><span data-en="Natural resources used with care.">Doğal kaynakları en iyi şekilde kullanan üretim.</span></div>
+        <div><b data-en="People first">İnsana değer</b><span data-en="Partners who share the same standards.">Aynı ilkeleri paylaşan iş ortakları.</span></div>
+        <div><b data-en="Investing in the future">Geleceğe yatırım</b><span data-en="Education and community at the core.">Eğitim ve topluma karşı sorumluluk.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="hizmetler" aria-labelledby="svc-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow" data-en="What we do">Neler yapıyoruz</span>
+        <h2 id="svc-title" data-en="From the first drawing to the title deed.">İlk çizimden tapu teslimine kadar.</h2>
+      </div>
+      <p data-en="One office for building, buying, renting and investing. You deal with the same team at every stage.">İnşaat, satış, kiralama ve yatırım tek bir ofiste. Her aşamada aynı ekiple çalışırsınız.</p>
+    </div>
+    <div class="services-grid">
+      <article class="svc">
+        <span class="num">01</span>
+        <i class="ph-light ph-crane-tower ic" aria-hidden="true"></i>
+        <h3 data-en="Construction and contracting">İnşaat ve taahhüt</h3>
+        <p data-en="Residential and mixed-use buildings designed with modern structural techniques, ergonomic plans and a clear delivery schedule.">Modern yapı tekniğiyle, ergonomik planlarla ve net bir teslim takvimiyle konut ve karma projeler.</p>
+        <a class="link" href="#projeler"><span data-en="See projects">Projeleri görün</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+      </article>
+      <article class="svc">
+        <span class="num">02</span>
+        <i class="ph-light ph-house-line ic" aria-hidden="true"></i>
+        <h3 data-en="Apartments for sale">Satılık daireler</h3>
+        <p data-en="New-build and ready-to-move apartments in Esenyurt, from 1+1 to 4+1, shown in person by our team.">Esenyurt'ta 1+1'den 4+1'e yeni ve oturuma hazır daireler, ekibimiz tarafından yerinde gösterilir.</p>
+        <a class="link" href="#iletisim"><span data-en="Ask for listings">Portföyü isteyin</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+      </article>
+      <article class="svc">
+        <span class="num">03</span>
+        <i class="ph-light ph-key ic" aria-hidden="true"></i>
+        <h3 data-en="Rentals">Kiralık daireler</h3>
+        <p data-en="Residential and commercial rentals with clear contracts, checked tenants and a single point of contact.">Açık sözleşmeler, güvenilir kiracılar ve tek muhatapla konut ve işyeri kiralama.</p>
+        <a class="link" href="#iletisim"><span data-en="Find a rental">Kiralık arayın</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+      </article>
+      <article class="svc">
+        <span class="num">04</span>
+        <i class="ph-light ph-chart-line-up ic" aria-hidden="true"></i>
+        <h3 data-en="Investment advisory">Yatırım danışmanlığı</h3>
+        <p data-en="Honest advice on location, price and rental return, for first-time buyers and seasoned investors alike.">İlk kez ev alanlar ve deneyimli yatırımcılar için konum, fiyat ve kira getirisi üzerine dürüst danışmanlık.</p>
+        <a class="link" href="#iletisim"><span data-en="Talk to an advisor">Danışmanla görüşün</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec dark" id="projeler" aria-labelledby="proj-title">
+  <div class="wrap">
+    <div class="proj-head">
+      <div>
+        <span class="eyebrow" data-en="Projects">Projeler</span>
+        <h2 id="proj-title" data-en="Homes we have built, and are building.">Kurduğumuz ve kurmaya devam ettiğimiz yaşamlar.</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Projeleri filtrele">
+        <button type="button" aria-pressed="true" data-filter="all" data-en="All">Tümü</button>
+        <button type="button" aria-pressed="false" data-filter="sale" data-en="On sale">Satışta</button>
+        <button type="button" aria-pressed="false" data-filter="build" data-en="In progress">Devam eden</button>
+        <button type="button" aria-pressed="false" data-filter="done" data-en="Completed">Tamamlanan</button>
+      </div>
+    </div>
+
+    <div class="proj-grid">
+      <article class="proj-feature-wrap proj feature" data-status="sale">
+        <a href="#iletisim" class="proj-img" aria-label="Hilal Rezidans Bağlarçeşme hakkında bilgi alın">
+          <img src="img/1460317442991-0ec209397118.jpg" alt="Balkonlu modern apartman cephesi" loading="lazy">
+          <span class="chip" data-en="On sale">Satışta</span>
+        </a>
+        <div>
+          <div class="proj-body">
+            <div><h3>Hilal Rezidans Bağlarçeşme</h3><div class="meta" data-en="Esenyurt · Residential">Esenyurt · Konut</div></div>
+            <a href="#iletisim" class="go" aria-label="Bilgi alın"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+          </div>
+          <div class="proj-specs">
+            <div><b>2+1 · 3+1</b><span data-en="Layouts">Daire tipleri</span></div>
+            <div><b data-en="Ready">Hazır</b><span data-en="Handover">Teslim</span></div>
+            <div><b data-en="Parking">Otopark</b><span data-en="Indoor">Kapalı</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj" data-status="build">
+        <a href="#iletisim" class="proj-img" aria-label="Hilal Park Evleri hakkında bilgi alın">
+          <img src="img/1486406146926-c627a92ad1ab.jpg" alt="Yükselen cam cepheli bina" loading="lazy">
+          <span class="chip blue" data-en="In progress">Devam ediyor</span>
+        </a>
+        <div class="proj-body">
+          <div><h3>Hilal Park Evleri</h3><div class="meta" data-en="Esenyurt · 1+1 to 3+1">Esenyurt · 1+1 – 3+1</div></div>
+          <a href="#iletisim" class="go" aria-label="Bilgi alın"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+      </article>
+
+      <article class="proj" data-status="done">
+        <a href="#iletisim" class="proj-img" aria-label="Hilal Konakları hakkında bilgi alın">
+          <img src="img/1512917774080-9991f1c4c750.jpg" alt="Akşam ışığında modern konut" loading="lazy">
+          <span class="chip green" data-en="Completed">Tamamlandı</span>
+        </a>
+        <div class="proj-body">
+          <div><h3>Hilal Konakları</h3><div class="meta" data-en="Beylikdüzü · Villa">Beylikdüzü · Villa</div></div>
+          <a href="#iletisim" class="go" aria-label="Bilgi alın"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+      </article>
+
+      <article class="proj" data-status="sale">
+        <a href="#iletisim" class="proj-img" aria-label="Hilal Plaza hakkında bilgi alın">
+          <img src="img/1600607687939-ce8a6c25118c.jpg" alt="Aydınlık, modern salon" loading="lazy">
+          <span class="chip" data-en="On sale">Satışta</span>
+        </a>
+        <div class="proj-body">
+          <div><h3>Hilal Plaza</h3><div class="meta" data-en="Esenyurt · Residential and retail">Esenyurt · Konut ve dükkân</div></div>
+          <a href="#iletisim" class="go" aria-label="Bilgi alın"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+      </article>
+
+      <article class="proj" data-status="build">
+        <a href="#iletisim" class="proj-img" aria-label="Hilal Kule hakkında bilgi alın">
+          <img src="img/1541888946425-d81bb19240f5.jpg" alt="İnşaat halindeki betonarme bina" loading="lazy">
+          <span class="chip blue" data-en="In progress">Devam ediyor</span>
+        </a>
+        <div class="proj-body">
+          <div><h3>Hilal Kule</h3><div class="meta" data-en="Esenyurt · Residential tower">Esenyurt · Konut kulesi</div></div>
+          <a href="#iletisim" class="go" aria-label="Bilgi alın"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="sec principles" id="ilkeler" aria-labelledby="pr-title">
+  <div class="wrap">
+    <div class="pr-media" aria-hidden="true">
+      <img class="on" src="img/1522708323590-d24dbb6b0267.jpg" alt="">
+      <img src="img/1518780664697-55e3ad937233.jpg" alt="">
+      <img src="img/1600566753190-17f0baa2a6c3.jpg" alt="">
+      <img src="img/1503387762-592deb58ef4e.jpg" alt="">
+      <img src="img/1600047509807-ba8f99d2cdde.jpg" alt="">
+    </div>
+    <div>
+      <span class="eyebrow" data-en="Our approach">Yaklaşımımız</span>
+      <h2 id="pr-title" style="font-size:clamp(32px,4vw,48px);line-height:1.08;margin-top:16px" data-en="Five principles behind every building.">Her yapının arkasındaki beş ilke.</h2>
+      <ul class="pr-list">
+        <li class="pr-item" data-open="true">
+          <button type="button" aria-expanded="true" aria-controls="pr1"><span class="n">01</span><h3 data-en="High quality of life">Yüksek yaşam kalitesi</h3><i class="ph ph-plus pm" aria-hidden="true"></i></button>
+          <div class="pr-panel" id="pr1"><div><p data-en="Bright rooms, sensible layouts and shared spaces that make a building a place people want to come home to.">Aydınlık odalar, mantıklı planlar ve ortak alanlarla insanların eve dönmek istediği binalar.</p></div></div>
+        </li>
+        <li class="pr-item" data-open="false">
+          <button type="button" aria-expanded="false" aria-controls="pr2"><span class="n">02</span><h3 data-en="Environmental awareness">Çevre duyarlılığı</h3><i class="ph ph-plus pm" aria-hidden="true"></i></button>
+          <div class="pr-panel" id="pr2"><div><p data-en="We use natural resources carefully and expect the companies we work with to do the same.">Doğal kaynakları özenle kullanıyor, birlikte çalıştığımız firmalardan da aynı özeni bekliyoruz.</p></div></div>
+        </li>
+        <li class="pr-item" data-open="false">
+          <button type="button" aria-expanded="false" aria-controls="pr3"><span class="n">03</span><h3 data-en="Ergonomic, functional and aesthetic design">Ergonomik, fonksiyonel ve estetik tasarım</h3><i class="ph ph-plus pm" aria-hidden="true"></i></button>
+          <div class="pr-panel" id="pr3"><div><p data-en="Every square metre has a purpose. Good looks never come at the cost of daily comfort.">Her metrekarenin bir amacı var. Güzel görünüm, günlük konfordan asla ödün vermez.</p></div></div>
+        </li>
+        <li class="pr-item" data-open="false">
+          <button type="button" aria-expanded="false" aria-controls="pr4"><span class="n">04</span><h3 data-en="Innovative building technique">Yenilikçi yapı tekniği</h3><i class="ph ph-plus pm" aria-hidden="true"></i></button>
+          <div class="pr-panel" id="pr4"><div><p data-en="Modern structural methods and materials, so families can live with peace of mind in an earthquake region.">Deprem bölgesinde ailelerin içi rahat yaşayabilmesi için modern taşıyıcı sistemler ve malzemeler.</p></div></div>
+        </li>
+        <li class="pr-item" data-open="false">
+          <button type="button" aria-expanded="false" aria-controls="pr5"><span class="n">05</span><h3 data-en="Respect for tradition and people">Mimari geleneğe ve insana saygı</h3><i class="ph ph-plus pm" aria-hidden="true"></i></button>
+          <div class="pr-panel" id="pr5"><div><p data-en="New buildings that sit well in their street and respect the values of the people who live there.">Sokağına yakışan, orada yaşayanların değerlerine saygı duyan yeni yapılar.</p></div></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="sec process" aria-labelledby="proc-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow" data-en="How it works">Nasıl çalışıyoruz</span>
+        <h2 id="proc-title" data-en="Three steps to your new home.">Yeni evinize üç adım.</h2>
+      </div>
+      <p data-en="No pressure and no surprises. You get clear answers at every step, in person at our Esenyurt office.">Baskı yok, sürpriz yok. Esenyurt ofisimizde her adımda net cevaplar alırsınız.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <div class="step-top"><span>01</span><i class="ph-light ph-chats-circle" aria-hidden="true"></i></div>
+        <h3 data-en="Meet with us">Tanışalım</h3>
+        <p data-en="Tell us your budget, the area you like and whether you plan to live in or rent out the property.">Bütçenizi, istediğiniz bölgeyi ve oturum mu yatırım mı düşündüğünüzü konuşalım.</p>
+      </article>
+      <article class="step">
+        <div class="step-top"><span>02</span><i class="ph-light ph-map-trifold" aria-hidden="true"></i></div>
+        <h3 data-en="Visit on site">Yerinde görün</h3>
+        <p data-en="We take you to the apartments that fit, explain the building and answer every question about the area.">Size uygun dairelere birlikte gidelim, yapıyı ve çevreyi tüm sorularınızla birlikte anlatalım.</p>
+      </article>
+      <article class="step">
+        <div class="step-top"><span>03</span><i class="ph-light ph-key" aria-hidden="true"></i></div>
+        <h3 data-en="Deed and keys">Tapu ve anahtar</h3>
+        <p data-en="We handle the paperwork with you through to the title deed office, and hand over the keys.">Tapu dairesine kadar tüm işlemleri sizinle birlikte yürütür, anahtarı teslim ederiz.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- RESPONSIBILITY -->
+<section class="resp" aria-labelledby="resp-title">
+  <img src="img/1542601906990-b4d3fb778b09.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" style="color:var(--brass)" data-en="Social responsibility">Sosyal sorumluluk</span>
+      <h2 id="resp-title" data-en="The best investment is an investment in the future.">En iyi yatırım, geleceğe yapılan yatırımdır.</h2>
+    </div>
+    <div>
+      <p data-en="Our work does not stop at construction and tourism. We take on social responsibility, above all in education and the environment, because we believe well-educated generations make the difference.">Çalışmalarımızı inşaat ve turizmle sınırlamıyoruz. Başta eğitim ve çevre olmak üzere topluma karşı sorumluluklarımızı yerine getiriyoruz. Çünkü fark yaratacak olanın eğitimli nesiller olduğuna inanıyoruz.</p>
+      <div class="resp-tags">
+        <span><i class="ph ph-graduation-cap" aria-hidden="true"></i><span data-en="Education">Eğitim</span></span>
+        <span><i class="ph ph-leaf" aria-hidden="true"></i><span data-en="Environment">Çevre</span></span>
+        <span><i class="ph ph-handshake" aria-hidden="true"></i><span data-en="Community">Toplum</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec" aria-labelledby="rev-title">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:48px">
+      <div>
+        <span class="eyebrow" data-en="Reviews">Yorumlar</span>
+        <h2 id="rev-title" data-en="What our clients say.">Müşterilerimiz ne diyor?</h2>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="rating-box">
+        <div class="big">5,0</div>
+        <div class="stars" aria-label="5 üzerinden 5 yıldız"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+        <p data-en="Average rating from Google Maps reviews.">Google Haritalar yorumlarından ortalama puan.</p>
+        <a class="link" href="https://maps.app.goo.gl/q3rJe2qhMFH24X6J9" target="_blank" rel="noopener"><span data-en="Read on Google">Google'da okuyun</span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="quotes">
+        <figure class="quote">
+          <blockquote data-en="&ldquo;I recommend choosing Hilal İnşaat. I was very happy with the service and attention I received.&rdquo;">&ldquo;Hilal İnşaat'ı tercih etmenizi dilerim. Aldığım hizmetten ve ilgiden çok memnun kaldım.&rdquo;</blockquote>
+          <figcaption><span class="av" aria-hidden="true">ET</span><span><b>Ela Topal</b><span data-en="Google review">Google yorumu</span></span></figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote data-en="&ldquo;Top-level care. The one address for investment and residential apartments.&rdquo;">&ldquo;Üst düzey ilgi. Yatırım ve oturumluk daire için tek adres.&rdquo;</blockquote>
+          <figcaption><span class="av" aria-hidden="true">MS</span><span><b>Mansur Seyitoğlu</b><span data-en="Google review">Google yorumu</span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec faq" id="sss" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" data-en="FAQ">Sıkça sorulan sorular</span>
+      <h2 id="faq-title" data-en="Questions before you visit.">Ziyaretinizden önce merak edilenler.</h2>
+      <p class="faq-intro" data-en="Can't find your answer? Call us or send a WhatsApp message, we usually reply the same day.">Cevabını bulamadınız mı? Bizi arayın ya da WhatsApp'tan yazın.</p>
+      <a class="btn btn-ink" href="#iletisim"><span data-en="Contact us">Bize ulaşın</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div>
+      <details open>
+        <summary><span data-en="Which areas do you work in?">Hangi bölgelerde hizmet veriyorsunuz?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
+        <p data-en="Our office is in Bağlarçeşme, Esenyurt. We mainly work in Esenyurt and the surrounding districts on the European side of Istanbul.">Ofisimiz Esenyurt Bağlarçeşme'de. Ağırlıklı olarak Esenyurt ve İstanbul Avrupa yakasındaki çevre ilçelerde çalışıyoruz.</p>
+      </details>
+      <details>
+        <summary><span data-en="Do you have apartments for both living and investment?">Hem oturumluk hem yatırımlık daireniz var mı?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
+        <p data-en="Yes. Tell us how you plan to use the property and we will show you options that suit that goal, including expected rental demand.">Evet. Daireyi nasıl kullanmak istediğinizi söyleyin, kira talebi dahil bu amaca uygun seçenekleri gösterelim.</p>
+      </details>
+      <details>
+        <summary><span data-en="Do you also handle rentals?">Kiralama işlemleri de yapıyor musunuz?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
+        <p data-en="Yes, we arrange residential and commercial rentals for both owners and tenants.">Evet, hem mülk sahipleri hem kiracılar için konut ve işyeri kiralaması yapıyoruz.</p>
+      </details>
+      <details>
+        <summary><span data-en="Do you help with the title deed process?">Tapu işlemlerinde yardımcı oluyor musunuz?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
+        <p data-en="We prepare the documents with you and accompany you through the process until the deed is in your name.">Belgeleri sizinle birlikte hazırlıyor, tapu adınıza geçene kadar süreç boyunca yanınızda oluyoruz.</p>
+      </details>
+      <details>
+        <summary><span data-en="Can foreign buyers purchase through you?">Yabancı uyruklu alıcılar sizden daire alabilir mi?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
+        <p data-en="Contact our office with your nationality and plans. We will explain the current requirements and which properties are suitable.">Uyruğunuz ve planlarınızla ofisimize ulaşın. Güncel şartları ve hangi dairelerin uygun olduğunu anlatalım.</p>
+      </details>
+      <details>
+        <summary><span data-en="When can I visit the office?">Ofisinizi ne zaman ziyaret edebilirim?</span><i class="ph ph-plus" aria-hidden="true"></i></summary>
+        <p data-en="We are open every day from 08:30 to 21:30 (Sundays until 21:00). Calling ahead lets us prepare listings for you.">Her gün 08:30 – 21:30 arası açığız (Pazar 21:00'e kadar). Önceden ararsanız size uygun ilanları hazırlarız.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec dark" id="iletisim" aria-labelledby="ct-title">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <span class="eyebrow" data-en="Contact">İletişim</span>
+      <h2 id="ct-title" data-en="Let's find your home together.">Evinizi birlikte bulalım.</h2>
+      <ul class="contact-list">
+        <li><i class="ph ph-map-pin" aria-hidden="true"></i><div><small data-en="ADDRESS">ADRES</small><a href="https://maps.app.goo.gl/q3rJe2qhMFH24X6J9" target="_blank" rel="noopener">Bağlarçeşme, 1118. Sk. No: 6, 34000 Esenyurt / İstanbul</a></div></li>
+        <li><i class="ph ph-phone" aria-hidden="true"></i><div><small data-en="PHONE">TELEFON</small><a href="tel:+905360224634">0536 022 46 34</a> · <a href="tel:+905324664663">0532 466 46 63</a></div></li>
+        <li><i class="ph ph-clock" aria-hidden="true"></i><div><small data-en="OPENING HOURS">ÇALIŞMA SAATLERİ</small><span data-en="Every day 08:30 – 21:30 · Sunday until 21:00">Her gün 08:30 – 21:30 · Pazar 21:00'e kadar</span></div></li>
+      </ul>
+      <a class="map" href="https://maps.app.goo.gl/q3rJe2qhMFH24X6J9" target="_blank" rel="noopener" aria-label="Google Haritalar'da yol tarifi alın">
+        <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+          <rect width="600" height="300" fill="#1E1C17"/>
+          <g stroke="#2E2B24" stroke-width="10" fill="none" stroke-linecap="round">
+            <path d="M-20 70 L620 40"/><path d="M-20 160 L620 135"/><path d="M-20 250 L620 228"/>
+            <path d="M90 -20 L120 320"/><path d="M230 -20 L250 320"/><path d="M400 -20 L380 320"/><path d="M520 -20 L505 320"/>
+          </g>
+          <path d="M-20 205 C160 190 300 120 620 95" stroke="#3A362D" stroke-width="22" fill="none"/>
+          <g transform="translate(0,-70)"><circle cx="310" cy="150" r="46" fill="#C9A56A" opacity=".12"/>
+          <circle cx="310" cy="150" r="24" fill="#C9A56A" opacity=".22"/>
+          <path d="M310 108c-15 0-26 11-26 26 0 19 26 44 26 44s26-25 26-44c0-15-11-26-26-26z" fill="#C9A56A"/>
+          <circle cx="310" cy="134" r="9" fill="#14130F"/></g>
+        </svg>
+        <span class="map-cta"><span><b>Hilal İnşaat</b><span data-en="Bağlarçeşme · near Esenyurt Square">Bağlarçeşme · Esenyurt Meydanı yakını</span></span><span class="btn btn-brass"><span data-en="Get directions">Yol tarifi alın</span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></span>
+      </a>
+    </div>
+
+    <form class="form" id="lead" novalidate>
+      <h3 data-en="Book a visit">Randevu alın</h3>
+      <p data-en="Fill in the form and your message opens in WhatsApp, ready to send.">Formu doldurun, mesajınız WhatsApp'ta gönderilmeye hazır olarak açılsın.</p>
+      <div class="row2">
+        <div class="field">
+          <label for="f-name" data-en="Full name">Ad soyad</label>
+          <input id="f-name" name="name" autocomplete="name" required>
+          <span class="err" data-en="Please enter your name.">Lütfen adınızı yazın.</span>
+        </div>
+        <div class="field">
+          <label for="f-phone" data-en="Phone">Telefon</label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required>
+          <span class="err" data-en="Enter a valid phone number.">Geçerli bir telefon numarası girin.</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-int" data-en="I'm interested in">İlgilendiğim konu</label>
+        <select id="f-int" name="interest" required>
+          <option value="" data-en="Choose one">Seçin</option>
+          <option data-en="Buying an apartment">Daire satın almak</option>
+          <option data-en="Investment property">Yatırımlık daire</option>
+          <option data-en="Renting">Kiralık daire</option>
+          <option data-en="Selling or renting out my property">Mülkümü satmak / kiraya vermek</option>
+          <option data-en="Construction project">İnşaat projesi</option>
+        </select>
+        <span class="err" data-en="Please choose a topic.">Lütfen bir konu seçin.</span>
+      </div>
+      <div class="field">
+        <label for="f-msg" data-en="Message (optional)">Mesaj (isteğe bağlı)</label>
+        <textarea id="f-msg" name="message" data-en-placeholder="Budget, preferred area, number of rooms…" placeholder="Bütçe, tercih ettiğiniz bölge, oda sayısı…"></textarea>
+      </div>
+      <button class="btn btn-brass" type="submit"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i><span data-en="Continue on WhatsApp">WhatsApp ile devam edin</span></button>
+      <a class="btn btn-ghost-light wa-go" id="wa-go" href="https://wa.me/905360224634" target="_blank" rel="noopener" style="width:100%"><i class="ph ph-arrow-up-right" aria-hidden="true"></i><span data-en="Your message is ready: open WhatsApp">Mesajınız hazır: WhatsApp'ı açın</span></a>
+      <p class="form-note" data-en="Your details are only used to reply to your request.">Bilgileriniz yalnızca talebinize dönüş yapmak için kullanılır.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a href="#top" class="brand" aria-label="Hilal İnşaat ana sayfa">
+          <svg viewBox="0 0 64 64" aria-hidden="true" style="width:40px;height:40px"><path d="M38 10a22 22 0 1 0 16 37A18 18 0 1 1 38 10z" fill="#C9A56A"/><rect x="28" y="26" width="5" height="22" fill="#F4F1EB"/><rect x="36" y="18" width="5" height="30" fill="#F4F1EB"/><rect x="44" y="30" width="5" height="18" fill="#F4F1EB" opacity=".55"/></svg>
+          <span class="brand-text"><b>HİLAL İNŞAAT</b><span data-en="REAL ESTATE">GAYRİMENKUL</span></span>
+        </a>
+        <p data-en="Safe, aesthetic and functional homes in Esenyurt, Istanbul.">Esenyurt, İstanbul'da güvenli, estetik ve fonksiyonel yaşam alanları.</p>
+      </div>
+      <div>
+        <h4 data-en="SITE">SAYFALAR</h4>
+        <ul>
+          <li><a href="#projeler" data-en="Projects">Projeler</a></li>
+          <li><a href="#hizmetler" data-en="Services">Hizmetler</a></li>
+          <li><a href="#hakkimizda" data-en="About">Hakkımızda</a></li>
+          <li><a href="#sss" data-en="FAQ">SSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-en="SERVICES">HİZMETLER</h4>
+        <ul>
+          <li><a href="#hizmetler" data-en="Construction">İnşaat ve taahhüt</a></li>
+          <li><a href="#hizmetler" data-en="Sales">Satılık daireler</a></li>
+          <li><a href="#hizmetler" data-en="Rentals">Kiralık daireler</a></li>
+          <li><a href="#hizmetler" data-en="Investment">Yatırım danışmanlığı</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-en="CONTACT">İLETİŞİM</h4>
+        <ul>
+          <li><a href="tel:+905360224634">0536 022 46 34</a></li>
+          <li><a href="tel:+905324664663">0532 466 46 63</a></li>
+          <li><a href="https://wa.me/905360224634" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://maps.app.goo.gl/q3rJe2qhMFH24X6J9" target="_blank" rel="noopener" data-en="Directions">Yol tarifi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-word" aria-hidden="true">HİLAL İNŞAAT</div>
+    <div class="foot-bot">
+      <span>© 2026 Hilal İnşaat Gayrimenkul</span>
+      <span>Bağlarçeşme, Esenyurt / İstanbul</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn-ghost-light" href="tel:+905360224634"><i class="ph ph-phone" aria-hidden="true"></i><span data-en="Call">Ara</span></a>
+  <a class="btn btn-brass" href="https://wa.me/905360224634" target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i><span>WhatsApp</span></a>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ----- word reveal ----- */
+  const rev = $('[data-reveal]');
+  function buildReveal(text) {
+    rev.innerHTML = text.split(/\s+/).map(w => {
+      const hl = /^\[.*\][,.]?$/.test(w);
+      const clean = w.replace(/[\[\]]/g, '');
+      return `<span class="w${hl ? ' hl' : ''}">${clean}</span>`;
+    }).join(' ');
+    words = $$('.w', rev);
+    update();
+  }
+  let words = [], ticking = false;
+  function update() {
+    ticking = false;
+    if (reduce) { words.forEach(w => w.classList.add('on')); return; }
+    const line = innerHeight * 0.62;
+    words.forEach(w => w.classList.toggle('on', w.getBoundingClientRect().top < line));
+  }
+  rev.dataset.tr = rev.textContent;
+  buildReveal(rev.dataset.tr);
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) { addEventListener('scroll', onScroll, { passive: true }); update(); }
+      else removeEventListener('scroll', onScroll);
+    });
+  });
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  io.observe(rev);
+
+  /* ----- nav ----- */
+  const nav = $('.nav');
+  const onNav = () => nav.classList.toggle('scrolled', scrollY > 40);
+  addEventListener('scroll', onNav, { passive: true }); onNav();
+
+  const mbtn = $('.menu-btn'), mm = $('#mmenu');
+  function setMenu(open) {
+    mbtn.setAttribute('aria-expanded', open);
+    mbtn.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+    mm.classList.toggle('open', open);
+    mm.setAttribute('aria-hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    $$('a', mm).forEach((a, i) => a.style.transitionDelay = open ? `${Math.min(i * 60, 340)}ms` : '0ms');
+  }
+  mbtn.addEventListener('click', () => setMenu(mbtn.getAttribute('aria-expanded') !== 'true'));
+  $$('a', mm).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  /* current section in nav */
+  const links = $$('.nav-links a');
+  const secObs = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) links.forEach(l => l.setAttribute('aria-current', l.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach(l => { const s = $(l.getAttribute('href')); s && secObs.observe(s); });
+
+  /* ----- project filters ----- */
+  $$('.filters button').forEach(b => b.addEventListener('click', () => {
+    $$('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const f = b.dataset.filter;
+    $$('.proj').forEach(p => p.classList.toggle('hide', f !== 'all' && p.dataset.status !== f));
+  }));
+
+  /* ----- principles accordion + image swap ----- */
+  const items = $$('.pr-item'), imgs = $$('.pr-media img');
+  items.forEach((it, i) => $('button', it).addEventListener('click', () => {
+    items.forEach((x, j) => {
+      const open = j === i;
+      x.dataset.open = open;
+      $('button', x).setAttribute('aria-expanded', open);
+      imgs[j] && imgs[j].classList.toggle('on', open);
+    });
+  }));
+
+  /* ----- language toggle ----- */
+  const tEls = $$('[data-en]');
+  tEls.forEach(el => { if (el !== rev) el.dataset.tr = el.innerHTML; });
+  rev.dataset.trText = rev.dataset.tr;
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    tEls.forEach(el => {
+      if (el === rev) return;
+      el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.tr;
+    });
+    $$('[data-en-placeholder]').forEach(el => {
+      el.dataset.trPh ??= el.placeholder;
+      el.placeholder = lang === 'en' ? el.dataset.enPlaceholder : el.dataset.trPh;
+    });
+    buildReveal(lang === 'en' ? rev.dataset.en : rev.dataset.trText);
+    try { localStorage.setItem('hilal-lang', lang); } catch (e) {}
+  }
+  $$('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  try { if (localStorage.getItem('hilal-lang') === 'en') setLang('en'); } catch (e) {}
+
+  /* ----- form → WhatsApp ----- */
+  const form = $('#lead');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = true;
+    const name = form.name.value.trim(), phone = form.phone.value.replace(/\D/g, ''), interest = form.interest;
+    const set = (el, bad) => { el.closest('.field').classList.toggle('invalid', bad); if (bad && ok) el.focus(); if (bad) ok = false; };
+    set(form.name, name.length < 2);
+    set(form.phone, phone.length < 10);
+    set(interest, !interest.value);
+    if (!ok) return;
+    const en = document.documentElement.lang === 'en';
+    const txt = (en
+      ? `Hello, I'm ${name}. I'm interested in: ${interest.options[interest.selectedIndex].text}. Phone: ${form.phone.value}.`
+      : `Merhaba, ben ${name}. İlgilendiğim konu: ${interest.options[interest.selectedIndex].text}. Telefon: ${form.phone.value}.`)
+      + (form.message.value.trim() ? ' ' + form.message.value.trim() : '');
+    const go = $('#wa-go');
+    go.href = 'https://wa.me/905360224634?text=' + encodeURIComponent(txt);
+    go.classList.add('show');
+    go.focus();
+  });
+  $$('input,select', form).forEach(el => el.addEventListener('input', () => el.closest('.field').classList.remove('invalid')));
+})();
+</script>
+</body>
+</html>
