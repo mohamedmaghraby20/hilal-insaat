@@ -2,8 +2,9 @@
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import Logo from '../components/Logo.astro';
-import { business, nav, services, districts, waLink, SITE_URL } from '../data/site';
+import { business, services, waLink, SITE_URL } from '../data/site';
 import { localBusiness } from '../data/schema';
+import { dict, langs, type Lang } from '../i18n/home';
 
 interface Props {
   title: string;
@@ -12,19 +13,32 @@ interface Props {
   schema?: object[];
   /** DRAFT: every page stays out of search until launch. Set false only on the final domain. */
   noindex?: boolean;
+  lang?: Lang;
+  /** Home pages: add hreflang links to the other language versions. */
+  alternates?: boolean;
 }
 
-const { title, description, image = '/og.jpg', schema = [], noindex = true } = Astro.props;
+const { title, description, image = '/og.jpg', schema = [], noindex = true, lang = 'tr', alternates = false } = Astro.props;
+const d = dict[lang];
+const isTr = lang === 'tr';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname;
 const canonical = new URL(path, SITE_URL).href;
-const ogImage = new URL(image, SITE_URL).href;
+const ogImage = new URL(`${base}${image}`, SITE_URL).href;
 const ld = [localBusiness(), ...schema];
-const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
-const wa = waLink('Merhaba, web sitenizden yazıyorum. Fiyat bilgisi almak istiyorum.');
+const rel = path.slice(base.length) || '/';
+const isActive = (href: string) => rel === href || (href !== '/' && href.startsWith('/') && rel.startsWith(href));
+const wa = waLink(d.contact.waMsg);
 const year = new Date().getFullYear();
+const homeHref = langs.find((l) => l.code === lang)!.path;
+const footServices = isTr
+  ? services.map((s) => ({ label: s.name, href: `/${s.slug}/` }))
+  : d.services.items.map((s) => ({ label: s.name, href: '#hizmetler' }));
+const areasHref = isTr ? '/hizmet-bolgeleri/' : '#iletisim';
+const priceHref = isTr ? '/cam-balkon-fiyatlari/' : '#hizli-fiyat';
 ---
 <!doctype html>
-<html lang="tr">
+<html lang={lang} dir={d.dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -32,12 +46,14 @@ const year = new Date().getFullYear();
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
+    {alternates && langs.map((l) => <link rel="alternate" hreflang={l.code} href={new URL(`${base}${l.path}`, SITE_URL).href} />)}
+    {alternates && <link rel="alternate" hreflang="x-default" href={new URL(`${base}/`, SITE_URL).href} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#f1f2ee" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="tr_TR" />
-    <meta property="og:site_name" content={business.name} />
+    <meta property="og:locale" content={d.locale} />
+    <meta property="og:site_name" content={d.brand} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -52,35 +68,45 @@ const year = new Date().getFullYear();
     <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body>
-    <a class="skip" href="#main">İçeriğe geç</a>
+    <a class="skip" href="#main">{d.ui.skip}</a>
     <div class="ribbon" role="note">
-      <b>Taslak önizleme.</b> Fotoğraflar temsilidir, firma bilgileri onay bekliyor.<span class="more"> Firma adı, iletişim bilgileri, hizmet bölgeleri ve fiyatlar teyit edilecek; <span class="ph" title="Firma onayı bekleniyor">kesik çizgili</span> metinler firma tarafından onaylanacak.</span>
+      <b>{d.ui.ribbonB}</b> {d.ui.ribbon}<span class="more">{d.ui.ribbonMore}</span>
     </div>
 
     <div class="lines" aria-hidden="true"><div class="wrap"><span></span><span></span><span></span><span></span></div></div>
 
     <header class="site-header">
       <div class="wrap">
-        <Logo />
-        <nav class="nav" aria-label="Ana menü">
-          {nav.map((n) => <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        <Logo name={d.brand} href={homeHref} />
+        <nav class="nav" aria-label={d.ui.navLabel}>
+          {d.nav.map((n) => <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>)}
         </nav>
         <div class="header-cta">
-          <a class="tel ul" href={`tel:${business.phones[0].tel}`}>{business.phones[0].display}</a>
-          <a class="btn btn-sm" href={waLink('Merhaba, keşif randevusu almak istiyorum.')} target="_blank" rel="noopener">Keşif Randevusu<Icon name="arrow" size={16} /></a>
+          <nav class="langs" aria-label={d.ui.langLabel}>
+            {langs.map((l) => <a href={l.path} hreflang={l.code} lang={l.code} aria-current={l.code === lang ? 'true' : undefined}>{l.label}</a>)}
+          </nav>
+          <a class="tel ul" href={`tel:${business.phones[0].tel}`} dir="ltr">{business.phones[0].display}</a>
+          <a class="btn btn-sm" href={waLink(d.ui.ctaMsg)} target="_blank" rel="noopener">{d.ui.cta}<Icon name="arrow" size={16} /></a>
         </div>
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menüyü aç">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label={d.ui.menuOpen} data-open-label={d.ui.menuOpen} data-close-label={d.ui.menuClose}>
           <Icon name="menu" size={22} />
         </button>
       </div>
     </header>
-    <nav class="mobile-nav" id="mnav" aria-label="Mobil menü">
-      <a href="/">Ana sayfa <Icon name="arrow" /></a>
-      {services.map((s) => <a href={`/${s.slug}/`}>{s.name} <Icon name="arrow" /></a>)}
-      <a href="/cam-balkon-fiyatlari/">Cam balkon fiyat hesaplama <Icon name="arrow" /></a>
-      <a href="/hizmet-bolgeleri/">Hizmet bölgeleri <Icon name="arrow" /></a>
-      <a href="/sss/">Sık sorulan sorular <Icon name="arrow" /></a>
-      <a href="/iletisim/">İletişim <Icon name="arrow" /></a>
+    <nav class="mobile-nav" id="mnav" aria-label={d.ui.menuLabel}>
+      <div class="langs m">
+        {langs.map((l) => <a href={l.path} hreflang={l.code} lang={l.code} aria-current={l.code === lang ? 'true' : undefined}>{l.label}</a>)}
+      </div>
+      {isTr ? (
+        <>
+          <a href="/">Ana sayfa <Icon name="arrow" /></a>
+          {services.map((s) => <a href={`/${s.slug}/`}>{s.name} <Icon name="arrow" /></a>)}
+          <a href="/cam-balkon-fiyatlari/">Cam balkon fiyat hesaplama <Icon name="arrow" /></a>
+          <a href="/hizmet-bolgeleri/">Hizmet bölgeleri <Icon name="arrow" /></a>
+          <a href="/sss/">Sık sorulan sorular <Icon name="arrow" /></a>
+          <a href="/iletisim/">İletişim <Icon name="arrow" /></a>
+        </>
+      ) : d.nav.map((n) => <a href={n.href}>{n.label} <Icon name="arrow" /></a>)}
     </nav>
 
     <main id="main">
@@ -91,65 +117,57 @@ const year = new Date().getFullYear();
       <div class="wrap">
         <div class="foot-grid">
           <div>
-            <h3>Hizmetler</h3>
-            <ul>
-              {services.map((s) => <li><a href={`/${s.slug}/`}>{s.name}</a></li>)}
-              <li><a href="/cam-balkon-fiyatlari/">Fiyat hesaplama</a></li>
-            </ul>
+            <h3>{d.ui.footServices}</h3>
+            <ul>{footServices.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
           </div>
           <div>
-            <h3>Bölgeler</h3>
-            <ul>
-              {districts.slice(0, 6).map((d) => <li><a href="/hizmet-bolgeleri/">{d}</a></li>)}
-              <li><a href="/hizmet-bolgeleri/">Tüm bölgeler</a></li>
-            </ul>
+            <h3>{d.ui.footAreas}</h3>
+            <ul>{d.districts.map((x) => <li><a href={areasHref}>{x}</a></li>)}</ul>
           </div>
           <div>
-            <h3>İletişim</h3>
+            <h3>{d.ui.footContact}</h3>
             <ul>
-              {business.phones.map((p) => <li><a href={`tel:${p.tel}`}>{p.display}</a></li>)}
-              <li><a href={wa} target="_blank" rel="noopener">WhatsApp</a></li>
+              {business.phones.map((p) => <li><a href={`tel:${p.tel}`} dir="ltr">{p.display}</a></li>)}
+              <li><a href={wa} target="_blank" rel="noopener">{d.ui.whatsapp}</a></li>
               <li>{business.address.district} / İstanbul</li>
-              <li>{business.hours.label}</li>
+              <li>{d.hours}</li>
             </ul>
           </div>
           <div>
-            <h3>Firma</h3>
-            <ul>
-              <li><a href="/cam-balkon-fiyatlari/">Fiyatlar</a></li>
-              <li><a href="/sss/">Sık sorulan sorular</a></li>
-              <li><a href="/hizmet-bolgeleri/">Hizmet bölgeleri</a></li>
-              <li><a href="/iletisim/">İletişim</a></li>
-            </ul>
+            <h3>{d.ui.footCompany}</h3>
+            <ul>{d.ui.footCompanyLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
           </div>
         </div>
-        <p class="wordmark" aria-hidden="true">{business.name}</p>
+        <p class="wordmark" aria-hidden="true">{d.brand}</p>
         <div class="foot-bottom">
-          <span>© {year} {business.legalName}</span>
-          <span>{business.address.street}, {business.address.district} / İstanbul</span>
+          <span>© {year} {d.brand}</span>
+          <span>{d.ui.tagline} · {business.address.street}, {business.address.district} / İstanbul</span>
         </div>
       </div>
     </footer>
 
     <div class="mbar">
-      <a class="btn btn-light" href={`tel:${business.phones[0].tel}`}><Icon name="phone" size={17} />Ara</a>
-      <a class="btn btn-wa" href={wa} target="_blank" rel="noopener"><Icon name="chat" size={17} />WhatsApp</a>
-      <a class="btn btn-accent" href="/cam-balkon-fiyatlari/">Fiyat al</a>
+      <a class="btn btn-light" href={`tel:${business.phones[0].tel}`}><Icon name="phone" size={17} />{d.ui.call}</a>
+      <a class="btn btn-wa" href={wa} target="_blank" rel="noopener"><Icon name="chat" size={17} />{d.ui.whatsapp}</a>
+      <a class="btn btn-accent" href={priceHref}>{d.ui.getPrice}</a>
     </div>
 
     <script>
       // mobile menu
       const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
       const menu = document.getElementById('mnav');
-      btn?.addEventListener('click', () => {
-        const open = btn.getAttribute('aria-expanded') !== 'true';
+      const setOpen = (open: boolean) => {
+        if (!btn) return;
         const header = document.querySelector('.site-header');
         if (menu && header) menu.style.top = `${header.getBoundingClientRect().bottom}px`;
         btn.setAttribute('aria-expanded', String(open));
-        btn.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+        btn.setAttribute('aria-label', (open ? btn.dataset.closeLabel : btn.dataset.openLabel) ?? '');
         menu?.toggleAttribute('data-open', open);
         document.body.style.overflow = open ? 'hidden' : '';
-      });
+      };
+      btn?.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+      // close the menu after tapping an in-page link
+      menu?.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
 
       // reveal on scroll
       const els = document.querySelectorAll('.rv');

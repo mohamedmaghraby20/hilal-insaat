@@ -1,0 +1,264 @@
+---
+/** The home page, rendered in any of the four languages. Text lives in src/i18n/home.ts. */
+import Layout from '../layouts/Layout.astro';
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import Faq from './Faq.astro';
+import { business, services, waLink, stats, startingPrices, projects, guidePosts } from '../data/site';
+import { faqPage } from '../data/schema';
+import { dict, type Lang } from '../i18n/home';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = dict[lang];
+const isTr = lang === 'tr';
+const faqItems = d.faq.items.map((f) => ({ ...f, tags: [] as string[] }));
+const priceHref = isTr ? '/cam-balkon-fiyatlari/' : '#hizli-fiyat';
+const stepIcons = ['ruler', 'calc', 'factory', 'truck'];
+const qpText = JSON.stringify({ selected: d.qp.selected, approx: d.qp.approx, msg: d.qp.msg, dims: d.qp.dims });
+---
+<Layout title={`${d.title} | ${d.brand}`} description={d.description} schema={[faqPage(faqItems)]} lang={lang} alternates>
+
+  <!-- HERO with stepped panels -->
+  <section class="hero2">
+    <Photo name="hero-cam-balkon-manzara" alt="" eager sizes="100vw" widths={[800, 1200, 1600, 2000]} />
+    <div class="wrap top">
+      <span class="eyebrow">{d.hero.eyebrow}</span>
+      <h1 class="h1">{d.hero.h1}</h1>
+      <p class="lead">{d.hero.lead}</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href={waLink(d.hero.cta1Msg)} target="_blank" rel="noopener">{d.hero.cta1}<Icon name="arrow" size={16} /></a>
+        <a class="btn btn-glass" href={waLink(d.hero.cta2Msg)} target="_blank" rel="noopener"><Icon name="chat" size={17} />{d.hero.cta2}</a>
+      </div>
+    </div>
+
+    <div class="wrap g4 steps-row">
+      <div class="hide-m"></div>
+      <div class="stepp st1">
+        <p class="num"><span class="ph" title="Örnek değer / sample">{stats[0].value.replace('yıl', isTr ? 'yıl' : lang === 'en' ? 'years' : lang === 'ar' ? 'سنة' : 'лет')}</span></p><p>{d.stats[0]}</p>
+      </div>
+      <div class="stepp st2">
+        <div><p class="num"><span class="ph" title="Örnek değer / sample">{stats[1].value}</span></p><p>{d.stats[1]}</p></div>
+        <div><p class="num" dir="ltr">{stats[2].value}</p><p>{d.stats[2]}</p></div>
+      </div>
+      <form class="stepp st3 qp" id="hizli-fiyat" data-qp data-wa={business.whatsapp} data-text={qpText} novalidate>
+        <div><p class="t">{d.qp.t}</p><p class="s">{d.qp.s}</p></div>
+        <fieldset class="seg" aria-label={d.qp.group}>
+          {d.qp.systems.map((s, i) => <label><input type="radio" name="sys" value={s} checked={i === 0} /><span>{s}</span></label>)}
+        </fieldset>
+        <div class="two">
+          <label class="field"><span>{d.qp.w}</span><input name="w" inputmode="decimal" autocomplete="off" placeholder="3,40" dir="ltr" /></label>
+          <label class="field"><span>{d.qp.h}</span><input name="h" inputmode="decimal" autocomplete="off" placeholder="1,50" dir="ltr" /></label>
+        </div>
+        <p class="out" data-out aria-live="polite">{d.qp.selected.replace('{sys}', d.qp.systems[0])}</p>
+        <a class="btn" data-wa-link href={waLink()} target="_blank" rel="noopener">{d.qp.btn}<Icon name="arrow" size={16} /></a>
+      </form>
+    </div>
+  </section>
+
+  <!-- INTRO statement -->
+  <section class="section">
+    <div class="wrap g4">
+      <div class="s3 rv pm0 pe40">
+        <span class="eyebrow"><span class="ph" title="Marka adı firma tarafından verilecek">{d.brand}</span></span>
+        <p class="statement">{d.intro.text}</p>
+      </div>
+      <div class="rv pm0 intro-side">
+        <p class="muted" style="font-size:15px">{d.intro.side}</p>
+        <a class="btn btn-mist" href="#projeler" style="align-self:flex-start">{d.intro.btn}<Icon name="arrow" size={16} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES switcher -->
+  <section class="section" id="hizmetler" style="padding-top:0">
+    <div class="wrap g4 svc2">
+      <div class="s2 media" aria-hidden="true">
+        {services.map((s, i) => <Photo class={i === 0 ? 'on' : ''} name={s.image} alt="" sizes="(max-width: 900px) 100vw, 50vw" />)}
+      </div>
+      <div class="s2 list pm0">
+        <span class="eyebrow">{d.services.eyebrow}</span>
+        <h2 class="h2" style="margin-bottom:28px">{d.services.h2}</h2>
+        <div class="rows">
+          {services.map((s, i) => (
+            <a class:list={['svc-row', { on: i === 0 }]} href={isTr ? `/${s.slug}/` : '#iletisim'}>
+              <span class="n">0{i + 1}</span>
+              <span><span class="nm">{d.services.items[i].name}</span><span class="d">{d.services.items[i].d}</span></span>
+              <span class="sq line"><Icon name="arrow" size={16} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS slider -->
+  <section class="section paper" id="projeler">
+    <div class="wrap">
+      <div class="g4 slider-head">
+        <div class="s2"><span class="eyebrow">{d.projects.eyebrow}</span><h2 class="h2">{d.projects.h2}</h2></div>
+        <p class="hide-m muted" style="padding:0 24px;font-size:15px">{d.projects.side}</p>
+        <div class="arrows">
+          <button type="button" data-dir="-1" aria-label={d.projects.prev}><Icon name="arrow" size={18} class="flip" /></button>
+          <button type="button" data-dir="1" aria-label={d.projects.next}><Icon name="arrow" size={18} /></button>
+        </div>
+      </div>
+      <div class="track" data-track>
+        {projects.map((p, i) => (
+          <a class="proj card" href="#projeler">
+            <Photo name={p.image} alt={d.projects.items[i].title} sizes="(max-width: 640px) 84vw, 420px" widths={[480, 800, 1000]} />
+            <div class="meta"><div><small>{d.projects.items[i].place}</small><b>{d.projects.items[i].title}</b></div><span class="sq"><Icon name="arrow" size={16} /></span></div>
+          </a>
+        ))}
+      </div>
+      <p class="muted" style="margin-top:14px;font-size:12.5px"><span class="ph">{d.projects.note}</span></p>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section class="section dark" id="fiyat">
+    <div class="wrap g4" style="align-items:end">
+      <div class="s2 pm0 pe40">
+        <span class="eyebrow">{d.prices.eyebrow}</span>
+        <h2 class="h2">{d.prices.h2}</h2>
+        <p class="lead" style="margin:16px 0 26px">{d.prices.lead}</p>
+        <a class="btn btn-accent" href={priceHref}>{d.prices.btn}<Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="s2 prices3">
+        {startingPrices.map((p, i) => (
+          <div><small>{d.prices.names[i]}</small><b><span class:list={{ ph: p.placeholder }} title="Örnek fiyat / sample price" dir="ltr">{d.prices.values[i]}</span></b><span>{d.prices.unit}</span></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="g4" style="margin-bottom:44px"><div class="s2"><span class="eyebrow">{d.steps.eyebrow}</span><h2 class="h2">{d.steps.h2}</h2></div></div>
+      <ol class="steps">
+        {d.steps.items.map((s, i) => (
+          <li class="step rv"><div class="ic"><Icon name={stepIcons[i]} size={20} /></div><h3>{s.t}</h3><p>{s.d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- REVIEWS over photo -->
+  <section class="reviews2">
+    <Photo name="kis-bahcesi-teras" alt="" sizes="100vw" widths={[800, 1200, 1600, 2000]} />
+    <div class="wrap">
+      <h2 class="h2" style="max-width:760px">{d.reviews.h2}</h2>
+      <div>
+        <div class="rev-grid">
+          {d.reviews.items.map((r) => (
+            <figure class="rev card">
+              <div class="stars" role="img" aria-label={d.reviews.stars}>{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={16} />)}</div>
+              <blockquote><span class="ph">{r.text}</span></blockquote>
+              <figcaption><span><b>— {r.name}</b><br /><span>{r.service}</span></span><span class="sq">G</span></figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="rev-note" style="margin-top:12px">{d.reviews.note}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="sss">
+    <div class="wrap faq-grid">
+      <div>
+        <span class="eyebrow">{d.faq.eyebrow}</span>
+        <h2 class="h2">{d.faq.h2}</h2>
+        <p class="lead" style="margin:16px 0 26px">{d.faq.lead}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn btn-accent" href={waLink(d.faq.askMsg)} target="_blank" rel="noopener">{d.faq.ask}<Icon name="arrow" size={16} /></a>
+          {d.faq.all && <a class="btn btn-line" href="/sss/">{d.faq.all}</a>}
+        </div>
+        <svg class="panes hide-m" width="190" height="150" viewBox="0 0 190 150" aria-hidden="true"><rect x="20" y="30" width="90" height="110" fill="#4cc3e6" fill-opacity=".18" stroke="#0a1a24" stroke-width="1" transform="rotate(-8 65 85)"></rect><rect x="62" y="16" width="90" height="110" fill="#ffffff" fill-opacity=".5" stroke="#0a1a24" stroke-width="1" transform="rotate(6 107 71)"></rect></svg>
+      </div>
+      <Faq items={faqItems} openFirst={false} />
+    </div>
+  </section>
+
+  <!-- GUIDE (blog) -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="g4 guide-head">
+        <div class="s2"><span class="eyebrow">{d.guide.eyebrow}</span><h2 class="h2">{d.guide.h2}</h2></div>
+        <div class="hide-m"></div>
+        <p class="muted" style="justify-self:end;font-size:14px">{d.guide.soon}</p>
+      </div>
+      <div class="g4 posts">
+        {guidePosts.map((p, i) => (
+          <article class="post card">
+            <Photo name={p.image} alt="" sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 25vw" widths={[480, 800]} />
+            <small><em>{d.guide.items[i].cat}</em> · {d.guide.soon}</small>
+            <b>{d.guide.items[i].title}</b>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT split -->
+  <section class="contact2 g4" id="iletisim">
+    <div class="s2 txt">
+      <span class="eyebrow">{d.contact.eyebrow}</span>
+      <h2 class="h2" style="font-size:clamp(2.1rem,3.8vw,3.4rem)">{d.contact.h2}</h2>
+      <p class="lead" style="margin-top:16px">{d.districts.join(lang === 'ar' ? '، ' : ', ')}.</p>
+      <div class="tiles">
+        <a class="tile card" href={`tel:${business.phones[0].tel}`}><span><small>{d.contact.phone}</small><b dir="ltr">{business.phones[0].display}</b></span><span class="sq"><Icon name="phone" size={16} /></span></a>
+        <a class="tile card" href={waLink(d.contact.waMsg)} target="_blank" rel="noopener"><span><small>{d.contact.wa}</small><b>{d.contact.waText}</b></span><span class="sq"><Icon name="chat" size={16} /></span></a>
+        <a class="tile card" href={business.mapsUrl} target="_blank" rel="noopener"><span><small>{d.contact.address} · {d.hours}</small><b dir="ltr">{business.address.street}, {business.address.district}</b></span><span class="sq"><Icon name="pin" size={16} /></span></a>
+      </div>
+    </div>
+    <div class="s2 media zoom">
+      <Photo name="cam-balkon-daire" alt="" sizes="(max-width: 900px) 100vw, 50vw" />
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // quick price
+  document.querySelectorAll<HTMLFormElement>('[data-qp]').forEach((f) => {
+    const out = f.querySelector<HTMLElement>('[data-out]')!;
+    const link = f.querySelector<HTMLAnchorElement>('[data-wa-link]')!;
+    const t = JSON.parse(f.dataset.text || '{}') as Record<string, string>;
+    const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+    const n = (v: FormDataEntryValue | null) => parseFloat(String(v ?? '').trim().replace(',', '.'));
+    const up = () => {
+      const fd = new FormData(f);
+      const sys = String(fd.get('sys'));
+      const w = String(fd.get('w') ?? ''), h = String(fd.get('h') ?? '');
+      const a = n(w) * n(h);
+      const ok = a > 0 && a < 200;
+      const m2 = ok ? a.toFixed(2).replace('.', ',') : '';
+      out.textContent = ok ? fill(t.approx, { sys, m2 }) : fill(t.selected, { sys });
+      const msg = fill(t.msg, { sys: sys.toLocaleLowerCase(document.documentElement.lang) }) + (ok ? fill(t.dims, { w, h, m2 }) : '');
+      link.href = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(msg)}`;
+    };
+    f.addEventListener('input', up);
+    f.addEventListener('submit', (e) => e.preventDefault());
+    up();
+  });
+
+  // services switcher: hover or focus a row to swap the photo
+  const rows = document.querySelectorAll<HTMLElement>('.svc-row');
+  const pics = document.querySelectorAll<HTMLElement>('.svc2 .media .photo');
+  const pick = (i: number) => {
+    rows.forEach((r, k) => r.classList.toggle('on', k === i));
+    pics.forEach((p, k) => p.classList.toggle('on', k === i));
+  };
+  rows.forEach((r, i) => { r.addEventListener('mouseenter', () => pick(i)); r.addEventListener('focus', () => pick(i)); });
+
+  // project slider: arrows step one card (RTL aware)
+  const track = document.querySelector<HTMLElement>('[data-track]');
+  const rtl = document.documentElement.dir === 'rtl';
+  document.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach((b) => b.addEventListener('click', () => {
+    if (!track) return;
+    const step = (track.firstElementChild as HTMLElement | null)?.getBoundingClientRect().width ?? 400;
+    const dir = Number(b.dataset.dir) * (rtl ? -1 : 1);
+    track.scrollBy({ left: dir * (step + 16), behavior: 'smooth' });
+  }));
+</script>

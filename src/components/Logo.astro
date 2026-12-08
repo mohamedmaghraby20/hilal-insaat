@@ -1,13 +1,14 @@
 ---
+/** Generic glass-pane mark + brand name. BRAND PLACEHOLDER: TODO owner: real logo file and name. */
 import { business } from '../data/site';
-interface Props { sub?: boolean }
-const { sub = false } = Astro.props;
+interface Props { name?: string; href?: string }
+const { name = business.name, href = '/' } = Astro.props;
 ---
-<a class="logo" href="/" aria-label={`${business.name}, ana sayfa`}>
+<a class="logo" href={href} aria-label={name}>
   <svg class="logo-mark" viewBox="0 0 34 34" aria-hidden="true">
     <rect x="3" y="5" width="17" height="24" rx="1" fill="#4cc3e6" fill-opacity=".5" stroke="currentColor" stroke-width="1.6" />
     <rect x="13" y="2" width="17" height="24" rx="1" fill="#ffffff" fill-opacity=".6" stroke="currentColor" stroke-width="1.6" />
     <path d="M17 7l4-3M17 12l8-6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
   </svg>
-  <span>{business.name}{sub && <small>{business.region}</small>}</span>
+  <span class="ph" title="Logo ve marka adı firma tarafından verilecek">{name}</span>
 </a>

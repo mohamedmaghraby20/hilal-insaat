@@ -5,11 +5,11 @@
  * confirms them (see PLAN.md §8 in the main project folder).
  */
 
-export const SITE_URL = 'https://hilalcam.dpdns.org'; // TODO owner: final DigitalPlat domain
+export const SITE_URL = 'https://mohamedmaghraby20.github.io'; // TODO owner: final domain (DigitalPlat). Preview runs on GitHub Pages under BASE.
 
 export const business = {
-  name: 'Hilal Cam', // TODO owner: final company name
-  legalName: 'Hilal Cam', // TODO owner
+  name: 'Marka Adı', // TODO owner: company / brand name (placeholder)
+  legalName: 'Marka Adı', // TODO owner: legal company name
   tagline: 'Cam balkon, ısıcam ve duşakabin',
   region: 'İstanbul Avrupa Yakası',
   phones: [
