@@ -34,7 +34,7 @@ const year = new Date().getFullYear();
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f1f2ee" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:site_name" content={business.name} />
@@ -57,6 +57,8 @@ const year = new Date().getFullYear();
       <b>Taslak önizleme.</b> Fotoğraflar temsilidir, firma bilgileri onay bekliyor.<span class="more"> Firma adı, iletişim bilgileri, hizmet bölgeleri ve fiyatlar teyit edilecek; <span class="ph" title="Firma onayı bekleniyor">kesik çizgili</span> metinler firma tarafından onaylanacak.</span>
     </div>
 
+    <div class="lines" aria-hidden="true"><div class="wrap"><span></span><span></span><span></span><span></span></div></div>
+
     <header class="site-header">
       <div class="wrap">
         <Logo />
@@ -64,8 +66,8 @@ const year = new Date().getFullYear();
           {nav.map((n) => <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>)}
         </nav>
         <div class="header-cta">
-          <a class="btn btn-line btn-sm" href={`tel:${business.phones[0].tel}`}><Icon name="phone" size={17} />{business.phones[0].display}</a>
-          <a class="btn btn-wa btn-sm" href={wa} target="_blank" rel="noopener"><Icon name="chat" size={17} />WhatsApp</a>
+          <a class="tel ul" href={`tel:${business.phones[0].tel}`}>{business.phones[0].display}</a>
+          <a class="btn btn-sm" href={waLink('Merhaba, keşif randevusu almak istiyorum.')} target="_blank" rel="noopener">Keşif Randevusu<Icon name="arrow" size={16} /></a>
         </div>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menüyü aç">
           <Icon name="menu" size={22} />
@@ -89,10 +91,6 @@ const year = new Date().getFullYear();
       <div class="wrap">
         <div class="foot-grid">
           <div>
-            <Logo sub={false} />
-            <p>{business.region} genelinde cam balkon, ısıcam, duşakabin ve cam balkon tamiri. Ölçü, üretim ve montaj tek elden.</p>
-          </div>
-          <div>
             <h3>Hizmetler</h3>
             <ul>
               {services.map((s) => <li><a href={`/${s.slug}/`}>{s.name}</a></li>)}
@@ -113,10 +111,19 @@ const year = new Date().getFullYear();
               <li><a href={wa} target="_blank" rel="noopener">WhatsApp</a></li>
               <li>{business.address.district} / İstanbul</li>
               <li>{business.hours.label}</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Firma</h3>
+            <ul>
+              <li><a href="/cam-balkon-fiyatlari/">Fiyatlar</a></li>
               <li><a href="/sss/">Sık sorulan sorular</a></li>
+              <li><a href="/hizmet-bolgeleri/">Hizmet bölgeleri</a></li>
+              <li><a href="/iletisim/">İletişim</a></li>
             </ul>
           </div>
         </div>
+        <p class="wordmark" aria-hidden="true">{business.name}</p>
         <div class="foot-bottom">
           <span>© {year} {business.legalName}</span>
           <span>{business.address.street}, {business.address.district} / İstanbul</span>
@@ -125,8 +132,9 @@ const year = new Date().getFullYear();
     </footer>
 
     <div class="mbar">
-      <a class="btn btn-line" href={`tel:${business.phones[0].tel}`}><Icon name="phone" size={18} />Ara</a>
-      <a class="btn btn-wa" href={wa} target="_blank" rel="noopener"><Icon name="chat" size={18} />WhatsApp</a>
+      <a class="btn btn-light" href={`tel:${business.phones[0].tel}`}><Icon name="phone" size={17} />Ara</a>
+      <a class="btn btn-wa" href={wa} target="_blank" rel="noopener"><Icon name="chat" size={17} />WhatsApp</a>
+      <a class="btn btn-accent" href="/cam-balkon-fiyatlari/">Fiyat al</a>
     </div>
 
     <script>

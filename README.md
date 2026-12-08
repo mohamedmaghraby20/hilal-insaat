@@ -27,3 +27,13 @@ npm run build    # output in dist/
 - [ ] Set `noindex` default to `false` in `Layout.astro`.
 - [ ] Add Google Search Console and Bing verification meta tags, submit `sitemap-index.xml`.
 - [ ] Push to the owner's `<username>.github.io` repo; Settings → Pages → Source: GitHub Actions.
+
+## Placeholder content (v2 design)
+
+The home page is filled with stand-in content so the design can be judged full. All of it lives in `src/data/site.ts` under "PLACEHOLDER CONTENT" and shows on the page with a dashed underline:
+
+- `stats`: years in business and number of jobs
+- `startingPrices`: "from" m² prices in the price band
+- `sampleReviews`: sample reviews, not real customers; replace with real Google reviews or remove before launch
+- `projects`: sample project names (photos are stock)
+- `guidePosts`: Cam Rehberi topics; the posts are not written yet

@@ -178,10 +178,74 @@ export const faqs: Faq[] = [
 export const faqsFor = (tag: string) => faqs.filter((f) => f.tags.includes(tag));
 
 export const nav = [
-  { href: '/cam-balkon/', label: 'Cam balkon' },
+  { href: '/cam-balkon/', label: 'Cam Balkon' },
   { href: '/isicam/', label: 'Isıcam' },
   { href: '/dusakabin/', label: 'Duşakabin' },
+  { href: '/cam-korkuluk-cam-bolme/', label: 'Korkuluk' },
   { href: '/cam-balkon-tamiri/', label: 'Tamir' },
-  { href: '/cam-balkon-fiyatlari/', label: 'Fiyat hesapla' },
+  { href: '/cam-balkon-fiyatlari/', label: 'Fiyatlar' },
   { href: '/iletisim/', label: 'İletişim' },
+];
+
+/*
+ * ---------------------------------------------------------------------------
+ * PLACEHOLDER CONTENT (draft only). Every value below is a stand-in so the
+ * design can be judged full. Pages render these with the dashed `.ph` marker.
+ * Replace each with the owner's real figures, prices, reviews and projects
+ * before launch, or delete the item.
+ * ---------------------------------------------------------------------------
+ */
+
+/** Hero numbers. TODO owner: real years in business and number of jobs. */
+export const stats = [
+  { value: '15 yıl', label: 'sahada tecrübe', placeholder: true },
+  { value: '1.200+', label: 'tamamlanan montaj', placeholder: true },
+  { value: '7 / 7', label: '08:30 – 21:30 açık', placeholder: false },
+];
+
+/** "Starting from" prices shown on the home page. TODO owner: real m² prices. */
+export const startingPrices = [
+  { name: 'Katlanır', from: '5.500 ₺', placeholder: true },
+  { name: 'Sürme', from: '4.500 ₺', placeholder: true },
+  { name: 'Giyotin', from: '9.500 ₺', placeholder: true },
+];
+
+/**
+ * SAMPLE reviews, not real customers. TODO owner: replace with real Google
+ * reviews (with permission) or remove. Never publish these as genuine.
+ */
+export const sampleReviews = [
+  {
+    text: 'Balkonu kapattırdıktan sonra kışın da kullanır olduk. Ölçüye gelen usta montajı da yaptı, iş temiz bitti.',
+    name: 'Ayşe K.',
+    service: 'Katlanır cam balkon · Beylikdüzü',
+  },
+  {
+    text: 'Buğulanan iki ısıcamı çerçeveyi sökmeden değiştirdiler. Fiyatı baştan net söylediler, sonradan ekleme olmadı.',
+    name: 'Murat D.',
+    service: 'Isıcam değişimi · Esenyurt',
+  },
+  {
+    text: 'Banyoya ölçüye özel duşakabin yapıldı. Randevu saatine geldiler, montajdan sonra her yeri temizlediler.',
+    name: 'Elif S.',
+    service: 'Duşakabin · Avcılar',
+  },
+];
+
+/** SAMPLE projects for the slider. TODO owner: his own jobs and photos. */
+export const projects = [
+  { image: 'cam-balkon-cephe', alt: 'Apartman cephesinde cam balkonlar', place: 'Esenyurt · Katlanır sistem', title: 'Apartman cephesi, 6 balkon' },
+  { image: 'kis-bahcesi-teras', alt: 'Kış bahçesi teras', place: 'Beylikdüzü · Sürme sistem', title: 'Bahçe katı kış bahçesi' },
+  { image: 'balkon-korkuluk-bitki', alt: 'Bitkili balkonda cam korkuluk', place: 'Avcılar · Cam korkuluk', title: 'Teras korkuluğu' },
+  { image: 'cam-bolme-ofis', alt: 'Ofiste cam bölme', place: 'Başakşehir · Cam bölme', title: 'Ofis toplantı odası' },
+  { image: 'dusakabin-mermer', alt: 'Mermer banyoda duşakabin', place: 'Bahçeşehir · Duşakabin', title: 'Mermer banyo, profilsiz cam' },
+  { image: 'cam-balkon-blok', alt: 'Apartman bloğunda cam balkonlar', place: 'Büyükçekmece · Isıcamlı sistem', title: 'Site bloğu, 12 daire' },
+];
+
+/** Cam Rehberi (blog) topics. Posts are not written yet. */
+export const guidePosts = [
+  { image: 'cam-balkon-daire', cat: 'Cam balkon', title: 'Katlanır mı, sürme mi? Balkonunuza hangi sistem uyar?' },
+  { image: 'pencere-isicam', cat: 'Isıcam', title: 'Isıcam nedir, normal çift camdan farkı ne?' },
+  { image: 'cam-balkon-cephe', cat: 'Mevzuat', title: 'Cam balkon için yönetim izni gerekir mi?' },
+  { image: 'dusakabin-mermer', cat: 'Duşakabin', title: 'Duşakabin camı nasıl temizlenir, kireç nasıl önlenir?' },
 ];

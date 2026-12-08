@@ -2,173 +2,267 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
-import ServicesGrid from '../components/ServicesGrid.astro';
-import PriceTool from '../components/PriceTool.astro';
 import Steps from '../components/Steps.astro';
-import Areas from '../components/Areas.astro';
-import Reviews from '../components/Reviews.astro';
 import Faq from '../components/Faq.astro';
-import CtaBand from '../components/CtaBand.astro';
-import { business, districts, faqsFor, waLink } from '../data/site';
+import {
+  business, districts, services, faqsFor, waLink, priceSystems,
+  stats, startingPrices, sampleReviews, projects, guidePosts,
+} from '../data/site';
 import { faqPage } from '../data/schema';
 
-const faqs = faqsFor('home');
+const faqs = faqsFor('home').slice(0, 5);
 const title = `Cam Balkon, Isıcam ve Duşakabin | ${business.name} Esenyurt`;
 const description = `${business.name}: Esenyurt, Beylikdüzü, Avcılar ve İstanbul Avrupa yakasında katlanır, sürme ve giyotin cam balkon, ısıcam, duşakabin ve cam balkon tamiri.`;
+const quickSystems = priceSystems.slice(0, 3).map((s) => ({ id: s.id, label: s.name.replace(' cam balkon', '') }));
+const svcText: Record<string, string> = {
+  'cam-balkon': 'Katlanır, sürme ve giyotin sistemler, ısıcamlı seçenek.',
+  'isicam': 'Çift cam değişimi, buğulanan ve kırık cam yenileme.',
+  'dusakabin': 'Ölçüye özel temperli cam; şeffaf, buzlu veya füme.',
+  'cam-balkon-tamiri': 'Fitil, teker, kilit ve kol değişimi, her marka.',
+  'cam-korkuluk-cam-bolme': 'Merdiven, teras ve ofis için.',
+};
 ---
 <Layout title={title} description={description} schema={[faqPage(faqs)]}>
-  <!-- HERO -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">Cam firması · {business.region}</span>
-        <h1 class="h1">Esenyurt ve Avrupa yakasında cam balkon, ısıcam ve duşakabin</h1>
-        <p class="lead">Balkonunuzu ölçüyor, size uygun sistemi öneriyor, ölçüye özel üretip monte ediyoruz. Katlanır, sürme ve giyotin cam balkondan ısıcam değişimine kadar tek firma.</p>
-        <div class="hero-actions">
-          <a class="btn btn-wa" href={waLink('Merhaba, cam balkon için fiyat almak istiyorum.')} target="_blank" rel="noopener"><Icon name="chat" size={18} />WhatsApp'tan fiyat alın</a>
-          <a class="btn btn-line" href={`tel:${business.phones[0].tel}`}><Icon name="phone" size={18} />{business.phones[0].display}</a>
-        </div>
-        <ul class="trust">
-          <li><Icon name="ruler" size={18} /><span class="ph" title="Firma onayı bekleniyor">Ücretsiz keşif ve ölçü</span></li>
-          <li><Icon name="factory" size={18} />Ölçüye özel üretim</li>
-          <li><Icon name="shield" size={18} /><span class="ph" title="Firma onayı bekleniyor">Garantili montaj</span></li>
-        </ul>
+
+  <!-- HERO with stepped panels -->
+  <section class="hero2">
+    <Photo name="hero-cam-balkon-manzara" alt="Camla kapatılmış balkondan şehir manzarası" eager sizes="100vw" widths={[800, 1200, 1600, 2000]} />
+    <div class="wrap top">
+      <span class="eyebrow">{business.address.district} · Avrupa Yakası</span>
+      <h1 class="h1">Balkonunuz, dört mevsim yaşanan bir odaya dönüşsün.</h1>
+      <p class="lead">Cam balkon, ısıcam, duşakabin ve cam korkuluk. Ölçü, üretim ve montaj tek ekipten.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href={waLink('Merhaba, keşif randevusu almak istiyorum.')} target="_blank" rel="noopener">Keşif randevusu alın<Icon name="arrow" size={16} /></a>
+        <a class="btn btn-glass" href={waLink('Merhaba, cam balkon için fiyat almak istiyorum.')} target="_blank" rel="noopener"><Icon name="chat" size={17} />WhatsApp'tan yazın</a>
       </div>
-      <div class="hero-media">
-        <Photo name="hero-cam-balkon-manzara" alt="Camla kapatılmış balkondan şehir manzarası" eager sizes="(max-width: 860px) 100vw, 48vw" />
-        <a class="hero-card" href="/cam-balkon-fiyatlari/">
-          <span class="ic"><Icon name="calc" size={22} /></span>
-          <span><b>Cam balkon fiyat hesaplama</b><span>Ölçünüzü girin, m²'yi hemen görün</span></span>
-        </a>
+    </div>
+
+    <div class="wrap g4 steps-row">
+      <div class="hide-m"></div>
+      <div class="stepp st1">
+        <p class="num"><span class:list={{ ph: stats[0].placeholder }} title="Örnek değer, firma onayı bekleniyor">{stats[0].value}</span></p><p>{stats[0].label}</p>
+      </div>
+      <div class="stepp st2">
+        <div><p class="num"><span class:list={{ ph: stats[1].placeholder }} title="Örnek değer, firma onayı bekleniyor">{stats[1].value}</span></p><p>{stats[1].label}</p></div>
+        <div><p class="num">{stats[2].value}</p><p>{stats[2].label}</p></div>
+      </div>
+      <form class="stepp st3 qp" data-qp data-wa={business.whatsapp} novalidate>
+        <div><p class="t">Hızlı fiyat alın</p><p class="s">Ölçünüzü yazın, fiyatı WhatsApp'tan gönderelim.</p></div>
+        <fieldset class="seg" aria-label="Sistem">
+          {quickSystems.map((s, i) => <label><input type="radio" name="sys" value={s.label} checked={i === 0} /><span>{s.label}</span></label>)}
+        </fieldset>
+        <div class="two">
+          <label class="field"><span>Genişlik (m)</span><input name="w" inputmode="decimal" autocomplete="off" placeholder="3,40" /></label>
+          <label class="field"><span>Yükseklik (m)</span><input name="h" inputmode="decimal" autocomplete="off" placeholder="1,50" /></label>
+        </div>
+        <p class="out" data-out aria-live="polite">Seçilen sistem: {quickSystems[0].label}</p>
+        <a class="btn" data-wa-link href={waLink()} target="_blank" rel="noopener">WhatsApp'tan fiyat al<Icon name="arrow" size={16} /></a>
+      </form>
+    </div>
+  </section>
+
+  <!-- INTRO statement -->
+  <section class="section">
+    <div class="wrap g4">
+      <div class="s3 rv pm0" style="padding-right:40px">
+        <span class="eyebrow">{business.name}</span>
+        <p class="statement">{business.address.district}'ta evlere ve iş yerlerine ölçüye özel cam yapıyoruz. Keşfe gelen ekip, montajı yapan ekiptir; balkonunuzu ölçen usta, camınızı da takar.</p>
+      </div>
+      <div class="rv pm0" style="padding:0 24px;display:flex;flex-direction:column;justify-content:flex-end;gap:18px">
+        <p class="muted" style="font-size:15px">{districts.slice(1, 5).join(', ')} ve Avrupa Yakası'nın diğer ilçelerinde keşif ve montaj.</p>
+        <a class="btn btn-mist" href="#projeler" style="align-self:flex-start">Yaptığımız işler<Icon name="arrow" size={16} /></a>
       </div>
     </div>
   </section>
 
-  <!-- DISTRICTS STRIP -->
-  <div class="strip" aria-label="Hizmet verdiğimiz ilçeler">
-    <div class="wrap">
-      <b>Hizmet bölgelerimiz</b>
-      <ul>{districts.map((d) => <li>{d}</li>)}</ul>
-    </div>
-  </div>
-
-  <!-- SERVICES -->
-  <section class="section" id="hizmetler">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="eyebrow">Hizmetlerimiz</span>
-          <h2 class="h2">Evinizdeki her cam işi için</h2>
-          <p class="lead">Yeni cam balkondan kırık bir ısıcamın değişimine kadar ölçü, üretim ve montajı kendi ekibimizle yapıyoruz.</p>
-        </div>
-        <a class="link-arrow" href="/iletisim/">Aradığınızı bulamadınız mı? Sorun<Icon name="arrow" size={18} /></a>
+  <!-- SERVICES switcher -->
+  <section class="section" id="hizmetler" style="padding-top:0">
+    <div class="wrap g4 svc2">
+      <div class="s2 media" aria-hidden="true">
+        {services.map((s, i) => <Photo class={i === 0 ? 'on' : ''} name={s.image} alt="" sizes="(max-width: 900px) 100vw, 50vw" />)}
       </div>
-      <ServicesGrid />
+      <div class="s2 list pm0">
+        <span class="eyebrow">Hizmetlerimiz</span>
+        <h2 class="h2" style="margin-bottom:28px">Ne yapıyoruz</h2>
+        <div class="rows">
+          {services.map((s, i) => (
+            <a class:list={['svc-row', { on: i === 0 }]} href={`/${s.slug}/`} data-i={i}>
+              <span class="n">0{i + 1}</span>
+              <span><span class="nm">{s.name}</span><span class="d">{svcText[s.slug] ?? s.short}</span></span>
+              <span class="sq line"><Icon name="arrow" size={16} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- PRICE BAND -->
+  <!-- PROJECTS slider -->
+  <section class="section paper" id="projeler">
+    <div class="wrap">
+      <div class="g4 slider-head">
+        <div class="s2"><span class="eyebrow">Projeler</span><h2 class="h2">Yaptığımız işler</h2></div>
+        <p class="hide-m muted" style="padding:0 24px;font-size:15px">Her proje; ilçe, sistem ve cam bilgisiyle.</p>
+        <div class="arrows">
+          <button type="button" data-dir="-1" aria-label="Önceki proje"><Icon name="arrow" size={18} class="flip" /></button>
+          <button type="button" data-dir="1" aria-label="Sonraki proje"><Icon name="arrow" size={18} /></button>
+        </div>
+      </div>
+      <div class="track" data-track>
+        {projects.map((p) => (
+          <a class="proj card" href="#projeler">
+            <Photo name={p.image} alt={p.alt} sizes="(max-width: 640px) 84vw, 420px" widths={[480, 800, 1000]} />
+            <div class="meta"><div><small>{p.place}</small><b>{p.title}</b></div><span class="sq"><Icon name="arrow" size={16} /></span></div>
+          </a>
+        ))}
+      </div>
+      <p class="muted" style="margin-top:14px;font-size:12.5px"><span class="ph" title="Örnek içerik">Örnek proje adları ve temsilî fotoğraflar.</span> Sitede firmanın kendi işleri yer alacak.</p>
+    </div>
+  </section>
+
+  <!-- PRICES -->
   <section class="section dark" id="fiyat">
-    <div class="wrap price-band-grid">
-      <div>
-        <span class="eyebrow">Cam balkon fiyatları 2026</span>
-        <h2 class="h2">Ölçünüzü girin, cam balkon m²'sini hemen görün</h2>
-        <p class="lead" style="margin-top:18px">Balkonunuzun genişliğini ve yüksekliğini yazın, sistemi seçin. Ölçüleriniz tek dokunuşla WhatsApp'tan bize gelsin, m² fiyatını ve toplam teklifi aynı gün iletelim.</p>
-        <ul>
-          <li><Icon name="check" size={18} />Katlanır, sürme, giyotin ve ısıcamlı sistemler</li>
-          <li><Icon name="check" size={18} />Fiyatı sistem, cam türü, renk ve köşe sayısı belirler</li>
-          <li><Icon name="check" size={18} />Kesin fiyat ölçü alındıktan sonra yazılı verilir</li>
-        </ul>
-        <p style="margin-top:28px"><a class="link-arrow" style="color:var(--accent-glow)" href="/cam-balkon-fiyatlari/">Fiyatı neler etkiler?<Icon name="arrow" size={18} /></a></p>
+    <div class="wrap g4" style="align-items:end">
+      <div class="s2 pm0" style="padding-right:40px">
+        <span class="eyebrow">Fiyatlar · 2026</span>
+        <h2 class="h2">Cam balkon fiyatları</h2>
+        <p class="lead" style="margin:16px 0 26px">Fiyat; sistem, cam kalınlığı ve metrekareye göre değişir. Ölçünüzü gönderin, net fiyatı aynı gün iletelim.</p>
+        <a class="btn btn-accent" href="/cam-balkon-fiyatlari/">Fiyat hesaplayın<Icon name="arrow" size={16} /></a>
       </div>
-      <PriceTool compact />
+      <div class="s2 prices3">
+        {startingPrices.map((p) => (
+          <div><small>{p.name}</small><b><span class:list={{ ph: p.placeholder }} title="Örnek fiyat, firma onayı bekleniyor">{p.from}</span></b><span>m² başına, başlayan</span></div>
+        ))}
+      </div>
     </div>
   </section>
 
   <!-- STEPS -->
   <section class="section">
     <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="eyebrow">Nasıl çalışıyoruz</span>
-          <h2 class="h2">Keşiften montaja dört adım</h2>
-        </div>
-      </div>
+      <div class="g4" style="margin-bottom:44px"><div class="s2"><span class="eyebrow">Nasıl çalışıyoruz</span><h2 class="h2">Dört adımda camınız takılı</h2></div></div>
       <Steps />
     </div>
   </section>
 
-  <!-- RECENT WORK -->
-  <section class="section paper">
+  <!-- REVIEWS over photo -->
+  <section class="reviews2">
+    <Photo name="kis-bahcesi-teras" alt="" sizes="100vw" widths={[800, 1200, 1600, 2000]} />
     <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="eyebrow">Son işlerimiz</span>
-          <h2 class="h2">Avrupa yakasından tamamlanan işler</h2>
-          <p class="lead">Taslak: bu alan firmanın kendi iş fotoğrafları ve videolarıyla, ilçe bilgisiyle birlikte doldurulacak.</p>
-        </div>
-      </div>
-      <div class="gallery">
-        <Photo class="g1 rv" name="cam-balkon-blok" alt="Apartman bloğunda cam balkonlar" tag="Cam balkon · Örnek" sizes="(max-width: 860px) 100vw, 58vw" />
-        <Photo class="g2 rv" name="dusakabin-beyaz" alt="Beyaz banyoda cam duşakabin" tag="Duşakabin · Örnek" sizes="(max-width: 860px) 50vw, 42vw" />
-        <Photo class="g3 rv" name="kis-bahcesi-teras" alt="Cam paneller ve korkulukla çevrili teras" tag="Kış bahçesi · Örnek" sizes="(max-width: 860px) 50vw, 42vw" />
-        <Photo class="g4 rv" name="cam-korkuluk-detay" alt="Paslanmaz bağlantılı cam korkuluk detayı" tag="Cam korkuluk · Örnek" sizes="(max-width: 860px) 50vw, 33vw" />
-        <Photo class="g5 rv" name="cam-bolme-ofis" alt="Ofiste cam bölme duvar" tag="Cam bölme · Örnek" sizes="(max-width: 860px) 50vw, 33vw" />
-        <Photo class="g6 rv" name="cam-balkon-daire" alt="Modern apartmanda camlı balkon" tag="Cam balkon · Örnek" sizes="(max-width: 860px) 33vw, 33vw" />
-      </div>
-    </div>
-  </section>
-
-  <!-- WHY -->
-  <section class="section">
-    <div class="wrap why-grid">
+      <h2 class="h2" style="max-width:760px">Müşterilerimizin kendi sözleriyle: cam evlerinde neyi değiştirdi?</h2>
       <div>
-        <span class="eyebrow">Neden biz</span>
-        <h2 class="h2">Söz verdiğimiz gün, söz verdiğimiz fiyat</h2>
-        <p class="lead" style="margin-top:18px">Cam işinde farkı ölçünün doğruluğu ve montajın temizliği yaratır. İşi baştan sona aynı ekip yapar.</p>
-      </div>
-      <ul class="why-list">
-        <li class="rv"><Icon name="ruler" size={26} /><h3>Doğru ölçü</h3><p>Ölçüyü montajı yapacak ekip alır; kayma, boşluk ve su alma riskini baştan önleriz.</p></li>
-        <li class="rv"><Icon name="calc" size={26} /><h3>Yazılı, net fiyat</h3><p>Teklifte sistem, cam, renk ve aksesuar tek tek yazar. Montaj günü fiyat değişmez.</p></li>
-        <li class="rv"><Icon name="shield" size={26} /><h3>Garanti</h3><p><span class="ph" title="Firma onayı bekleniyor">Profil, cam ve işçilik için garanti veriyoruz; süre ve kapsam teklifte yazılıdır.</span></p></li>
-        <li class="rv"><Icon name="wrench" size={26} /><h3>Montaj sonrası servis</h3><p>Fitil, teker, kilit ve ayar için arayın; kendi taktığımız sistemlere ve diğer markalara servis veriyoruz.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- AREAS -->
-  <section class="section tight paper">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="eyebrow">Hizmet bölgeleri</span>
-          <h2 class="h2">İstanbul Avrupa yakasında yanınızdayız</h2>
+        <div class="rev-grid">
+          {sampleReviews.map((r) => (
+            <figure class="rev card">
+              <div class="stars" role="img" aria-label="5 üzerinden 5 yıldız">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={16} />)}</div>
+              <blockquote><span class="ph" title="Örnek yorum, gerçek Google yorumuyla değiştirilecek">{r.text}</span></blockquote>
+              <figcaption><span><b>— {r.name}</b><br /><span>{r.service}</span></span><span class="sq">G</span></figcaption>
+            </figure>
+          ))}
         </div>
-        <a class="link-arrow" href="/hizmet-bolgeleri/">Tüm bölgeler<Icon name="arrow" size={18} /></a>
+        <p class="rev-note" style="margin-top:12px">Taslak: örnek yorumlar. Yayından önce firmanın gerçek Google yorumlarıyla değiştirilecek.</p>
       </div>
-      <Areas />
-    </div>
-  </section>
-
-  <!-- REVIEWS -->
-  <section class="section tight">
-    <div class="wrap">
-      <Reviews />
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="section paper" id="sss">
+  <section class="section" id="sss">
     <div class="wrap faq-grid">
       <div>
         <span class="eyebrow">Sık sorulan sorular</span>
-        <h2 class="h2">Cam balkon ve ısıcam hakkında merak edilenler</h2>
-        <p class="lead" style="margin-top:18px">Sorunuzun cevabı burada yoksa WhatsApp'tan yazın, aynı gün dönelim.</p>
-        <p style="margin-top:24px"><a class="link-arrow" href="/sss/">Tüm sorular<Icon name="arrow" size={18} /></a></p>
+        <h2 class="h2">Karar vermeden önce</h2>
+        <p class="lead" style="margin:16px 0 26px">Cevabını bulamadığınız bir soru varsa yazın, aynı gün dönelim.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn btn-accent" href={waLink('Merhaba, bir sorum var.')} target="_blank" rel="noopener">Soru sorun<Icon name="arrow" size={16} /></a>
+          <a class="btn btn-line" href="/sss/">Tüm sorular</a>
+        </div>
+        <svg class="panes hide-m" width="190" height="150" viewBox="0 0 190 150" aria-hidden="true"><rect x="20" y="30" width="90" height="110" fill="#4cc3e6" fill-opacity=".18" stroke="#0a1a24" stroke-width="1" transform="rotate(-8 65 85)"></rect><rect x="62" y="16" width="90" height="110" fill="#ffffff" fill-opacity=".5" stroke="#0a1a24" stroke-width="1" transform="rotate(6 107 71)"></rect></svg>
       </div>
-      <Faq items={faqs} />
+      <Faq items={faqs} openFirst={false} />
     </div>
   </section>
 
-  <CtaBand />
+  <!-- GUIDE (blog) -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="g4" style="align-items:end;margin-bottom:36px;border-top:1px solid var(--line);padding-top:100px">
+        <div class="s2"><span class="eyebrow">Cam Rehberi</span><h2 class="h2">Bilmeniz gerekenler</h2></div>
+        <div class="hide-m"></div>
+        <p class="muted" style="justify-self:end;font-size:14px">Yazılar yakında</p>
+      </div>
+      <div class="g4 posts">
+        {guidePosts.map((p) => (
+          <article class="post card">
+            <Photo name={p.image} alt="" sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 25vw" widths={[480, 800]} />
+            <small><em>{p.cat}</em> · Yakında</small>
+            <b>{p.title}</b>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT split -->
+  <section class="contact2 g4" id="iletisim">
+    <div class="s2 txt">
+      <span class="eyebrow">İletişim</span>
+      <h2 class="h2" style="font-size:clamp(2.1rem,3.8vw,3.4rem)">Ölçü almaya bugün gelelim.</h2>
+      <p class="lead" style="margin-top:16px">{districts.join(', ')}.</p>
+      <div class="tiles">
+        <a class="tile card" href={`tel:${business.phones[0].tel}`}><span><small>Telefon</small><b>{business.phones[0].display}</b></span><span class="sq"><Icon name="phone" size={16} /></span></a>
+        <a class="tile card" href={waLink('Merhaba, web sitenizden yazıyorum.')} target="_blank" rel="noopener"><span><small>WhatsApp</small><b>Mesaj gönderin</b></span><span class="sq"><Icon name="chat" size={16} /></span></a>
+        <a class="tile card" href={business.mapsUrl} target="_blank" rel="noopener"><span><small>Adres · {business.hours.label}</small><b>{business.address.street}, {business.address.district}</b></span><span class="sq"><Icon name="pin" size={16} /></span></a>
+      </div>
+    </div>
+    <div class="s2 media zoom">
+      <Photo name="cam-balkon-daire" alt="Camla kapatılmış balkon" sizes="(max-width: 900px) 100vw, 50vw" />
+    </div>
+  </section>
 </Layout>
+
+<script>
+  // quick price
+  document.querySelectorAll<HTMLFormElement>('[data-qp]').forEach((f) => {
+    const out = f.querySelector<HTMLElement>('[data-out]')!;
+    const link = f.querySelector<HTMLAnchorElement>('[data-wa-link]')!;
+    const n = (v: FormDataEntryValue | null) => parseFloat(String(v ?? '').trim().replace(',', '.'));
+    const up = () => {
+      const d = new FormData(f);
+      const sys = String(d.get('sys'));
+      const w = String(d.get('w') ?? ''), h = String(d.get('h') ?? '');
+      const a = n(w) * n(h);
+      const ok = a > 0 && a < 200;
+      const m2 = ok ? a.toFixed(2).replace('.', ',') : '';
+      out.textContent = ok ? `${sys} · yaklaşık ${m2} m²` : `Seçilen sistem: ${sys}`;
+      const msg = `Merhaba, ${sys.toLowerCase()} cam balkon için fiyat almak istiyorum.${ok ? ` Ölçü: ${w} x ${h} m (${m2} m²).` : ''}`;
+      link.href = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(msg)}`;
+    };
+    f.addEventListener('input', up);
+    f.addEventListener('submit', (e) => e.preventDefault());
+    up();
+  });
+
+  // services switcher: hover or focus a row to swap the photo
+  const rows = document.querySelectorAll<HTMLElement>('.svc-row');
+  const pics = document.querySelectorAll<HTMLElement>('.svc2 .media .photo');
+  const pick = (i: number) => {
+    rows.forEach((r, k) => r.classList.toggle('on', k === i));
+    pics.forEach((p, k) => p.classList.toggle('on', k === i));
+  };
+  rows.forEach((r, i) => { r.addEventListener('mouseenter', () => pick(i)); r.addEventListener('focus', () => pick(i)); });
+
+  // project slider: arrows step one card
+  const track = document.querySelector<HTMLElement>('[data-track]');
+  document.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach((b) => b.addEventListener('click', () => {
+    if (!track) return;
+    const dir = Number(b.dataset.dir);
+    const cards = [...track.children] as HTMLElement[];
+    const base = cards[0].offsetLeft, x = track.scrollLeft;
+    const target = dir > 0 ? cards.find((c) => c.offsetLeft - base > x + 5) : cards.reverse().find((c) => c.offsetLeft - base < x - 5);
+    track.scrollTo({ left: target ? target.offsetLeft - base : dir > 0 ? track.scrollWidth : 0, behavior: 'smooth' });
+  }));
+</script>
+
+<style>
+  :global(.flip) { transform: scaleX(-1); }
+</style>
