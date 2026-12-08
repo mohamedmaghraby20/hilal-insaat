@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import { services } from '../data/site';
+interface Props { exclude?: string }
+const { exclude } = Astro.props;
+const list = services.filter((s) => s.slug !== exclude);
+const featured = !exclude;
+---
+<div class:list={['svc-grid', { four: list.length === 4 }]}>
+  {list.map((s, i) => (
+    <a class:list={['svc', 'rv', { feature: featured && i === 0 }]} href={`/${s.slug}/`}>
+      <Photo name={s.image} alt={s.alt} sizes={featured && i === 0 ? '(max-width: 640px) 100vw, 40vw' : '(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 33vw'} />
+      <div class="svc-body">
+        <Icon name={s.icon} size={26} class="ic" />
+        <h3 class="h3">{s.name}</h3>
+        <p>{s.short}</p>
+        {featured && i === 0 && <div class="chips"><span>Katlanır</span><span>Sürme</span><span>Giyotin</span><span>Isıcamlı</span></div>}
+        <span class="link-arrow">Detaylar<Icon name="arrow" size={18} /></span>
+      </div>
+    </a>
+  ))}
+</div>

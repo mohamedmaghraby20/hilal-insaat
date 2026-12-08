@@ -1,0 +1,58 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import Areas from '../../components/Areas.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { business, districts, services } from '../../data/site';
+import { breadcrumb } from '../../data/schema';
+
+const path = '/hizmet-bolgeleri/';
+const title = `Hizmet Bölgeleri: Avrupa Yakası Cam Firması | ${business.name}`;
+const description = `${business.name}: Esenyurt, Beylikdüzü, Avcılar, Başakşehir ve tüm Avrupa yakasında cam balkon, ısıcam, duşakabin ve cam balkon tamiri.`;
+---
+<Layout title={title} description={description} schema={[breadcrumb([{ name: 'Hizmet bölgeleri', path }])]}>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav aria-label="Konum">
+        <ol class="crumbs" style="list-style:none;padding:0;margin:0 0 26px">
+          <li><a href="/">Ana sayfa</a></li>
+          <li><span aria-current="page">Hizmet bölgeleri</span></li>
+        </ol>
+      </nav>
+      <span class="eyebrow">Hizmet bölgeleri</span>
+      <h1 class="h1" style="font-size:clamp(2.2rem,4.6vw,3.6rem);max-width:18ch">İstanbul Avrupa yakasında cam firması</h1>
+      <p class="lead">Atölyemiz {business.address.district}'ta. Aşağıdaki ilçelerde keşif, ölçü, montaj ve servis için adresinize geliyoruz.</p>
+    </div>
+  </section>
+
+  <section class="section tight paper">
+    <div class="wrap">
+      <Areas />
+      <p class="hint" style="margin-top:20px">Listede olmayan bir ilçedeyseniz yine de yazın; uygunluk durumunu hemen bildirelim.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose">
+        <span class="eyebrow">Her ilçede aynı hizmet</span>
+        <h2 class="h2" style="margin-top:0">Bölgenizde yaptığımız işler</h2>
+        <p>{districts.join(', ')} ilçelerinde şu hizmetleri veriyoruz:</p>
+        <ul>
+          {services.map((s) => <li><a href={`/${s.slug}/`}>{s.name}</a>: {s.short}</li>)}
+        </ul>
+        <p><span class="ph" title="Firma fotoğrafları bekleniyor">Taslak: firma iş fotoğraflarını gönderdiğinde, her ilçeden tamamlanan işler bu sayfaya ilçe adıyla eklenecek.</span> Yalnızca gerçek iş yapılan ilçeler için ayrı içerik hazırlanacak.</p>
+      </div>
+      <div>
+        <div class="tool">
+          <h2 class="h3" style="margin-bottom:12px">Bölgenize ne zaman gelebiliriz?</h2>
+          <p class="muted" style="margin-bottom:20px">İlçenizi ve ihtiyacınızı yazın, keşif için uygun günü bildirelim.</p>
+          <a class="btn btn-wa" href={`https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Merhaba, keşif randevusu almak istiyorum. İlçem: ')}`} target="_blank" rel="noopener"><Icon name="chat" size={18} />WhatsApp'tan randevu</a>
+          <a class="btn btn-line" style="width:100%;margin-top:10px" href={`tel:${business.phones[0].tel}`}><Icon name="phone" size={18} />{business.phones[0].display}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>

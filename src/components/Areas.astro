@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro';
+import { districts } from '../data/site';
+---
+<ul class="areas">
+  {districts.map((d) => <li class="rv"><Icon name="pin" size={18} /><span class="ph" title="Firma onayı bekleniyor">{d}</span></li>)}
+</ul>

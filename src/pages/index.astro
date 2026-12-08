@@ -1,0 +1,174 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
+import PriceTool from '../components/PriceTool.astro';
+import Steps from '../components/Steps.astro';
+import Areas from '../components/Areas.astro';
+import Reviews from '../components/Reviews.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { business, districts, faqsFor, waLink } from '../data/site';
+import { faqPage } from '../data/schema';
+
+const faqs = faqsFor('home');
+const title = `Cam Balkon, Isıcam ve Duşakabin | ${business.name} Esenyurt`;
+const description = `${business.name}: Esenyurt, Beylikdüzü, Avcılar ve İstanbul Avrupa yakasında katlanır, sürme ve giyotin cam balkon, ısıcam, duşakabin ve cam balkon tamiri.`;
+---
+<Layout title={title} description={description} schema={[faqPage(faqs)]}>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Cam firması · {business.region}</span>
+        <h1 class="h1">Esenyurt ve Avrupa yakasında cam balkon, ısıcam ve duşakabin</h1>
+        <p class="lead">Balkonunuzu ölçüyor, size uygun sistemi öneriyor, ölçüye özel üretip monte ediyoruz. Katlanır, sürme ve giyotin cam balkondan ısıcam değişimine kadar tek firma.</p>
+        <div class="hero-actions">
+          <a class="btn btn-wa" href={waLink('Merhaba, cam balkon için fiyat almak istiyorum.')} target="_blank" rel="noopener"><Icon name="chat" size={18} />WhatsApp'tan fiyat alın</a>
+          <a class="btn btn-line" href={`tel:${business.phones[0].tel}`}><Icon name="phone" size={18} />{business.phones[0].display}</a>
+        </div>
+        <ul class="trust">
+          <li><Icon name="ruler" size={18} /><span class="ph" title="Firma onayı bekleniyor">Ücretsiz keşif ve ölçü</span></li>
+          <li><Icon name="factory" size={18} />Ölçüye özel üretim</li>
+          <li><Icon name="shield" size={18} /><span class="ph" title="Firma onayı bekleniyor">Garantili montaj</span></li>
+        </ul>
+      </div>
+      <div class="hero-media">
+        <Photo name="hero-cam-balkon-manzara" alt="Camla kapatılmış balkondan şehir manzarası" eager sizes="(max-width: 860px) 100vw, 48vw" />
+        <a class="hero-card" href="/cam-balkon-fiyatlari/">
+          <span class="ic"><Icon name="calc" size={22} /></span>
+          <span><b>Cam balkon fiyat hesaplama</b><span>Ölçünüzü girin, m²'yi hemen görün</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISTRICTS STRIP -->
+  <div class="strip" aria-label="Hizmet verdiğimiz ilçeler">
+    <div class="wrap">
+      <b>Hizmet bölgelerimiz</b>
+      <ul>{districts.map((d) => <li>{d}</li>)}</ul>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="section" id="hizmetler">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Hizmetlerimiz</span>
+          <h2 class="h2">Evinizdeki her cam işi için</h2>
+          <p class="lead">Yeni cam balkondan kırık bir ısıcamın değişimine kadar ölçü, üretim ve montajı kendi ekibimizle yapıyoruz.</p>
+        </div>
+        <a class="link-arrow" href="/iletisim/">Aradığınızı bulamadınız mı? Sorun<Icon name="arrow" size={18} /></a>
+      </div>
+      <ServicesGrid />
+    </div>
+  </section>
+
+  <!-- PRICE BAND -->
+  <section class="section dark" id="fiyat">
+    <div class="wrap price-band-grid">
+      <div>
+        <span class="eyebrow">Cam balkon fiyatları 2026</span>
+        <h2 class="h2">Ölçünüzü girin, cam balkon m²'sini hemen görün</h2>
+        <p class="lead" style="margin-top:18px">Balkonunuzun genişliğini ve yüksekliğini yazın, sistemi seçin. Ölçüleriniz tek dokunuşla WhatsApp'tan bize gelsin, m² fiyatını ve toplam teklifi aynı gün iletelim.</p>
+        <ul>
+          <li><Icon name="check" size={18} />Katlanır, sürme, giyotin ve ısıcamlı sistemler</li>
+          <li><Icon name="check" size={18} />Fiyatı sistem, cam türü, renk ve köşe sayısı belirler</li>
+          <li><Icon name="check" size={18} />Kesin fiyat ölçü alındıktan sonra yazılı verilir</li>
+        </ul>
+        <p style="margin-top:28px"><a class="link-arrow" style="color:var(--accent-glow)" href="/cam-balkon-fiyatlari/">Fiyatı neler etkiler?<Icon name="arrow" size={18} /></a></p>
+      </div>
+      <PriceTool compact />
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Nasıl çalışıyoruz</span>
+          <h2 class="h2">Keşiften montaja dört adım</h2>
+        </div>
+      </div>
+      <Steps />
+    </div>
+  </section>
+
+  <!-- RECENT WORK -->
+  <section class="section paper">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Son işlerimiz</span>
+          <h2 class="h2">Avrupa yakasından tamamlanan işler</h2>
+          <p class="lead">Taslak: bu alan firmanın kendi iş fotoğrafları ve videolarıyla, ilçe bilgisiyle birlikte doldurulacak.</p>
+        </div>
+      </div>
+      <div class="gallery">
+        <Photo class="g1 rv" name="cam-balkon-blok" alt="Apartman bloğunda cam balkonlar" tag="Cam balkon · Örnek" sizes="(max-width: 860px) 100vw, 58vw" />
+        <Photo class="g2 rv" name="dusakabin-beyaz" alt="Beyaz banyoda cam duşakabin" tag="Duşakabin · Örnek" sizes="(max-width: 860px) 50vw, 42vw" />
+        <Photo class="g3 rv" name="kis-bahcesi-teras" alt="Cam paneller ve korkulukla çevrili teras" tag="Kış bahçesi · Örnek" sizes="(max-width: 860px) 50vw, 42vw" />
+        <Photo class="g4 rv" name="cam-korkuluk-detay" alt="Paslanmaz bağlantılı cam korkuluk detayı" tag="Cam korkuluk · Örnek" sizes="(max-width: 860px) 50vw, 33vw" />
+        <Photo class="g5 rv" name="cam-bolme-ofis" alt="Ofiste cam bölme duvar" tag="Cam bölme · Örnek" sizes="(max-width: 860px) 50vw, 33vw" />
+        <Photo class="g6 rv" name="cam-balkon-daire" alt="Modern apartmanda camlı balkon" tag="Cam balkon · Örnek" sizes="(max-width: 860px) 33vw, 33vw" />
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section">
+    <div class="wrap why-grid">
+      <div>
+        <span class="eyebrow">Neden biz</span>
+        <h2 class="h2">Söz verdiğimiz gün, söz verdiğimiz fiyat</h2>
+        <p class="lead" style="margin-top:18px">Cam işinde farkı ölçünün doğruluğu ve montajın temizliği yaratır. İşi baştan sona aynı ekip yapar.</p>
+      </div>
+      <ul class="why-list">
+        <li class="rv"><Icon name="ruler" size={26} /><h3>Doğru ölçü</h3><p>Ölçüyü montajı yapacak ekip alır; kayma, boşluk ve su alma riskini baştan önleriz.</p></li>
+        <li class="rv"><Icon name="calc" size={26} /><h3>Yazılı, net fiyat</h3><p>Teklifte sistem, cam, renk ve aksesuar tek tek yazar. Montaj günü fiyat değişmez.</p></li>
+        <li class="rv"><Icon name="shield" size={26} /><h3>Garanti</h3><p><span class="ph" title="Firma onayı bekleniyor">Profil, cam ve işçilik için garanti veriyoruz; süre ve kapsam teklifte yazılıdır.</span></p></li>
+        <li class="rv"><Icon name="wrench" size={26} /><h3>Montaj sonrası servis</h3><p>Fitil, teker, kilit ve ayar için arayın; kendi taktığımız sistemlere ve diğer markalara servis veriyoruz.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- AREAS -->
+  <section class="section tight paper">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Hizmet bölgeleri</span>
+          <h2 class="h2">İstanbul Avrupa yakasında yanınızdayız</h2>
+        </div>
+        <a class="link-arrow" href="/hizmet-bolgeleri/">Tüm bölgeler<Icon name="arrow" size={18} /></a>
+      </div>
+      <Areas />
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section tight">
+    <div class="wrap">
+      <Reviews />
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section paper" id="sss">
+    <div class="wrap faq-grid">
+      <div>
+        <span class="eyebrow">Sık sorulan sorular</span>
+        <h2 class="h2">Cam balkon ve ısıcam hakkında merak edilenler</h2>
+        <p class="lead" style="margin-top:18px">Sorunuzun cevabı burada yoksa WhatsApp'tan yazın, aynı gün dönelim.</p>
+        <p style="margin-top:24px"><a class="link-arrow" href="/sss/">Tüm sorular<Icon name="arrow" size={18} /></a></p>
+      </div>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>

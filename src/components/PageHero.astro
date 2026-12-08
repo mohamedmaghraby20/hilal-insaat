@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import { business, waLink } from '../data/site';
+interface Props {
+  crumbs: { name: string; path: string }[];
+  eyebrow: string;
+  title: string;
+  lead: string;
+  image: string;
+  alt: string;
+  message: string;
+  secondary?: { href: string; label: string };
+}
+const { crumbs, eyebrow, title, lead, image, alt, message, secondary } = Astro.props;
+---
+<section class="page-hero">
+  <div class="wrap">
+    <nav aria-label="Konum">
+      <ol class="crumbs" style="list-style:none;padding:0;margin:0 0 26px">
+        <li><a href="/">Ana sayfa</a></li>
+        {crumbs.map((c, i) => <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>)}
+      </ol>
+    </nav>
+    <div class="page-hero-grid">
+      <div>
+        <span class="eyebrow">{eyebrow}</span>
+        <h1 class="h1" style="font-size:clamp(2.2rem,4.6vw,3.6rem)">{title}</h1>
+        <p class="lead">{lead}</p>
+        <div class="hero-actions">
+          <a class="btn btn-wa" href={waLink(message)} target="_blank" rel="noopener"><Icon name="chat" size={18} />WhatsApp'tan fiyat alın</a>
+          {secondary
+            ? <a class="btn btn-line" href={secondary.href}>{secondary.label}<Icon name="arrow" size={18} /></a>
+            : <a class="btn btn-line" href={`tel:${business.phones[0].tel}`}><Icon name="phone" size={18} />Hemen arayın</a>}
+        </div>
+      </div>
+      <Photo name={image} alt={alt} eager />
+    </div>
+  </div>
+</section>

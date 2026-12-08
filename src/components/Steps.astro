@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+const steps = [
+  { icon: 'ruler', t: 'Keşif ve ölçü', d: 'Randevu gününde adresinize gelip ölçü alıyor, balkonunuza uygun sistemi birlikte seçiyoruz.' },
+  { icon: 'calc', t: 'Net teklif', d: 'Sistem, cam ve renk seçimine göre yazılı fiyat veriyoruz. Sonradan eklenen sürpriz kalem olmaz.' },
+  { icon: 'factory', t: 'Ölçüye özel üretim', d: 'Profil ve camlar sizin ölçünüze göre kesilir; temperli camlar işlemden önce kesinleşir.' },
+  { icon: 'truck', t: 'Montaj ve teslim', d: 'Ekibimiz montajı yapar, sistemi ayarlar, kullanımı gösterir ve alanı temiz bırakır.' },
+];
+---
+<ol class="steps" style="padding:0;margin:0;list-style:none">
+  {steps.map((s) => (
+    <li class="step rv">
+      <div class="ic"><Icon name={s.icon} size={24} /></div>
+      <h3>{s.t}</h3>
+      <p>{s.d}</p>
+    </li>
+  ))}
+</ol>

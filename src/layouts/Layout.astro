@@ -1,0 +1,156 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import { business, nav, services, districts, waLink, SITE_URL } from '../data/site';
+import { localBusiness } from '../data/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  schema?: object[];
+  /** DRAFT: every page stays out of search until launch. Set false only on the final domain. */
+  noindex?: boolean;
+}
+
+const { title, description, image = '/og.jpg', schema = [], noindex = true } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, SITE_URL).href;
+const ogImage = new URL(image, SITE_URL).href;
+const ld = [localBusiness(), ...schema];
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+const wa = waLink('Merhaba, web sitenizden yazıyorum. Fiyat bilgisi almak istiyorum.');
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="geo.region" content="TR-34" />
+    <meta name="geo.placename" content={`${business.address.district}, İstanbul`} />
+    {/* TODO launch: <meta name="google-site-verification" content="..."> and msvalidate.01 for Bing */}
+    {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">İçeriğe geç</a>
+    <div class="ribbon" role="note">
+      <b>Taslak önizleme.</b> Fotoğraflar temsilidir, firma bilgileri onay bekliyor.<span class="more"> Firma adı, iletişim bilgileri, hizmet bölgeleri ve fiyatlar teyit edilecek; <span class="ph" title="Firma onayı bekleniyor">kesik çizgili</span> metinler firma tarafından onaylanacak.</span>
+    </div>
+
+    <header class="site-header">
+      <div class="wrap">
+        <Logo />
+        <nav class="nav" aria-label="Ana menü">
+          {nav.map((n) => <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+        <div class="header-cta">
+          <a class="btn btn-line btn-sm" href={`tel:${business.phones[0].tel}`}><Icon name="phone" size={17} />{business.phones[0].display}</a>
+          <a class="btn btn-wa btn-sm" href={wa} target="_blank" rel="noopener"><Icon name="chat" size={17} />WhatsApp</a>
+        </div>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menüyü aç">
+          <Icon name="menu" size={22} />
+        </button>
+      </div>
+    </header>
+    <nav class="mobile-nav" id="mnav" aria-label="Mobil menü">
+      <a href="/">Ana sayfa <Icon name="arrow" /></a>
+      {services.map((s) => <a href={`/${s.slug}/`}>{s.name} <Icon name="arrow" /></a>)}
+      <a href="/cam-balkon-fiyatlari/">Cam balkon fiyat hesaplama <Icon name="arrow" /></a>
+      <a href="/hizmet-bolgeleri/">Hizmet bölgeleri <Icon name="arrow" /></a>
+      <a href="/sss/">Sık sorulan sorular <Icon name="arrow" /></a>
+      <a href="/iletisim/">İletişim <Icon name="arrow" /></a>
+    </nav>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <Logo sub={false} />
+            <p>{business.region} genelinde cam balkon, ısıcam, duşakabin ve cam balkon tamiri. Ölçü, üretim ve montaj tek elden.</p>
+          </div>
+          <div>
+            <h3>Hizmetler</h3>
+            <ul>
+              {services.map((s) => <li><a href={`/${s.slug}/`}>{s.name}</a></li>)}
+              <li><a href="/cam-balkon-fiyatlari/">Fiyat hesaplama</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Bölgeler</h3>
+            <ul>
+              {districts.slice(0, 6).map((d) => <li><a href="/hizmet-bolgeleri/">{d}</a></li>)}
+              <li><a href="/hizmet-bolgeleri/">Tüm bölgeler</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>İletişim</h3>
+            <ul>
+              {business.phones.map((p) => <li><a href={`tel:${p.tel}`}>{p.display}</a></li>)}
+              <li><a href={wa} target="_blank" rel="noopener">WhatsApp</a></li>
+              <li>{business.address.district} / İstanbul</li>
+              <li>{business.hours.label}</li>
+              <li><a href="/sss/">Sık sorulan sorular</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>© {year} {business.legalName}</span>
+          <span>{business.address.street}, {business.address.district} / İstanbul</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="mbar">
+      <a class="btn btn-line" href={`tel:${business.phones[0].tel}`}><Icon name="phone" size={18} />Ara</a>
+      <a class="btn btn-wa" href={wa} target="_blank" rel="noopener"><Icon name="chat" size={18} />WhatsApp</a>
+    </div>
+
+    <script>
+      // mobile menu
+      const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+      const menu = document.getElementById('mnav');
+      btn?.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        const header = document.querySelector('.site-header');
+        if (menu && header) menu.style.top = `${header.getBoundingClientRect().bottom}px`;
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+        menu?.toggleAttribute('data-open', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+      });
+
+      // reveal on scroll
+      const els = document.querySelectorAll('.rv');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        }, { rootMargin: '0px 0px -8% 0px' });
+        els.forEach((el) => io.observe(el));
+      } else els.forEach((el) => el.classList.add('in'));
+    </script>
+  </body>
+</html>

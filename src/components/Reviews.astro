@@ -1,0 +1,13 @@
+---
+/** Real Google reviews only. Until the glass listing is confirmed, this shows a placeholder. */
+import Icon from './Icon.astro';
+import { business } from '../data/site';
+---
+<div class="reviews-empty rv">
+  <div class="stars" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={22} />)}</div>
+  <div>
+    <h3 class="h3">Google yorumları burada yer alacak</h3>
+    <p class="muted">Taslak: firmanın Google Haritalar kaydı netleşince gerçek müşteri yorumları ve puanı bu alana eklenecek.</p>
+  </div>
+  <a class="btn btn-line" href={business.mapsUrl} target="_blank" rel="noopener">Haritalarda görün<Icon name="arrow-up-right" size={18} /></a>
+</div>

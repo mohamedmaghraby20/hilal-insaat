@@ -1,0 +1,13 @@
+---
+import { business } from '../data/site';
+interface Props { sub?: boolean }
+const { sub = true } = Astro.props;
+---
+<a class="logo" href="/" aria-label={`${business.name}, ana sayfa`}>
+  <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+    <rect x="3" y="3" width="16" height="26" rx="3" fill="#e3efed" stroke="#2e6e6a" stroke-width="2" />
+    <rect x="13" y="6" width="16" height="23" rx="3" fill="rgb(46 110 106 / .2)" stroke="#2e6e6a" stroke-width="2" />
+    <path d="M17 11l4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9" />
+  </svg>
+  <span>{business.name}{sub && <small>{business.region}</small>}</span>
+</a>

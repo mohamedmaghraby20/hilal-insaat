@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import type { Faq } from '../data/site';
+interface Props { items: Faq[]; openFirst?: boolean }
+const { items, openFirst = true } = Astro.props;
+---
+<div class="faq-list">
+  {items.map((f, i) => (
+    <details open={openFirst && i === 0}>
+      <summary><h3 class="h3" style="font-size:inherit;letter-spacing:inherit">{f.q}</h3><Icon name="plus" size={22} /></summary>
+      <div class="ans"><p>{f.a}</p></div>
+    </details>
+  ))}
+</div>

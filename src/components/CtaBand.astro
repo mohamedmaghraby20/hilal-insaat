@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import { business, waLink } from '../data/site';
+interface Props { title?: string; text?: string; message?: string }
+const {
+  title = 'Balkonunuzun ölçüsünü alalım, net fiyatı verelim.',
+  text = 'Keşif için randevu alın; ölçü, sistem ve cam seçeneklerini yerinde konuşalım.',
+  message = 'Merhaba, keşif randevusu almak istiyorum.',
+} = Astro.props;
+---
+<section class="section tight">
+  <div class="wrap">
+    <div class="cta-band rv">
+      <div>
+        <h2 class="h2" style="font-size:clamp(1.6rem,3vw,2.3rem)">{title}</h2>
+        <p>{text}</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-light" href={waLink(message)} target="_blank" rel="noopener"><Icon name="chat" size={18} />WhatsApp'tan yazın</a>
+        <a class="btn btn-line" href={`tel:${business.phones[0].tel}`}><Icon name="phone" size={18} />{business.phones[0].display}</a>
+      </div>
+    </div>
+  </div>
+</section>

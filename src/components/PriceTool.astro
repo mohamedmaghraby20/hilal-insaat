@@ -1,0 +1,112 @@
+---
+/**
+ * Cam balkon price estimate. Works without prices: it calculates the m²
+ * and sends the measurements on WhatsApp. Once the owner gives his m²
+ * prices (src/data/site.ts → priceSystems), it also shows a price range.
+ */
+import Icon from './Icon.astro';
+import { priceSystems, districts, business } from '../data/site';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const data = JSON.stringify({ systems: priceSystems, wa: business.whatsapp });
+---
+<form class="tool" data-price-tool data-config={data} novalidate>
+  <fieldset>
+    <legend>Sistem tipi</legend>
+    <div class="sys">
+      {priceSystems.map((s, i) => (
+        <label><input type="radio" name="system" value={s.id} checked={i === 0} /><span>{s.name}</span></label>
+      ))}
+    </div>
+  </fieldset>
+  <div class="tool-row">
+    <label class="field">
+      <span>Balkon genişliği</span>
+      <span class="unit"><input name="w" type="text" inputmode="decimal" autocomplete="off" placeholder="örn. 3,40" /><em>m</em></span>
+    </label>
+    <label class="field">
+      <span>Cam yüksekliği</span>
+      <span class="unit"><input name="h" type="text" inputmode="decimal" autocomplete="off" placeholder="örn. 1,50" /><em>m</em></span>
+    </label>
+  </div>
+  {!compact && (
+    <div class="tool-row">
+      <label class="field">
+        <span>İlçe</span>
+        <select name="district">
+          <option value="">Seçin</option>
+          {districts.map((d) => <option>{d}</option>)}
+          <option>Diğer</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Balkon şekli</span>
+        <select name="sides">
+          <option value="1">Düz (tek cephe)</option>
+          <option value="2">L köşe (2 cephe)</option>
+          <option value="3">U (3 cephe)</option>
+        </select>
+      </label>
+    </div>
+  )}
+  <p class="hint">Genişlik: camlanacak kenarların toplam uzunluğu. Yükseklik: korkuluk üstünden tavana kadar olan mesafe.</p>
+  <div class="result" aria-live="polite">
+    <span class="area" data-out="area">Ölçüleri girin</span>
+    <span class="price" data-out="price">— m²</span>
+    <span class="note" data-out="note">Kesin fiyat ölçü alındıktan sonra verilir.</span>
+  </div>
+  <a class="btn btn-wa" data-out="wa" href={`https://wa.me/${business.whatsapp}`} target="_blank" rel="noopener"><Icon name="chat" size={18} />Ölçülerimi WhatsApp'tan gönder</a>
+</form>
+
+<script>
+  type Sys = { id: string; name: string; pricePerM2: null | [number, number] };
+  const fmt = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 });
+  const tl = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY', maximumFractionDigits: 0 });
+
+  document.querySelectorAll<HTMLFormElement>('[data-price-tool]').forEach((form) => {
+    const cfg = JSON.parse(form.dataset.config || '{}') as { systems: Sys[]; wa: string };
+    const out = (k: string) => form.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+    const num = (v: FormDataEntryValue | null) => parseFloat(String(v ?? '').trim().replace(',', '.'));
+
+    const update = () => {
+      const fd = new FormData(form);
+      const sys = cfg.systems.find((s) => s.id === fd.get('system')) ?? cfg.systems[0];
+      const w = num(fd.get('w'));
+      const h = num(fd.get('h'));
+      const district = String(fd.get('district') || '');
+      const sides = String(fd.get('sides') || '1');
+      const ok = w > 0 && h > 0 && w <= 40 && h <= 4;
+      const m2 = ok ? Math.round(w * h * 100) / 100 : 0;
+
+      if (!ok) {
+        out('area').textContent = 'Ölçüleri girin';
+        out('price').textContent = '— m²';
+        out('note').textContent = 'Kesin fiyat ölçü alındıktan sonra verilir.';
+      } else {
+        out('area').textContent = `${sys.name} · ${fmt.format(w)} m × ${fmt.format(h)} m`;
+        if (sys.pricePerM2) {
+          const [lo, hi] = sys.pricePerM2;
+          out('price').textContent = `${tl.format(m2 * lo)} – ${tl.format(m2 * hi)}`;
+          out('note').textContent = `${fmt.format(m2)} m² için tahmini aralık. Kesin fiyat ölçü alındıktan sonra verilir.`;
+        } else {
+          out('price').textContent = `${fmt.format(m2)} m²`;
+          out('note').textContent = 'Ölçülerinizi gönderin; m² fiyatını ve toplam teklifi WhatsApp’tan iletelim.';
+        }
+      }
+
+      const lines = [
+        'Merhaba, cam balkon için fiyat almak istiyorum.',
+        `Sistem: ${sys.name}`,
+        ok ? `Ölçü: ${fmt.format(w)} m × ${fmt.format(h)} m (${fmt.format(m2)} m²)` : '',
+        sides !== '1' ? `Balkon şekli: ${sides} cephe` : '',
+        district ? `İlçe: ${district}` : '',
+      ].filter(Boolean);
+      out('wa').setAttribute('href', `https://wa.me/${cfg.wa}?text=${encodeURIComponent(lines.join('\n'))}`);
+    };
+
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    update();
+  });
+</script>

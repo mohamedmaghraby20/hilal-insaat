@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { business } from '../data/site';
+---
+<Layout title={`Sayfa bulunamadı | ${business.name}`} description="Aradığınız sayfa bulunamadı." noindex>
+  <section class="section">
+    <div class="wrap" style="max-width:720px">
+      <span class="eyebrow">404</span>
+      <h1 class="h1" style="font-size:clamp(2rem,4vw,3rem)">Aradığınız sayfa bulunamadı</h1>
+      <p class="lead" style="margin-top:18px">Sayfa taşınmış veya kaldırılmış olabilir.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="/">Ana sayfaya dön<Icon name="arrow" size={18} /></a>
+        <a class="btn btn-line" href="/cam-balkon-fiyatlari/">Fiyat hesapla</a>
+      </div>
+    </div>
+  </section>
+</Layout>

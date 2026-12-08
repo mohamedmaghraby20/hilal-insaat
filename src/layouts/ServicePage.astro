@@ -1,0 +1,79 @@
+---
+/** Shared layout for single-service pages: hero, offer list, content, FAQ, CTA, other services. */
+import Layout from './Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
+import { faqsFor } from '../data/site';
+import { breadcrumb, faqPage, service } from '../data/schema';
+
+interface Props {
+  slug: string;
+  name: string;
+  title: string;
+  description: string;
+  eyebrow: string;
+  h1: string;
+  lead: string;
+  image: string;
+  alt: string;
+  sideImage: string;
+  sideAlt: string;
+  message: string;
+  offers: { t: string; d: string }[];
+  offersTitle: string;
+}
+const p = Astro.props;
+const path = `/${p.slug}/`;
+const faqs = faqsFor(p.slug);
+---
+<Layout
+  title={p.title}
+  description={p.description}
+  schema={[
+    breadcrumb([{ name: p.name, path }]),
+    service(p.name, p.description, path, p.offers.map((o) => o.t)),
+    ...(faqs.length ? [faqPage(faqs)] : []),
+  ]}
+>
+  <PageHero crumbs={[{ name: p.name, path }]} eyebrow={p.eyebrow} title={p.h1} lead={p.lead} image={p.image} alt={p.alt} message={p.message} />
+
+  <section class="section paper">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Neler yapıyoruz</span><h2 class="h2">{p.offersTitle}</h2></div></div>
+      <ul class="why-list" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+        {p.offers.map((o) => (
+          <li class="rv"><Icon name="check" size={24} /><h3>{o.t}</h3><p>{o.d}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="sticky"><Photo name={p.sideImage} alt={p.sideAlt} /></div>
+      <div class="prose"><slot /></div>
+    </div>
+  </section>
+
+  {faqs.length > 0 && (
+    <section class="section paper">
+      <div class="wrap faq-grid">
+        <div><span class="eyebrow">Sorular</span><h2 class="h2">Sık sorulanlar</h2></div>
+        <Faq items={faqs} />
+      </div>
+    </section>
+  )}
+
+  <CtaBand message={p.message} title="Ölçü ve fiyat için yazın, aynı gün dönelim." />
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Diğer hizmetler</span><h2 class="h2">Cam işinin tamamı</h2></div></div>
+      <ServicesGrid exclude={p.slug} />
+    </div>
+  </section>
+</Layout>

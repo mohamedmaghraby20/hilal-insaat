@@ -1,0 +1,89 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import PriceTool from '../../components/PriceTool.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { business, faqsFor } from '../../data/site';
+import { breadcrumb, faqPage } from '../../data/schema';
+
+const path = '/cam-balkon-fiyatlari/';
+const faqs = faqsFor('fiyat');
+const title = `Cam Balkon Fiyatları 2026: m² Hesaplama | ${business.name}`;
+const description = 'Cam balkon fiyatı hesaplama: balkon ölçünüzü girin, m²’yi görün ve WhatsApp’tan teklif alın. Katlanır, sürme, giyotin ve ısıcamlı cam balkon, Esenyurt.';
+const factors = [
+  { t: 'Sistem tipi', d: 'Katlanır, sürme, giyotin veya ısıcamlı sistem. Motorlu giyotin ve ısıcamlı modeller daha yüksek fiyatlıdır.' },
+  { t: 'Cam türü', d: 'Temperli tek cam veya ısıcam; şeffaf, füme, bronz ya da buzlu cam.' },
+  { t: 'Ölçü (m²)', d: 'Fiyat camlanan alanın m²’si üzerinden hesaplanır: genişlik × yükseklik.' },
+  { t: 'Balkon şekli', d: 'Düz balkon, L veya U köşeli balkona göre daha kolay ve ekonomiktir.' },
+  { t: 'Profil rengi', d: 'Beyaz, antrasit, siyah veya ahşap desenli alüminyum profil.' },
+  { t: 'Aksesuar', d: 'Plise perde, sineklik, kilit ve ek kol fiyata eklenir.' },
+];
+---
+<Layout title={title} description={description} schema={[breadcrumb([{ name: 'Cam balkon fiyatları', path }]), faqPage(faqs)]}>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav aria-label="Konum">
+        <ol class="crumbs" style="list-style:none;padding:0;margin:0 0 26px">
+          <li><a href="/">Ana sayfa</a></li>
+          <li><span aria-current="page">Cam balkon fiyatları</span></li>
+        </ol>
+      </nav>
+      <div class="price-band-grid" style="align-items:start">
+        <div>
+          <span class="eyebrow">Cam balkon fiyat hesaplama · 2026</span>
+          <h1 class="h1" style="font-size:clamp(2.2rem,4.6vw,3.6rem)">Cam balkon fiyatları: ölçünüzü girin, m²'yi hemen görün</h1>
+          <p class="lead">Balkonunuzun genişliğini ve cam yüksekliğini yazın, sistemi seçin. Ölçüleriniz WhatsApp'ta hazır mesaj olarak açılır; m² fiyatını ve toplam teklifi size iletelim.</p>
+          <div class="result" style="margin-top:28px;background:var(--paper);border:1px solid var(--line-2)">
+            <span class="note"><b>Taslak not:</b> <span class="ph" title="Firma onayı bekleniyor">Firma m² fiyatlarını verdiğinde araç tahmini fiyat aralığını da gösterecek.</span> Şimdilik m²'yi hesaplayıp ölçüleri gönderiyor.</span>
+          </div>
+          <ul class="list-check" style="margin-top:28px">
+            <li><Icon name="check" size={18} />Ölçüyü nasıl alacağınızı aşağıda anlattık</li>
+            <li><Icon name="check" size={18} />Kesin fiyat ölçü alındıktan sonra yazılı verilir</li>
+          </ul>
+        </div>
+        <PriceTool />
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Fiyatı neler belirler?</span>
+          <h2 class="h2">Cam balkon m² fiyatını etkileyen 6 şey</h2>
+          <p class="lead">Aynı ölçüdeki iki balkonun fiyatı farklı olabilir. Teklifimizde bu kalemlerin her biri ayrı yazar.</p>
+        </div>
+      </div>
+      <ul class="why-list" style="grid-template-columns:repeat(3,1fr)">
+        {factors.map((f, i) => (
+          <li class="rv"><span style="font-size:13px;font-weight:700;color:var(--ink-3)">0{i + 1}</span><h3 style="margin-top:8px">{f.t}</h3><p>{f.d}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose">
+        <span class="eyebrow">Ölçü nasıl alınır?</span>
+        <h2 class="h2" style="margin-top:0">Cam balkon ölçüsünü kendiniz alın</h2>
+        <ul>
+          <li><strong>Genişlik:</strong> korkuluğun üstünden, camlanacak kenarların toplam uzunluğunu ölçün. L köşeli balkonda iki kenarı toplayın.</li>
+          <li><strong>Yükseklik:</strong> korkuluk (veya parapet) üstünden tavana kadar olan mesafeyi ölçün.</li>
+          <li>Ölçüyü metre cinsinden, virgülden sonra iki hane ile girin (örn. 3,40).</li>
+          <li>Emin değilseniz balkonun bir fotoğrafını da WhatsApp'tan ekleyin.</li>
+        </ul>
+        <p>Bu ölçüler tahmini fiyat içindir. Montaj öncesinde ekibimiz ölçüyü yerinde tekrar alır.</p>
+      </div>
+      <div class="faq-wrap">
+        <span class="eyebrow">Sorular</span>
+        <h2 class="h2" style="margin-bottom:24px">Fiyat hakkında</h2>
+        <Faq items={faqs} />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Ölçüyü biz alalım, net fiyatı yerinde verelim." />
+</Layout>

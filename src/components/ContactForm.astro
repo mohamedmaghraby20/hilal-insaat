@@ -1,0 +1,53 @@
+---
+/** No server: the form builds a WhatsApp message the visitor sends themself. */
+import Icon from './Icon.astro';
+import { business, districts, services } from '../data/site';
+---
+<form class="form tool" data-wa-form data-wa={business.whatsapp} novalidate>
+  <div class="row">
+    <label class="field"><span>Adınız</span><input name="name" autocomplete="name" /></label>
+    <label class="field">
+      <span>İlçe</span>
+      <select name="district">
+        <option value="">Seçin</option>
+        {districts.map((d) => <option>{d}</option>)}
+        <option>Diğer</option>
+      </select>
+    </label>
+  </div>
+  <label class="field">
+    <span>Hizmet</span>
+    <select name="service">
+      {services.map((s) => <option>{s.name}</option>)}
+      <option>Diğer</option>
+    </select>
+  </label>
+  <label class="field"><span>Mesajınız</span><textarea name="msg" placeholder="Ölçü, kat, istediğiniz sistem veya sorununuz…"></textarea></label>
+  <p class="err" data-err role="alert"></p>
+  <button class="btn btn-wa" type="submit"><Icon name="chat" size={18} />WhatsApp ile gönder</button>
+  <p class="hint">Mesajınız WhatsApp'ta hazır olarak açılır, göndermeden önce düzenleyebilirsiniz. Bilgileriniz bu sitede saklanmaz.</p>
+</form>
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-wa-form]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const name = String(fd.get('name') || '').trim();
+      const err = form.querySelector<HTMLElement>('[data-err]')!;
+      if (!name) {
+        err.textContent = 'Lütfen adınızı yazın.';
+        form.querySelector<HTMLInputElement>('[name=name]')?.focus();
+        return;
+      }
+      err.textContent = '';
+      const lines = [
+        `Merhaba, ben ${name}.`,
+        `Hizmet: ${fd.get('service')}`,
+        fd.get('district') ? `İlçe: ${fd.get('district')}` : '',
+        String(fd.get('msg') || '').trim(),
+      ].filter(Boolean);
+      // same-tab navigation works everywhere, including in-app browsers
+      window.location.href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`;
+    });
+  });
+</script>

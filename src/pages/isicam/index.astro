@@ -1,0 +1,38 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import { business } from '../../data/site';
+---
+<ServicePage
+  slug="isicam"
+  name="Isıcam ve pencere camı"
+  title={`Isıcam Değişimi ve Fiyatları, Esenyurt | ${business.name}`}
+  description="Esenyurt ve Avrupa yakasında ısıcam değişimi: buğulanan, kırık veya çatlak çift camı çerçeveyi sökmeden yeniliyoruz. Ölçü, üretim ve montaj."
+  eyebrow="Isıcam · Pencere camı"
+  h1="Isıcam değişimi ve pencere camı"
+  lead="Buğulanan, çatlayan veya kırılan çift camı pencerenizi sökmeden yeniliyoruz. Ölçünüze göre yeni ısıcam üretilir ve aynı çerçeveye takılır."
+  image="pencere-isicam"
+  alt="Beyaz çerçeveli çift camlı pencere"
+  sideImage="surme-cam-kapi"
+  sideAlt="Büyük cam yüzeyli sürme kapı"
+  message="Merhaba, ısıcam değişimi için fiyat almak istiyorum."
+  offersTitle="Isıcam ve pencere camı hizmetleri"
+  offers={[
+    { t: 'Isıcam değişimi', d: 'Buğulanmış veya yalıtımı bozulmuş çift camın yalnızca cam ünitesini yeniliyoruz.' },
+    { t: 'Kırık cam yenileme', d: 'Kırılan veya çatlayan pencere, kapı ve vitrin camlarını ölçüye göre değiştiriyoruz.' },
+    { t: 'PVC ve alüminyum pencere camı', d: 'Mevcut doğramanıza uygun kalınlıkta ısıcam veya tek cam takıyoruz.' },
+    { t: 'Özel camlar', d: 'Buzlu, füme, reflekte, temperli ve lamine cam seçenekleri.' },
+  ]}
+>
+  <span class="eyebrow">Isıcam nedir?</span>
+  <h2 class="h2" style="margin-top:0">Çift cam neden buğulanır?</h2>
+  <p>Isıcam, iki cam levhanın arasına bir çıta konup kenarlarından yalıtım malzemesiyle birleştirilmesiyle üretilir. Camlar arasındaki kuru hava katmanı ısı ve ses geçişini azaltır.</p>
+  <p>Zamanla kenar yalıtımı bozulursa nem içeri girer ve <strong>camların arasında buğu veya su damlası</strong> oluşur. Bu durumda cam silinerek düzelmez; çözüm ısıcam ünitesinin yenilenmesidir. Çerçeve, menteşe ve kol olduğu gibi kalır.</p>
+  <h3>Isıcam fiyatını ne belirler?</h3>
+  <ul>
+    <li>Camın ölçüsü (m²) ve adedi</li>
+    <li>Cam kalınlığı ve ara boşluk</li>
+    <li>Cam türü: düz, Low-E (ısı kontrollü), temperli, buzlu veya füme</li>
+    <li>Kat yüksekliği ve montaj koşulları</li>
+  </ul>
+  <p>Fiyat almak için camın yaklaşık ölçüsünü ve bir fotoğrafını WhatsApp'tan göndermeniz yeterli.</p>
+</ServicePage>

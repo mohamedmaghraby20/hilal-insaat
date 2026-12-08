@@ -1,0 +1,35 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import { business } from '../../data/site';
+---
+<ServicePage
+  slug="cam-korkuluk-cam-bolme"
+  name="Cam korkuluk ve cam bölme"
+  title={`Cam Korkuluk ve Cam Bölme, İstanbul Avrupa | ${business.name}`}
+  description="Merdiven, balkon ve teras için temperli cam korkuluk; ofis, mağaza ve ev için cam bölme duvar. Esenyurt ve Avrupa yakasında ölçü, üretim, montaj."
+  eyebrow="Cam korkuluk · Cam bölme"
+  h1="Cam korkuluk ve cam bölme duvar"
+  lead="Merdiven ve balkonlarda görüşü kapatmayan cam korkuluk, ofis ve mağazalarda ışığı kesmeyen cam bölme. Ölçüye özel, temperli veya lamine camla."
+  image="cam-korkuluk-merdiven"
+  alt="Ahşap basamaklı merdivende cam korkuluk"
+  sideImage="cam-bolme-ofis"
+  sideAlt="Ofiste cam bölme duvar"
+  message="Merhaba, cam korkuluk / cam bölme için fiyat almak istiyorum."
+  offersTitle="Uygulama alanları"
+  offers={[
+    { t: 'Merdiven korkuluğu', d: 'İç ve dış merdivenlerde profilli, kıskaçlı veya gömme sistem cam korkuluk.' },
+    { t: 'Balkon ve teras korkuluğu', d: 'Manzarayı kapatmayan, dış ortama dayanıklı cam korkuluk.' },
+    { t: 'Ofis cam bölme', d: 'Toplantı odası ve çalışma alanları için tek veya çift camlı bölme duvar.' },
+    { t: 'Ev ve mağaza bölme', d: 'Mutfak, salon ve vitrinler için ışık geçiren cam bölme ve kapı.' },
+  ]}
+>
+  <span class="eyebrow">Güvenlik</span>
+  <h2 class="h2" style="margin-top:0">Korkulukta hangi cam kullanılır?</h2>
+  <p>Korkuluk camında güvenlik önceliklidir. <strong>Temperli cam</strong> darbeye karşı dayanıklıdır; <strong>lamine cam</strong> ise kırılsa bile arasındaki film sayesinde yerinde kalır. Yüksek balkon ve merdivenlerde temperli-lamine cam tercih edilir.</p>
+  <h3>Bölme duvarda seçenekler</h3>
+  <ul>
+    <li>Şeffaf, buzlu veya folyolu cam (logo ve desen uygulanabilir)</li>
+    <li>Alüminyum profilli veya çerçevesiz sistem</li>
+    <li>Sürgülü, açılır veya sabit cam kapı</li>
+  </ul>
+</ServicePage>

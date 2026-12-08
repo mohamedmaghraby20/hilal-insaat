@@ -1,0 +1,38 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import { business } from '../../data/site';
+---
+<ServicePage
+  slug="cam-balkon-tamiri"
+  name="Cam balkon tamiri ve servis"
+  title={`Cam Balkon Tamiri Esenyurt: Fitil, Teker, Kilit | ${business.name}`}
+  description="Esenyurt, Beylikdüzü ve Avrupa yakasında cam balkon tamiri: fitil, teker, kilit ve kol değişimi, ray ayarı, kırık cam yenileme. Her marka sisteme servis."
+  eyebrow="Cam balkon tamiri · Servis"
+  h1="Cam balkon tamiri ve bakım"
+  lead="Zor açılan, su alan, rüzgâr sesi yapan veya camı kırılan cam balkonunuzu onarıyoruz. Kendi taktığımız sistemlere ve diğer markalara servis veriyoruz."
+  image="surme-cam-kapi"
+  alt="Sürme cam kapı ve alüminyum ray detayı"
+  sideImage="cam-balkon-blok"
+  sideAlt="Apartman bloğunda cam balkonlar"
+  message="Merhaba, cam balkon tamiri için yazıyorum."
+  offersTitle="Sık yapılan tamirler"
+  offers={[
+    { t: 'Fitil değişimi', d: 'Sertleşen veya yerinden çıkan fitilleri yeniliyoruz; su alma ve rüzgâr sesi kesilir.' },
+    { t: 'Teker ve ray', d: 'Zor kayan, sıkışan veya raydan çıkan camların teker ve ray ayarını yapıyoruz.' },
+    { t: 'Kilit ve kol', d: 'Kırılan veya kapanmayan kilit, kol ve mandalları değiştiriyoruz.' },
+    { t: 'Kırık cam', d: 'Kırılan cam balkon camını aynı ölçü ve renkte yeniliyoruz.' },
+  ]}
+>
+  <span class="eyebrow">Arıza belirtileri</span>
+  <h2 class="h2" style="margin-top:0">Cam balkonunuz ne zaman servise ihtiyaç duyar?</h2>
+  <ul>
+    <li>Yağmurda alt raydan veya camların arasından su giriyorsa</li>
+    <li>Camlar arasından ıslık gibi rüzgâr sesi geliyorsa</li>
+    <li>Camlar zor kayıyor, takılıyor veya raydan çıkıyorsa</li>
+    <li>Kilit kapanmıyor ya da kol gevşemişse</li>
+    <li>Fitil sertleşmiş, çatlamış veya yerinden çıkmışsa</li>
+  </ul>
+  <p>Arızanın kısa bir videosunu veya fotoğrafını WhatsApp'tan gönderirseniz, gerekli parçayı yanımızda getirip çoğu tamiri tek ziyarette tamamlıyoruz.</p>
+  <h3>Yıllık bakım</h3>
+  <p>Rayların temizlenmesi, tekerlerin kontrolü ve fitillerin gözden geçirilmesi cam balkonun ömrünü uzatır. Yılda bir bakım önerilir.</p>
+</ServicePage>

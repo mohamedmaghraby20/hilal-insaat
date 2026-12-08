@@ -1,0 +1,54 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { business, waLink } from '../../data/site';
+import { breadcrumb } from '../../data/schema';
+
+const path = '/iletisim/';
+const title = `İletişim ve Keşif Randevusu | ${business.name} Esenyurt`;
+const description = `${business.name} iletişim: ${business.phones[0].display}, WhatsApp ve adres. Esenyurt ve Avrupa yakasında cam balkon, ısıcam ve duşakabin için keşif randevusu.`;
+const a = business.address;
+---
+<Layout title={title} description={description} schema={[breadcrumb([{ name: 'İletişim', path }])]}>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav aria-label="Konum">
+        <ol class="crumbs" style="list-style:none;padding:0;margin:0 0 26px">
+          <li><a href="/">Ana sayfa</a></li>
+          <li><span aria-current="page">İletişim</span></li>
+        </ol>
+      </nav>
+      <div class="contact-grid">
+        <div>
+          <span class="eyebrow">İletişim</span>
+          <h1 class="h1" style="font-size:clamp(2.2rem,4.6vw,3.4rem)">Keşif randevusu ve fiyat için bize ulaşın</h1>
+          <p class="lead">En hızlı yol WhatsApp. Ölçünüzü veya bir fotoğraf gönderin, aynı gün dönelim.</p>
+          <ul class="info" style="margin-top:36px">
+            <li>
+              <span class="ic"><Icon name="phone" size={20} /></span>
+              <div><small>Telefon</small>{business.phones.map((p, i) => <>{i > 0 && ' · '}<a href={`tel:${p.tel}`}>{p.display}</a></>)}</div>
+            </li>
+            <li>
+              <span class="ic"><Icon name="chat" size={20} /></span>
+              <div><small>WhatsApp</small><a href={waLink('Merhaba, bilgi almak istiyorum.')} target="_blank" rel="noopener">Mesaj gönderin</a></div>
+            </li>
+            <li>
+              <span class="ic"><Icon name="pin" size={20} /></span>
+              <div><small>Adres</small><a href={business.mapsUrl} target="_blank" rel="noopener"><span class="ph" title="Firma onayı bekleniyor">{a.street}, {a.district} / {a.city}</span></a></div>
+            </li>
+            <li>
+              <span class="ic"><Icon name="clock" size={20} /></span>
+              <div><small>Çalışma saatleri</small><span class="ph" title="Firma onayı bekleniyor">{business.hours.label}</span></div>
+            </li>
+          </ul>
+          <p style="margin-top:24px"><a class="btn btn-line" href={business.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" size={18} />Yol tarifi alın</a></p>
+        </div>
+        <div>
+          <h2 class="h3" style="margin-bottom:16px">Mesaj gönderin</h2>
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

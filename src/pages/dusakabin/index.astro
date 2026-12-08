@@ -1,0 +1,36 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import { business } from '../../data/site';
+---
+<ServicePage
+  slug="dusakabin"
+  name="Duşakabin"
+  title={`Duşakabin Esenyurt: Ölçüye Özel Temperli Cam | ${business.name}`}
+  description="Esenyurt ve Avrupa yakasında ölçüye özel temperli cam duşakabin: köşe, sürgülü, katlanır ve sabit panel modeller. Keşif, üretim ve montaj."
+  eyebrow="Duşakabin · Esenyurt"
+  h1="Ölçüye özel temperli cam duşakabin"
+  lead="Banyonuzu ölçüyor, alana uygun modeli öneriyor ve temperli camdan duşakabininizi üretip monte ediyoruz. Şeffaf, buzlu ve füme cam seçenekleri var."
+  image="dusakabin-mermer"
+  alt="Mermer banyoda temperli cam duşakabin"
+  sideImage="dusakabin-beyaz"
+  sideAlt="Beyaz banyoda çerçevesiz cam duşakabin"
+  message="Merhaba, duşakabin için fiyat almak istiyorum."
+  offersTitle="Duşakabin modelleri"
+  offers={[
+    { t: 'Köşe duşakabin', d: 'Kare veya oval duş teknesi için iki cepheli, sürgülü ya da açılır kapılı model.' },
+    { t: 'Sürgülü duşakabin', d: 'Dar banyolarda yer kaplamayan, raylı kapılı model.' },
+    { t: 'Sabit panel (walk-in)', d: 'Tek sabit cam panelli, kapısız ve sade duş alanı.' },
+    { t: 'Küvet üstü cam paravan', d: 'Küvete monte edilen sabit veya katlanır cam panel.' },
+  ]}
+>
+  <span class="eyebrow">Güvenli cam</span>
+  <h2 class="h2" style="margin-top:0">Neden temperli cam?</h2>
+  <p>Duşakabinde kullanılan temperli cam, ısıl işlemle normal cama göre 4–5 kat daha dayanıklı hâle getirilir. Kırılması durumunda keskin parçalar yerine küçük ve künt parçalara ayrılır.</p>
+  <p>Temperli cam işlemden sonra kesilemediği için <strong>ölçü çok önemlidir</strong>. Duvarın düzlüğünü ve teknenin ölçüsünü yerinde ölçüp camı buna göre ürettiriyoruz.</p>
+  <h3>Seçenekler</h3>
+  <ul>
+    <li>Şeffaf, buzlu, füme veya desenli cam</li>
+    <li>Krom, siyah veya altın renkli profil ve aksesuar</li>
+    <li>Çerçeveli, yarı çerçeveli veya çerçevesiz model</li>
+  </ul>
+</ServicePage>

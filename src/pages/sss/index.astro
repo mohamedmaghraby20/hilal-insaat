@@ -1,0 +1,32 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { business, faqs } from '../../data/site';
+import { breadcrumb, faqPage } from '../../data/schema';
+
+const path = '/sss/';
+const title = `Sık Sorulan Sorular: Cam Balkon, Isıcam | ${business.name}`;
+const description = 'Katlanır cam balkon su alır mı, ısıcam nedir, giyotin cam nedir, cam balkon m² fiyatı neye göre değişir? Cam balkon ve ısıcam hakkında kısa, net cevaplar.';
+---
+<Layout title={title} description={description} schema={[breadcrumb([{ name: 'Sık sorulan sorular', path }]), faqPage(faqs)]}>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav aria-label="Konum">
+        <ol class="crumbs" style="list-style:none;padding:0;margin:0 0 26px">
+          <li><a href="/">Ana sayfa</a></li>
+          <li><span aria-current="page">Sık sorulan sorular</span></li>
+        </ol>
+      </nav>
+      <div class="faq-grid">
+        <div>
+          <span class="eyebrow">Sık sorulan sorular</span>
+          <h1 class="h1" style="font-size:clamp(2.2rem,4.6vw,3.4rem)">Cam balkon, ısıcam ve duşakabin hakkında</h1>
+          <p class="lead">Müşterilerimizin en çok sorduğu soruların kısa cevapları. Aradığınızı bulamazsanız WhatsApp'tan yazın.</p>
+        </div>
+        <Faq items={faqs} />
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Layout>
