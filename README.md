@@ -1,39 +1,81 @@
-# Glass company website (draft)
+# cam-sitesi
 
-Static site built with [Astro](https://astro.build). Turkish only. Draft branch `glass-draft`; the original construction preview stays on `main` in `../Hilal Construction`.
+Website for a glass company (cam balkon, ısıcam, duşakabin, cam korkuluk) on Istanbul's European side. Static site built with [Astro](https://astro.build), in Turkish, with English, Arabic and Russian home pages.
 
-## Run it
+**Live preview:** https://mohamedmaghraby20.github.io/cam-sitesi/ (draft: `noindex`, brand name and some content are placeholders)
 
-```
+## Quick start
+
+Requires Node 22 or newer (`.nvmrc` pins 24).
+
+```sh
 npm install
-npm run dev      # http://localhost:4321
-npm run build    # output in dist/
+npm run dev          # http://localhost:4321
+npm run build        # production build in dist/ (site at the domain root)
+npm run build:pages  # build for GitHub Pages under /cam-sitesi/
+npm run preview      # serve the last build
 ```
 
-## Where things are
+## Project structure
 
-- `src/data/site.ts`: **all business facts** (name, phones, WhatsApp, address, hours, districts, services, price-tool prices, FAQ). Edit here; every page updates.
-- `src/data/schema.ts`: structured data (LocalBusiness, Service, FAQPage, BreadcrumbList).
-- `src/pages/`: one folder per page; `robots.txt.ts` and `llms.txt.ts` are generated from the data.
-- `src/assets/photos/`: photos. Astro converts them to WebP in several sizes. Stock photos are placeholders.
-- `src/styles/global.css`: all styling.
+```text
+.
+├── .github/workflows/deploy.yml   # builds and publishes to GitHub Pages on push to main
+├── public/                        # copied as-is: favicon, social share image
+├── scripts/
+│   ├── build-pages.mjs            # build with the GitHub Pages base path
+│   └── prefix-base.mjs            # prefixes hand-written links with the base path
+├── src/
+│   ├── assets/photos/             # photos, converted to WebP in several sizes at build
+│   ├── components/                # Home, PriceTool, Faq, Photo, Icon, Logo, ...
+│   ├── data/
+│   │   ├── site.ts                # all business facts + placeholder content (one place to edit)
+│   │   └── schema.ts              # structured data (LocalBusiness, Service, FAQPage, Breadcrumb)
+│   ├── i18n/home.ts               # home page text in tr / en / ar / ru
+│   ├── layouts/                   # Layout (head, header, footer), ServicePage
+│   ├── pages/                     # one folder per URL; en/ ar/ ru/ home pages; robots.txt, llms.txt
+│   └── styles/global.css          # all styling (design tokens at the top)
+├── private/                       # NOT in git: plans, research, client reports, design concepts
+└── astro.config.mjs
+```
 
-## Before launch
+## Branches and deployment
 
-- [ ] Replace every `TODO owner` value in `src/data/site.ts`, then remove the draft ribbon in `src/layouts/Layout.astro` and the `ph` (dashed) markers.
-- [ ] Add the owner's m² prices to `priceSystems` (the tool then shows a price range).
-- [ ] Replace the stock photos with his own job photos (keep descriptive Turkish file names).
-- [ ] Set `SITE_URL` to the final domain, add `public/CNAME` with that domain.
-- [ ] Set `noindex` default to `false` in `Layout.astro`.
-- [ ] Add Google Search Console and Bing verification meta tags, submit `sitemap-index.xml`.
-- [ ] Push to the owner's `<username>.github.io` repo; Settings → Pages → Source: GitHub Actions.
+| Branch | Holds |
+| --- | --- |
+| `main` | The site's source. Every push builds and deploys to GitHub Pages. |
+| `construction-site` | Archive of the earlier construction-company preview (plain HTML). Not deployed. |
 
-## Placeholder content (v2 design)
+Pages source must be set to **GitHub Actions** (Settings → Pages). The workflow builds with `BASE=/<repo name>/`. When a custom domain is connected, add `public/CNAME`, set `SITE_URL` in `src/data/site.ts`, and change `BASE` in the workflow to `/`.
 
-The home page is filled with stand-in content so the design can be judged full. All of it lives in `src/data/site.ts` under "PLACEHOLDER CONTENT" and shows on the page with a dashed underline:
+## Editing content
 
-- `stats`: years in business and number of jobs
-- `startingPrices`: "from" m² prices in the price band
-- `sampleReviews`: sample reviews, not real customers; replace with real Google reviews or remove before launch
-- `projects`: sample project names (photos are stock)
-- `guidePosts`: Cam Rehberi topics; the posts are not written yet
+- **Business facts** (name, phones, WhatsApp, address, hours, districts, services, FAQ): `src/data/site.ts`.
+- **Home page text in all four languages**: `src/i18n/home.ts`. Keep the four language blocks in step.
+- **Inner pages** (Turkish only for now): `src/pages/<page>/index.astro`.
+- **Photos**: put them in `src/assets/photos/` with descriptive Turkish file names and reference them by name.
+- Text marked with a dashed orange underline (`class="ph"`) is a placeholder awaiting the owner.
+
+### Placeholder content
+
+| In `src/data/site.ts` / `src/i18n/home.ts` | What it stands in for |
+| --- | --- |
+| `business.name`, `brand` | Brand name and logo (all four languages) |
+| `stats` | Years in business, number of jobs |
+| `startingPrices`, `prices.values` | "From" m² prices |
+| `sampleReviews`, `reviews.items` | **Sample reviews, not real customers.** Replace with real Google reviews or remove before launch. |
+| `projects`, `projects.items` | Sample project names (photos are stock) |
+| `guidePosts`, `guide.items` | Cam Rehberi blog topics; posts not written yet |
+
+## Launch checklist
+
+- [ ] Replace every placeholder and `TODO owner` value; remove the draft ribbon in `Layout.astro`
+- [ ] Owner's own job photos instead of stock photos
+- [ ] Final domain: `public/CNAME`, `SITE_URL`, `BASE=/` in the workflow
+- [ ] Set the `noindex` default to `false` in `src/layouts/Layout.astro`
+- [ ] Google Search Console and Bing verification; submit `sitemap-index.xml`
+- [ ] Google Business Profile: glass-trade category, service area, photos, reviews
+
+## SEO built in
+
+Per-page titles and descriptions, one H1 per page, JSON-LD structured data, sitemap, robots.txt, `llms.txt`, canonical URLs, hreflang between language versions, optimised responsive images, self-hosted fonts, almost no client-side JavaScript, mobile-first layout.

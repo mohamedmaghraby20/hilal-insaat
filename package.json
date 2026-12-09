@@ -1,13 +1,14 @@
 {
-  "name": "hilal-cam-draft",
+  "name": "cam-sitesi",
   "type": "module",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:pages": "node scripts/build-pages.mjs",
     "preview": "astro preview",
-    "build:pages": "node scripts/build-pages.mjs"
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
@@ -15,5 +16,9 @@
     "@fontsource-variable/inter-tight": "^5.3.1",
     "@fontsource-variable/noto-sans-arabic": "^5.3.1",
     "astro": "^7.4.14"
+  },
+  "description": "Website for a glass company on Istanbul's European side (Astro, TR/EN/AR/RU).",
+  "engines": {
+    "node": ">=22"
   }
 }

@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "--port", "4321"],
+      "port": 4321
+    },
+    {
+      "name": "private-research",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--yes", "http-server", "private", "-p", "5173", "-c-1"],
+      "port": 5173
+    }
+  ]
+}

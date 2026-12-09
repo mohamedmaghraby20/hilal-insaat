@@ -1,23 +1,39 @@
-# Builds the site and publishes it to GitHub Pages on every push to main.
-# Repo settings → Pages → Source: "GitHub Actions".
+# Build the site and publish it to GitHub Pages on every push to main.
+# Repo settings → Pages → Source must be "GitHub Actions".
 name: Deploy to GitHub Pages
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: withastro/action@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Builds for https://<user>.github.io/<repo>/ ; set BASE to "/" once a custom domain is connected.
+      - run: npm run build:pages
+        env:
+          BASE: /${{ github.event.repository.name }}/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
