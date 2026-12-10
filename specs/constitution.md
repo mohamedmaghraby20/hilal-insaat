@@ -2,7 +2,7 @@
 
 The rules every spec, plan and change must respect. A plan names the articles it touches; a change that would break one needs an amendment here first (with the date and reason), approved by the project owner.
 
-**Version 1.0 — 2026-12-10**
+**Version 1.1 — 2026-12-10**
 
 ## 1. Truthful content
 
@@ -49,7 +49,7 @@ The rules every spec, plan and change must respect. A plan names the articles it
 ## 7. Design
 
 7.1 The design system in `DESIGN.md` (repo root) is the reference; new components reuse its tokens, and its token values and the CSS custom properties must match.
-7.2 Colours, fonts, radii and spacing come from the tokens at the top of `src/styles/global.css`; no one-off hex values.
+7.2 Colours, fonts, radii, spacing and motion come from the tokens in `src/styles/tokens.css`; no one-off hex values. `npm run check:design` must pass (it runs before every deploy).
 
 ## 8. Privacy and repository hygiene
 
@@ -64,3 +64,4 @@ The rules every spec, plan and change must respect. A plan names the articles it
 9.3 Documents use descriptive section names; features and decisions are referred to by name.
 
 *Amended 2026-12-10: article 9 added.*
+*Amended 2026-12-10 (v1.1): 7.2 points to `src/styles/tokens.css` and the token check, because the design-system feature split the stylesheet into tokens, base, layout and components. Approved by the project lead with the go-ahead to build the design-system and SEO-fixes features.*

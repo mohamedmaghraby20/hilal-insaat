@@ -99,7 +99,7 @@ cam-sitesi/
 │   ├── components/       page sections (Home, PriceTool, Faq, Photo…)
 │   ├── layouts/          page shell (head, header, footer), service page
 │   ├── pages/            one file per URL, plus robots.txt and llms.txt
-│   └── styles/global.css all styling
+│   └── styles/       tokens, base, layout, components (global.css imports them)
 ├── public/               favicon, share image
 ├── scripts/              GitHub Pages build helpers
 ├── .github/workflows/    automatic deploy
@@ -119,6 +119,7 @@ npm install
 npm run dev          # local preview at http://localhost:4321
 npm run build        # production build at the domain root
 npm run build:pages  # build under /cam-sitesi/ (what the deploy uses)
+npm run check:design # DESIGN.md and the CSS tokens agree (runs before every deploy)
 ```
 
 **Spec-driven process.** No feature is coded without an approved specification:

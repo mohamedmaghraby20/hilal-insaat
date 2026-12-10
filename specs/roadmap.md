@@ -11,7 +11,7 @@ Tick a box when it's done and verified. Last reviewed: 2026-12-10.
 | ✓ | ID | Task | Needs | Spec / source |
 | --- | --- | --- | --- | --- |
 | [x] | R0.1 | Spec-driven setup, client checklist, decisions, SEO audit, this roadmap | — | this folder |
-| [ ] | R0.2 | Design system in `DESIGN.md`; split CSS into tokens/base/layout/components; token check script | — | [008](features/008-design-system/spec.md) |
+| [x] | R0.2 | Design system in `DESIGN.md`; split CSS into tokens/base/layout/components; token check script | — | [008](features/008-design-system/spec.md) |
 | [ ] | R0.3 | SEO fixes P1–P4 (titles, descriptions, alt text, robots.txt) | — | [009](features/009-seo-fixes/spec.md) · S1 |
 | [ ] | R0.4 | Blog structure with 2–3 sample posts (placeholders), so the owner sees it | D5 can wait | [005](features/005-cam-rehberi-blog/spec.md) |
 | [ ] | R0.5 | Blog question list (S5) | — | [playbook](seo/playbook.md) |

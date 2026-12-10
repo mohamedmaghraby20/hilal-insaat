@@ -1,6 +1,6 @@
 # 008 — Plan
 
-**Spec:** [spec.md](spec.md) · **Status:** Draft
+**Spec:** [spec.md](spec.md) · **Status:** Done
 
 ## Approach
 

@@ -130,7 +130,7 @@ components:
 
 # DESIGN.md — Grid + Glass
 
-The design system of this site. **Humans and AI agents read this before changing anything visual.** The YAML tokens above are the normative values; the CSS custom properties in `src/styles/` must equal them (ADR-0012). Format: [DESIGN.md by Google Labs](https://github.com/google-labs-code/design.md). Decision history: ADR-0005, ADR-0011, ADR-0012 in `specs/decisions/`.
+The design system of this site. **Humans and AI agents read this before changing anything visual.** The YAML tokens above are the normative values; the CSS custom properties in `src/styles/tokens.css` must equal them, and `npm run check:design` fails the deploy when they don't (ADR-0012, ADR-0013). Format: [DESIGN.md by Google Labs](https://github.com/google-labs-code/design.md). Decision history: ADR-0005, ADR-0011, ADR-0012 in `specs/decisions/`.
 
 ## Overview
 

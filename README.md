@@ -14,6 +14,7 @@ npm run dev          # http://localhost:4321
 npm run build        # production build in dist/ (site at the domain root)
 npm run build:pages  # build for GitHub Pages under /cam-sitesi/
 npm run preview      # serve the last build
+npm run check:design # DESIGN.md lint + tokens equal src/styles/tokens.css (runs before every deploy)
 ```
 
 ## How work is done: spec-driven
@@ -45,7 +46,7 @@ Every feature starts as a spec in [`specs/`](specs/README.md): *what and why* (`
 │   ├── i18n/home.ts               # home page text in tr / en / ar / ru
 │   ├── layouts/                   # Layout (head, header, footer), ServicePage
 │   ├── pages/                     # one folder per URL; en/ ar/ ru/ home pages; robots.txt, llms.txt
-│   └── styles/global.css          # all styling (design tokens at the top)
+│   └── styles/                    # tokens.css · base.css · layout.css · components.css (global.css imports them)
 ├── private/                       # NOT in git: client files, research, design drafts (see private/README.md)
 └── astro.config.mjs
 ```

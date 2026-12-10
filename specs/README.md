@@ -52,7 +52,7 @@ Templates are in [_templates/](_templates/).
 | 005 | [Cam Rehberi blog](features/005-cam-rehberi-blog/spec.md) | Draft |
 | 006 | [Inner pages in EN/AR/RU](features/006-inner-pages-i18n/spec.md) | Draft — decide after launch |
 | 007 | [Conversion tracking](features/007-conversion-tracking/spec.md) | Draft — needs decision D7 |
-| 008 | [Design system: DESIGN.md, layered CSS, token check](features/008-design-system/spec.md) | In progress |
+| 008 | [Design system: DESIGN.md, layered CSS, token check](features/008-design-system/spec.md) | Done |
 | 009 | [Pre-launch SEO fixes](features/009-seo-fixes/spec.md) | In progress |
 
 ## Decisions
@@ -71,4 +71,4 @@ Templates are in [_templates/](_templates/).
 | [0010](decisions/ADR-0010-blog-content.md) | Blog: AI-assisted, sourced, owner-reviewed | Proposed — owner (D5) |
 | [0011](decisions/ADR-0011-plain-css-with-tokens.md) | Plain CSS + tokens, not Tailwind | Accepted |
 | [0012](decisions/ADR-0012-design-md.md) | Design system as root DESIGN.md | Accepted |
-| [0013](decisions/ADR-0013-design-md-linter.md) | Official DESIGN.md linter for the token check | Proposed |
+| [0013](decisions/ADR-0013-design-md-linter.md) | Official DESIGN.md linter for the token check | Accepted |

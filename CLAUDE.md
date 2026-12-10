@@ -33,6 +33,7 @@ At the start of a session, read `HANDOFF.md`, then check `specs/roadmap.md` for 
 npm run dev          # http://localhost:4321 (preview config "dev" in .claude/launch.json)
 npm run build        # production build at domain root
 npm run build:pages  # build under /cam-sitesi/ (what CI deploys)
+npm run check:design # lint DESIGN.md + its tokens must equal src/styles/tokens.css (runs in CI)
 ```
 
 There is no test suite. Verification = `npm run build` succeeds + the page checked in the browser preview at 1440px and 375px (no horizontal scroll) + the specific acceptance criteria of the spec.
@@ -45,7 +46,7 @@ There is no test suite. Verification = `npm run build` succeeds + the page check
 - `specs/` — also constitution, product spec, feature specs, decision records (ADRs)
 - `src/data/site.ts` — every business fact and all placeholder content; `src/i18n/home.ts` — home page text in tr/en/ar/ru
 - `src/components/Home.astro` — the home page for all languages; `src/layouts/Layout.astro` — head, header, footer
-- `src/styles/global.css` — all styling; design tokens at the top
+- `src/styles/` — `tokens.css` (design tokens, each tagged with its DESIGN.md token), `base.css`, `layout.css`, `components.css`; `global.css` only imports them in that order. `npm run check:design` must pass
 - `private/` — gitignored client files, research and design drafts. **Never commit, quote publicly, or move it into the repo.**
 
 ## Hard rules (details in specs/constitution.md)
