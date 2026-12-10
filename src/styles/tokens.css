@@ -1,0 +1,27 @@
+/* Design tokens — must equal the DESIGN.md front matter (npm run check:design). */
+:root {
+  --bg: #f1f2ee;           /* stone ground */
+  --mist: #dde3e1;         /* panels, alternate sections */
+  --card: #f8f8f5;         /* cards on mist */
+  --paper: #ffffff;
+  --ink: #0a1a24;
+  --ink-2: #4f5e66;
+  --ink-3: #6b7a82;
+  --line: rgb(10 26 36 / .12);
+  --line-2: rgb(10 26 36 / .08);
+  --aqua: #4cc3e6;         /* fills: buttons, markers */
+  --aqua-ink: #06121b;     /* text on aqua */
+  --accent: #1c6e8f;       /* aqua family, dark enough for text and icons */
+  --wa: #5be08c;           /* WhatsApp icon tint only */
+  --ph: #b7791f;           /* draft placeholder marker */
+  --r: 3px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --wrap: 1360px;
+  --pad: 24px;
+  --header-h: 64px;
+  --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-h: 'Inter Tight Variable', 'Inter Variable', system-ui, sans-serif;
+}
+
+/* Arabic fonts */
+:lang(ar) { --font: 'Noto Sans Arabic Variable', 'Inter Variable', system-ui, sans-serif; --font-h: 'Noto Sans Arabic Variable', 'Inter Tight Variable', system-ui, sans-serif; }
