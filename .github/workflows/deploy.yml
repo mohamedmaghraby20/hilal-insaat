@@ -26,6 +26,8 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # DESIGN.md is linted and its tokens must equal src/styles/tokens.css (spec 008, ADR-0013).
+      - run: npm run check:design
       # Builds for https://<user>.github.io/<repo>/ ; set BASE to "/" once a custom domain is connected.
       - run: npm run build:pages
         env:

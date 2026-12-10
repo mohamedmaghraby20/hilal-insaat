@@ -8,7 +8,9 @@
     "build": "astro build",
     "build:pages": "node scripts/build-pages.mjs",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "lint:design": "designmd lint DESIGN.md",
+    "check:design": "npm run lint:design && node scripts/check-design.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
@@ -20,5 +22,8 @@
   "description": "Website for a glass company on Istanbul's European side (Astro, TR/EN/AR/RU).",
   "engines": {
     "node": ">=22"
+  },
+  "devDependencies": {
+    "@google/design.md": "0.5.0"
   }
 }

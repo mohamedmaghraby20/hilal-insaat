@@ -1,26 +1,73 @@
-/* Design tokens — must equal the DESIGN.md front matter (npm run check:design). */
+/* Design tokens. Every value must equal the DESIGN.md front matter: `@token <path>` names the
+   token(s) a property implements, and `npm run check:design` compares them (ADR-0013).
+   Fluid sizes: the token is the maximum of the clamp() that uses it. */
 :root {
-  --bg: #f1f2ee;           /* stone ground */
-  --mist: #dde3e1;         /* panels, alternate sections */
-  --card: #f8f8f5;         /* cards on mist */
-  --paper: #ffffff;
-  --ink: #0a1a24;
-  --ink-2: #4f5e66;
-  --ink-3: #6b7a82;
-  --line: rgb(10 26 36 / .12);
-  --line-2: rgb(10 26 36 / .08);
-  --aqua: #4cc3e6;         /* fills: buttons, markers */
-  --aqua-ink: #06121b;     /* text on aqua */
-  --accent: #1c6e8f;       /* aqua family, dark enough for text and icons */
-  --wa: #5be08c;           /* WhatsApp icon tint only */
-  --ph: #b7791f;           /* draft placeholder marker */
-  --r: 3px;
-  --ease: cubic-bezier(.22, 1, .36, 1);
-  --wrap: 1360px;
-  --pad: 24px;
-  --header-h: 64px;
-  --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-h: 'Inter Tight Variable', 'Inter Variable', system-ui, sans-serif;
+  /* colours */
+  --ink: #0a1a24;                       /* @token colors.primary */
+  --on-primary: #ffffff;                /* @token colors.on-primary */
+  --ink-2: #4f5e66;                     /* @token colors.secondary */
+  --aqua: #4cc3e6;                      /* @token colors.tertiary · fills: buttons, markers */
+  --aqua-ink: #06121b;                  /* @token colors.on-tertiary · text on aqua */
+  --bg: #f1f2ee;                        /* @token colors.neutral · stone ground */
+  --ink-3: #6b7a82;                     /* @token colors.ink-3 */
+  --mist: #dde3e1;                      /* @token colors.mist · panels, alternate sections */
+  --card: #f8f8f5;                      /* @token colors.card · cards on mist */
+  --paper: #ffffff;                     /* @token colors.paper */
+  --accent: #1c6e8f;                    /* @token colors.accent-text · aqua family for text and icons */
+  --wa: #5be08c;                        /* @token colors.whatsapp · WhatsApp icon tint only */
+  --ph: #b7791f;                        /* @token colors.placeholder · draft placeholder marker */
+  --line: rgb(10 26 36 / .12);          /* @token colors.line */
+  --line-2: rgb(10 26 36 / .08);        /* @token colors.line-soft */
+  --dark-text: #e6eef2;                 /* @token colors.dark-text · body text on ink */
+  --glass-dark: rgb(10 26 36 / .42);    /* @token colors.glass-dark */
+  --glass-light: rgb(255 255 255 / .14); /* @token colors.glass-light */
+
+  /* typography */
+  --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;   /* @token typography.body.fontFamily, typography.lead.fontFamily, typography.label.fontFamily, typography.button.fontFamily */
+  --font-h: 'Inter Tight Variable', 'Inter Variable', system-ui, sans-serif;     /* @token typography.display.fontFamily, typography.headline.fontFamily, typography.statement.fontFamily, typography.title.fontFamily */
+  --fs-display: 5rem;                   /* @token typography.display.fontSize */
+  --fs-headline: 3rem;                  /* @token typography.headline.fontSize */
+  --fs-statement: 2.6rem;               /* @token typography.statement.fontSize */
+  --fs-title: 1.3rem;                   /* @token typography.title.fontSize */
+  --fs-body: 16px;                      /* @token typography.body.fontSize */
+  --fs-lead: 1.1rem;                    /* @token typography.lead.fontSize */
+  --fs-label: 12.5px;                   /* @token typography.label.fontSize */
+  --fs-button: 14.5px;                  /* @token typography.button.fontSize */
+  --fw-h: 500;                          /* @token typography.display.fontWeight, typography.headline.fontWeight, typography.statement.fontWeight, typography.title.fontWeight */
+  --fw-body: 400;                       /* @token typography.body.fontWeight, typography.lead.fontWeight */
+  --fw-ui: 600;                         /* @token typography.label.fontWeight, typography.button.fontWeight */
+  --lh-display: 1.02;                   /* @token typography.display.lineHeight */
+  --lh-headline: 1.05;                  /* @token typography.headline.lineHeight */
+  --lh-statement: 1.18;                 /* @token typography.statement.lineHeight */
+  --lh-title: 1.08;                     /* @token typography.title.lineHeight */
+  --lh-body: 1.6;                       /* @token typography.body.lineHeight, typography.lead.lineHeight */
+  --lh-label: 1.4;                      /* @token typography.label.lineHeight */
+  --lh-button: 1;                       /* @token typography.button.lineHeight */
+  --ls-display: -0.035em;               /* @token typography.display.letterSpacing */
+  --ls-headline: -0.03em;               /* @token typography.headline.letterSpacing, typography.statement.letterSpacing */
+  --ls-title: -0.02em;                  /* @token typography.title.letterSpacing */
+  --ls-label: .01em;                    /* @token typography.label.letterSpacing */
+
+  /* shape and spacing */
+  --r: 3px;                             /* @token rounded.sm */
+  --r-md: 4px;                          /* @token rounded.md · segmented control track */
+  --pad: 24px;                          /* @token spacing.page-pad */
+  --wrap: 1360px;                       /* @token spacing.wrap */
+  --header-h: 64px;                     /* @token spacing.header */
+  --section: 120px;                     /* @token spacing.section */
+  --section-tight: 88px;                /* @token spacing.section-tight */
+  --card-pad: 24px;                     /* @token spacing.card-pad */
+  --control: 48px;                      /* @token spacing.control · button and input height */
+  --control-sm: 42px;                   /* @token spacing.control-sm */
+  --icon-sq: 36px;                      /* @token spacing.icon-square */
+
+  /* motion */
+  --ease: cubic-bezier(.22, 1, .36, 1); /* @token motion.hover.timingFunction, motion.card-lift.timingFunction, motion.photo-zoom.timingFunction, motion.glass-streak.timingFunction, motion.reveal.timingFunction */
+  --t-hover: .4s;                       /* @token motion.hover.duration */
+  --t-lift: .5s;                        /* @token motion.card-lift.duration */
+  --t-zoom: 1.3s;                       /* @token motion.photo-zoom.duration */
+  --t-streak: 1.1s;                     /* @token motion.glass-streak.duration */
+  --t-reveal: .9s;                      /* @token motion.reveal.duration */
 }
 
 /* Arabic fonts */
