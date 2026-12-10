@@ -1,6 +1,6 @@
 # 008 — Design system: DESIGN.md, layered CSS, token check
 
-**Status:** Draft · **Created:** 2026-12-10 · **Owner:** project lead
+**Status:** In progress · **Created:** 2026-12-10 · **Owner:** project lead
 
 ## Problem
 The design rules are now written in `DESIGN.md` (ADR-0012), but the code still has one single 500-line `global.css` with a "v2" label, and nothing stops the CSS values and `DESIGN.md` from drifting apart. An AI agent or a new developer has to read the whole stylesheet to find a token.
@@ -17,10 +17,10 @@ The design rules are now written in `DESIGN.md` (ADR-0012), but the code still h
 - [ ] Every `DESIGN.md` front-matter token has a matching CSS custom property with the same value
 - [ ] `npm run check:design` fails if a token differs or is missing; it runs in the deploy workflow before the build
 - [ ] Site looks identical before and after (screenshots at 1440px and 375px, TR and AR)
-- [ ] `npm run build` succeeds; CSS size not larger than before
+- [ ] `npm run build` succeeds; CSS grows by no more than the new token declarations (≤ +2 KB raw); no other rule grows *(amended 2026-12-10: the token criterion above adds ~50 properties)*
 
 ## Out of scope
 New components or visual changes; Tailwind (ADR-0011); dark mode.
 
 ## Open questions
-- [ ] Use the official `@google/design.md` linter as a dev dependency, or a small script of our own? (proposal: own script, no dependency, unless the linter is stable by then)
+- [x] Use the official `@google/design.md` linter as a dev dependency, or a small script of our own? → **The official linter** (decided 2026-12-10), pinned. It cannot read CSS, so a small compare script checks its token export against `tokens.css` (ADR-0013).

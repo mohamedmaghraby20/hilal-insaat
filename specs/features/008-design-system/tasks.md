@@ -1,0 +1,20 @@
+# 008 — Tasks
+
+**Spec:** [spec.md](spec.md) · **Plan:** [plan.md](plan.md)
+
+Work top to bottom. One task = one small, verifiable change. Tick when verified, not when written.
+
+- [ ] T1 — Baseline: build, record the built CSS size (bytes, raw and gzip), and take screenshots of `/`, `/ar/` and `/cam-balkon/` at 1440 and 375 px (kept in `private/`, never committed) · verify: numbers and 6 screenshots saved; noted in the T1 commit message or a scratch note
+- [ ] T2 — Split `global.css` into `tokens.css`, `base.css`, `layout.css`, `components.css`, rules moved verbatim in the same cascade order; `global.css` = font imports + the four imports in that order · verify: `npm run build` succeeds; the built CSS is byte-identical to the baseline (or differs only in whitespace); screenshots match T1 at 1440/375, TR and AR *(AC 1, 4)*
+- [ ] T3 — Grep `src/` for "v2" labels and remove any left · verify: `grep -ri "v2" src/styles src/components src/layouts` finds no label *(AC 1)*
+- [ ] T4 — Add a token-path annotation to every existing property in `tokens.css` (`/* colors.primary */` …) · verify: every existing property carries an annotation; build output unchanged (comments stripped)
+- [ ] T5 — Add the missing token properties (on-primary, dark-text, glass-*, `--r-md`, spacing, typography size/weight/line-height/tracking, motion durations), annotated · verify: each DESIGN.md front-matter token path appears in exactly one annotation (manual count against DESIGN.md) *(AC 2)*
+- [ ] T6 — Swap raw values for the new properties only where the value is exactly the same (`.dark` text, `clamp()` maxima, button and control heights, transition durations, `.seg` radius …) · verify: screenshots match T1; CSS size ≤ baseline + 2 KB raw *(AC 4, 5)*
+- [ ] T7 — Install `@google/design.md` as a devDependency at an exact version; add `"lint:design": "designmd lint DESIGN.md"`; fix any lint **errors** in DESIGN.md (warnings listed, not fixed unless trivial) · verify: `npm run lint:design` exits 0 on Windows; `package-lock.json` updated
+- [ ] T8 — Write `scripts/check-design.mjs`: read the `designmd export --format dtcg` output; parse the `tokens.css` annotations; normalise values; report missing, unknown or different tokens; exit 1 on any. Include the flat-YAML fallback if the export is unusable · verify: passes on the current files *(AC 2, 3)*
+- [ ] T9 — `"check:design": "npm run lint:design && node scripts/check-design.mjs"` · verify: change one hex in `tokens.css` → fails, naming the token; delete one property → fails as missing; revert → passes *(AC 3)*
+- [ ] T10 — `deploy.yml`: `npm run check:design` step after `npm ci`, before `build:pages` · verify: the YAML is valid (indentation checked); after push, the Actions run shows the step passing before the build *(AC 3)*
+- [ ] T11 — Constitution 7.2 amendment → `src/styles/tokens.css` (v1.1, dated, with the reason); **wait for the user's approval** before committing it · verify: the user approves the text in chat
+- [ ] T12 — Update the style-location references in `CLAUDE.md`, `README.md`, `HANDOFF.md` and the DESIGN.md intro · verify: `grep -r "global.css"` matches only the entry file and history (ADRs)
+- [ ] T13 — Final checks: `npm run build` and `npm run build:pages` succeed; screenshots at 1440/375, TR and AR, match T1 with no horizontal scroll at 375; CSS size compared with the baseline · verify: every point passes *(AC 4, 5)*
+- [ ] Final — all acceptance criteria in spec.md ticked; ADR-0013 status set as the user decided; roadmap R0.2 ticked; product.md unchanged (no change in scope); status set to Done

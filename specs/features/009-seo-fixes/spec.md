@@ -1,6 +1,6 @@
 # 009 — Pre-launch SEO fixes
 
-**Status:** Draft · **Created:** 2026-12-10 · **Owner:** project lead
+**Status:** In progress · **Created:** 2026-12-10 · **Owner:** project lead
 
 ## Problem
 The SEO audit (`specs/seo/audit.md`, problems P1–P4) found issues that break constitution article 2: English, Russian and Arabic titles longer than 60 characters, two descriptions longer than 160, 12 home page photos without alt text, and a `robots.txt` sitemap line that points to a missing URL on the preview address.
