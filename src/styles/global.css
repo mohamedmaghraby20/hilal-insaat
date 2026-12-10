@@ -2,7 +2,7 @@
 @import '@fontsource-variable/inter-tight';
 @import '@fontsource-variable/noto-sans-arabic';
 
-/* v2 "Delio grid + glass": stone ground, mist panels, blue-black ink, glass-aqua accent, 3px corners */
+/* Grid + Glass (see DESIGN.md): stone ground, mist panels, blue-black ink, glass-aqua accent, 3px corners */
 :root {
   --bg: #f1f2ee;           /* stone ground */
   --mist: #dde3e1;         /* panels, alternate sections */

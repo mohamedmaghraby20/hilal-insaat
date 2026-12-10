@@ -15,7 +15,7 @@ Website for a glass company (cam balkon, ısıcam, duşakabin, cam korkuluk) in 
 
 Exempt (no spec needed): typo fixes, dependency bumps, content swaps that replace a placeholder with the owner's real data, and fixes that restore behaviour a spec already describes. Say so in the commit message.
 
-Before writing code, read: `specs/constitution.md` (rules that always apply), the feature's spec/plan/tasks, and `specs/design-system.md` for anything visual. If the code and a spec disagree, stop and ask which one is right; never silently change a spec to match the code.
+At the start of a session, check `specs/roadmap.md` for the next unticked task. Before writing code, read: `specs/constitution.md` (rules that always apply), the feature's spec/plan/tasks, and `DESIGN.md` for anything visual. If the code and a spec disagree, stop and ask which one is right; never silently change a spec to match the code.
 
 ## Commands
 
@@ -29,7 +29,10 @@ There is no test suite. Verification = `npm run build` succeeds + the page check
 
 ## Where things are
 
-- `specs/` — constitution, product spec, design system, feature specs, decision records (ADRs)
+- `DESIGN.md` — the design system (tokens in front matter + rules); CSS values must match it
+- `specs/roadmap.md` — what to do next, in order; `specs/client-inputs.md` — what is waiting on the owner
+- `specs/seo/` — SEO audit and the ranking playbook (official sources)
+- `specs/` — also constitution, product spec, feature specs, decision records (ADRs)
 - `src/data/site.ts` — every business fact and all placeholder content; `src/i18n/home.ts` — home page text in tr/en/ar/ru
 - `src/components/Home.astro` — the home page for all languages; `src/layouts/Layout.astro` — head, header, footer
 - `src/styles/global.css` — all styling; design tokens at the top

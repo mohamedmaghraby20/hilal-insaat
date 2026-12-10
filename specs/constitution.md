@@ -48,7 +48,7 @@ The rules every spec, plan and change must respect. A plan names the articles it
 
 ## 7. Design
 
-7.1 The design system in `specs/design-system.md` (v2 "Delio grid + glass") is the reference; new components reuse its tokens.
+7.1 The design system in `DESIGN.md` (repo root) is the reference; new components reuse its tokens, and its token values and the CSS custom properties must match.
 7.2 Colours, fonts, radii and spacing come from the tokens at the top of `src/styles/global.css`; no one-off hex values.
 
 ## 8. Privacy and repository hygiene

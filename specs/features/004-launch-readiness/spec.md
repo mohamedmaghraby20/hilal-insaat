@@ -24,7 +24,7 @@ Replace every placeholder with the owner's real material, move to the final addr
 - [ ] Old Cloudflare preview link updated or removed
 
 ## Content and data needed
-Everything in the checklist in `private/README.md` ("Waiting for from the owner").
+Everything in [`specs/client-inputs.md`](../../client-inputs.md); order of work in [`specs/roadmap.md`](../../roadmap.md) phases 2–3.
 
 ## Out of scope
 Google Business Profile setup (owner's task, guided separately), blog posts (005), inner page translations (006).

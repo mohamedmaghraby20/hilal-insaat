@@ -1,0 +1,26 @@
+# 008 — Design system: DESIGN.md, layered CSS, token check
+
+**Status:** Draft · **Created:** 2026-12-10 · **Owner:** project lead
+
+## Problem
+The design rules are now written in `DESIGN.md` (ADR-0012), but the code still has one single 500-line `global.css` with a "v2" label, and nothing stops the CSS values and `DESIGN.md` from drifting apart. An AI agent or a new developer has to read the whole stylesheet to find a token.
+
+## Goal
+`DESIGN.md` and the stylesheet always agree, and styles are easy to find. No visible change to the site.
+
+## User stories
+- As a developer (or Claude), I read `DESIGN.md` and know which token and class to use, without opening the CSS.
+- As the project lead, I'm warned if someone changes a colour in CSS without updating `DESIGN.md`.
+
+## Acceptance criteria
+- [ ] `src/styles/` split into `tokens.css`, `base.css`, `layout.css`, `components.css`, imported in that order; no "v2" labels left in code
+- [ ] Every `DESIGN.md` front-matter token has a matching CSS custom property with the same value
+- [ ] `npm run check:design` fails if a token differs or is missing; it runs in the deploy workflow before the build
+- [ ] Site looks identical before and after (screenshots at 1440px and 375px, TR and AR)
+- [ ] `npm run build` succeeds; CSS size not larger than before
+
+## Out of scope
+New components or visual changes; Tailwind (ADR-0011); dark mode.
+
+## Open questions
+- [ ] Use the official `@google/design.md` linter as a dev dependency, or a small script of our own? (proposal: own script, no dependency, unless the linter is stable by then)

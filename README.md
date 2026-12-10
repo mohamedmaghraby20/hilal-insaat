@@ -25,7 +25,8 @@ Every feature starts as a spec in [`specs/`](specs/README.md): *what and why* (`
 ```text
 .
 ├── CLAUDE.md                      # instructions for the AI assistant (read every session)
-├── specs/                         # constitution, product spec, design system, feature specs, ADRs
+├── DESIGN.md                      # design system: tokens + rules (read before any visual change)
+├── specs/                         # constitution, roadmap, client inputs, SEO, feature specs, ADRs
 ├── .claude/
 │   ├── commands/                  # /spec /plan /tasks /implement /adr
 │   └── launch.json                # preview servers: dev (4321), private (5173)

@@ -1,4 +1,4 @@
-# 002 — Design v2 "Delio grid + glass"
+# 002 — Site design: grid + glass
 
 **Status:** Done (retroactive record) · **Created:** 2026-12-09
 
@@ -6,7 +6,7 @@
 The first design looked like a generic tech/booking site, not a glass company.
 
 ## Goal
-A glass-industry look that makes the owner's ordinary photos look premium and converts visitors. Decision recorded in ADR-0005; rules in `specs/design-system.md`.
+A glass-industry look that makes the owner's ordinary photos look premium and converts visitors. Decision recorded in ADR-0005; rules in [`DESIGN.md`](../../../DESIGN.md).
 
 ## What was delivered
 - New tokens, fonts (Inter, Inter Tight), 3px corners, 4-column hairline grid
@@ -15,6 +15,6 @@ A glass-industry look that makes the owner's ordinary photos look premium and co
 - Placeholder content in `site.ts`, marked with `.ph`
 
 ## Acceptance criteria
-- [x] Matches the approved v2 concept on desktop and phone
+- [x] Matches the concept the owner approved, on desktop and phone
 - [x] No edge shading on photos; one accent colour
 - [x] Builds; checked at 375px and 1440px
