@@ -20,6 +20,7 @@ private/
 Thumbs.db
 *.log
 
-# Claude Code: keep the shared preview config, ignore local settings
+# Claude Code: keep the shared preview config and spec commands, ignore local settings
 .claude/*
 !.claude/launch.json
+!.claude/commands/

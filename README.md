@@ -16,10 +16,19 @@ npm run build:pages  # build for GitHub Pages under /cam-sitesi/
 npm run preview      # serve the last build
 ```
 
+## How work is done: spec-driven
+
+Every feature starts as a spec in [`specs/`](specs/README.md): *what and why* (`spec.md`), then *how* (`plan.md`), then ordered steps (`tasks.md`), and only then code. Rules that always apply are in [`specs/constitution.md`](specs/constitution.md); the current state of the site is in [`specs/product.md`](specs/product.md); lasting decisions are ADRs in [`specs/decisions/`](specs/decisions/). In Claude Code the loop is `/spec` → `/plan` → `/tasks` → `/implement` (commands in `.claude/commands/`); `CLAUDE.md` tells the assistant how to work in this repo.
+
 ## Project structure
 
 ```text
 .
+├── CLAUDE.md                      # instructions for the AI assistant (read every session)
+├── specs/                         # constitution, product spec, design system, feature specs, ADRs
+├── .claude/
+│   ├── commands/                  # /spec /plan /tasks /implement /adr
+│   └── launch.json                # preview servers: dev (4321), private (5173)
 ├── .github/workflows/deploy.yml   # builds and publishes to GitHub Pages on push to main
 ├── public/                        # copied as-is: favicon, social share image
 ├── scripts/
@@ -35,7 +44,7 @@ npm run preview      # serve the last build
 │   ├── layouts/                   # Layout (head, header, footer), ServicePage
 │   ├── pages/                     # one folder per URL; en/ ar/ ru/ home pages; robots.txt, llms.txt
 │   └── styles/global.css          # all styling (design tokens at the top)
-├── private/                       # NOT in git: plans, research, client reports, design concepts
+├── private/                       # NOT in git: client files, research, design drafts (see private/README.md)
 └── astro.config.mjs
 ```
 
