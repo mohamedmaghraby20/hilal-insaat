@@ -13,9 +13,19 @@ Website for a glass company (cam balkon, ısıcam, duşakabin, cam korkuluk) in 
 5. **Implement** — `/implement NNN` works through `tasks.md` one task at a time, ticks each box, verifies, commits.
 6. **Close** — status `Done`; update `specs/product.md` if the site's scope changed; record any lasting decision as an ADR in `specs/decisions/`.
 
+## End-of-work rule (always)
+
+At the end of **every** piece of work — feature, fix, decision or project change — before the final commit:
+
+1. Update `HANDOFF.md` (the project's source of truth): Current Status, Project History row, Decisions Log, Open Items, *Last updated* date. Same commit as the work.
+2. Tick the matching tasks in `specs/roadmap.md` and answers in `specs/client-inputs.md`.
+3. Update the project report doc "Glass Company Website — Project Report & SEO Learning Guide" (https://claude.ai/artifact/2VyyJE3oFaPzBC8R3HrV6v) with what changed and anything worth learning from it.
+
+Work is not done until these are updated. Use descriptive section names in documents; refer to features and decisions by name, not by number alone.
+
 Exempt (no spec needed): typo fixes, dependency bumps, content swaps that replace a placeholder with the owner's real data, and fixes that restore behaviour a spec already describes. Say so in the commit message.
 
-At the start of a session, check `specs/roadmap.md` for the next unticked task. Before writing code, read: `specs/constitution.md` (rules that always apply), the feature's spec/plan/tasks, and `DESIGN.md` for anything visual. If the code and a spec disagree, stop and ask which one is right; never silently change a spec to match the code.
+At the start of a session, read `HANDOFF.md`, then check `specs/roadmap.md` for the next unticked task. Before writing code, read: `specs/constitution.md` (rules that always apply), the feature's spec/plan/tasks, and `DESIGN.md` for anything visual. If the code and a spec disagree, stop and ask which one is right; never silently change a spec to match the code.
 
 ## Commands
 

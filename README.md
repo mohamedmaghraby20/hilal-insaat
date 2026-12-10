@@ -25,6 +25,7 @@ Every feature starts as a spec in [`specs/`](specs/README.md): *what and why* (`
 ```text
 .
 ├── CLAUDE.md                      # instructions for the AI assistant (read every session)
+├── HANDOFF.md                     # project source of truth: status, history, decisions, next steps
 ├── DESIGN.md                      # design system: tokens + rules (read before any visual change)
 ├── specs/                         # constitution, roadmap, client inputs, SEO, feature specs, ADRs
 ├── .claude/

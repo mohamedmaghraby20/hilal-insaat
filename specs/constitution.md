@@ -56,3 +56,11 @@ The rules every spec, plan and change must respect. A plan names the articles it
 8.1 The repo is public. Client files, research and drafts stay in `private/` (gitignored). No secrets, tokens or personal data of customers in git.
 8.2 `main` is always deployable: it builds without errors before every push. Deploys happen only through the GitHub Actions workflow.
 8.3 Commit messages say what changed and why, and reference the spec (`spec 004`) when there is one.
+
+## 9. Documentation
+
+9.1 `HANDOFF.md` is the project's source of truth. Every piece of work updates it in the same commit (status, history, decisions, open items, date).
+9.2 After `HANDOFF.md`, the project report doc is updated so it stays a correct learning record.
+9.3 Documents use descriptive section names; features and decisions are referred to by name.
+
+*Amended 2026-12-10: article 9 added.*
