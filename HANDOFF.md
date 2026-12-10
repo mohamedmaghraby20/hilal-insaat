@@ -25,10 +25,10 @@ The site is built, designed and published as a **public preview**. It is not yet
 
 | Area | State |
 | --- | --- |
-| Design | Approved by the owner. Documented in `DESIGN.md` |
+| Design | Approved by the owner. Documented in `DESIGN.md`; the stylesheet is split into tokens, base, layout and components, and an automatic check keeps the CSS tokens equal to `DESIGN.md` |
 | Turkish site (11 pages) | Built; content partly placeholder |
 | English, Arabic, Russian | Home pages built; inner pages Turkish only |
-| SEO foundations | Done (structured data, sitemap, canonical, hreflang, speed). Four small fixes pending |
+| SEO foundations | Done (structured data, sitemap, canonical, hreflang, speed, short titles, alt text, robots.txt). An automatic SEO check runs on every deploy |
 | Blog ("Cam Rehberi") | Planned; topics shown as "coming soon" |
 | Owner content | Waiting: brand, logo, photos, facts, prices, reviews |
 | Domain | Not chosen |
@@ -157,6 +157,8 @@ Unconfirmed content is never presented as fact. It is marked with a dashed amber
 
 Approved by the owner on 2026-12-09 and fully documented in `DESIGN.md` (the Google Labs DESIGN.md format, readable by people and AI tools).
 
+In code: `src/styles/tokens.css` holds every token, each tagged with its `DESIGN.md` name; `base.css`, `layout.css` and `components.css` hold the rules. `npm run check:design` (the official DESIGN.md linter plus a small compare script) runs before every deploy and stops it if the two disagree.
+
 In short: a calm 4-column grid with faint hairlines, light stone background, blue-black text, one glass-aqua accent, 3px corners, Inter Tight and Inter fonts, frosted-glass panels over photos and a light streak across photos on hover. Avoid: green with light brown, large rounded corners, dark washes over photos, "tech product" proportions, more than one accent colour.
 
 ---
@@ -165,7 +167,9 @@ In short: a calm 4-column grid with faint hairlines, light stone background, blu
 
 **In place:** unique titles and descriptions, one H1 per page, canonical URLs, hreflang between languages, LocalBusiness / Service / FAQ / Breadcrumb structured data, sitemap, robots.txt, `llms.txt`, responsive WebP images, mobile-first layout, tap-to-call and WhatsApp everywhere.
 
-**Pending before launch:** shorten the English, Russian and Arabic titles and descriptions; add alt text to home page photos; correct the sitemap line in robots.txt.
+**Fixed 2026-12-10 (pre-launch SEO fixes):** English, Russian and Arabic titles and descriptions shortened; home page photos described in each language; robots.txt sitemap line keeps the base path. `npm run check:seo` checks every built page on every deploy (title ≤ 60, description ≤ 160, one H1, canonical, alt).
+
+**Still to do with the owner's photos:** alt text with system and district; the service-page photo descriptions say "enclosed glass balcony" but two stock photos show glass railings (audit item P8).
 
 **Keywords:** a first map from Google Autocomplete (what people search). Not final until volumes are checked in Google Ads Keyword Planner, Arabic/Russian phrases are researched, and real queries arrive from Search Console after launch.
 
@@ -191,6 +195,8 @@ Full reasoning, alternatives and consequences are in `specs/decisions/`.
 | Blog written with AI from real sources, reviewed by the owner | Awaiting owner |
 | Plain CSS with tokens, not Tailwind | Accepted |
 | Design system kept in `DESIGN.md` | Accepted |
+| Official DESIGN.md linter (pinned) plus a compare script keeps CSS tokens equal to `DESIGN.md` | Accepted |
+| Constitution amended: design tokens live in `src/styles/tokens.css` and the token check must pass | Accepted |
 
 ---
 
@@ -209,16 +215,17 @@ Full reasoning, alternatives and consequences are in `specs/decisions/`.
 | 2026-12-10 | `private/` folder reorganised (client, research, design, archive); spec-driven development adopted (constitution, product spec, feature specs, decision records, slash commands) |
 | 2026-12-10 | Roadmap to handoff, owner-input checklist, SEO audit and ranking playbook written; design system moved to `DESIGN.md`; styling approach decided (plain CSS) |
 | 2026-12-10 | Old Cloudflare Worker and old construction-site artifact deleted; this handoff document created |
+| 2026-12-10 | Design system in code: stylesheet split into tokens / base / layout / components with no visible change (checked element by element); token check against `DESIGN.md` added to the deploy |
+| 2026-12-10 | Pre-launch SEO fixes: shorter EN/AR/RU titles and descriptions, alt text in four languages, robots.txt fixed; automatic SEO check added to the deploy |
 
 ---
 
 ## Open Items & Next Steps
 
 **Ready to start now (no owner input needed)**
-1. Design system in code — split the stylesheet into layers and add a check that keeps CSS and `DESIGN.md` in agreement (feature: *design-system*).
-2. Pre-launch SEO fixes — titles, descriptions, alt text, robots.txt, plus an automatic SEO check (feature: *seo-fixes*).
-3. Blog structure with sample posts, and the list of blog questions ranked by demand.
-4. A Turkish version of the owner checklist and a one-page decision sheet for the meeting.
+1. Push the design-system and SEO-fix commits, and confirm the two new checks pass in GitHub Actions.
+2. Blog structure with sample posts, and the list of blog questions ranked by demand.
+3. A Turkish version of the owner checklist and a one-page decision sheet for the meeting.
 
 **Waiting on the owner** (full list in `specs/client-inputs.md`): brand and logo, services and districts, business facts, job photos and videos, contact details, Google Business Profile access, a business email and GitHub account, and decisions on domain, prices, self-editing, forms, blog, languages, tracking and maintenance.
 
@@ -233,7 +240,8 @@ The detailed, ordered task list is `specs/roadmap.md`.
 | Issue | Impact | Plan |
 | --- | --- | --- |
 | Placeholders on a public preview link | Could mislead if shared widely | Draft banner and dashed markers; share only with the owner until launch |
-| English/Russian/Arabic titles too long | Cut off in Google results | Pre-launch SEO fixes |
+| Real brand name longer than about 15 characters | Home page titles could pass 60 characters | `npm run check:seo` fails the deploy and points to the page; shorten then |
+| DESIGN.md linter is an alpha tool | An upgrade could change its output | Version pinned; the check falls back to reading `DESIGN.md` directly |
 | Inner pages Turkish only | Non-Turkish visitors land on Turkish pages | Translate if demand shows (decision on languages) |
 | Preview address contains the developer's username | Not the final brand address | Resolved by the domain decision |
 | Free domain services can change terms | Address could stop working | Paid domain recommended |
