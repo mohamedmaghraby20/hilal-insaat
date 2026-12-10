@@ -21,17 +21,18 @@
 | Keyword map: one main phrase per page | ✓ (see keywords below) | |
 | `llms.txt` for AI search | ✓ (low impact, cheap) | |
 
-## Problems found (fix before launch — spec 009)
+## Problems found (P1–P4 fixed 2026-12-10 by the pre-launch SEO fixes, spec 009)
 
 | # | Problem | Where | Fix |
 | --- | --- | --- | --- |
-| P1 | Titles too long: EN 84, RU 81, AR 71 characters (rule: ≤ 60) — Google cuts them | `/en/ /ru/ /ar/` | Shorten in `home.ts` (all four kept in step) |
-| P2 | Descriptions too long: EN 169, RU 163 (rule: ≤ 160) | `/en/ /ru/` | Shorten |
-| P3 | 12 of 18 home page photos have empty `alt` — invisible to Google Images | home, all languages | Descriptive alt: system + district ("Katlanır cam balkon, Beylikdüzü") from the photo data |
-| P4 | `robots.txt` points to `/sitemap-index.xml` at the domain root, which is a 404 on the preview address | `src/pages/robots.txt.ts` | Use the base path (fixes itself on a root domain, but should be correct everywhere) |
+| P1 | Titles too long: EN 84, RU 81, AR 71 characters (rule: ≤ 60) — Google cuts them | `/en/ /ru/ /ar/` | **Fixed:** EN 56, RU 58, AR 47 with the placeholder brand; `npm run check:seo` guards it on every deploy |
+| P2 | Descriptions too long: EN 169, RU 163 (rule: ≤ 160) | `/en/ /ru/` | **Fixed:** EN 154, RU 156 |
+| P3 | 12 of 18 home page photos have empty `alt` — invisible to Google Images | home, all languages | **Fixed:** 17 of 18 photos describe what they show, in the page's language; the reviews backdrop stays decorative. No districts: the photos are stock, so a district would be an invented fact. Add system + district with the owner's photos (R4) |
+| P4 | `robots.txt` points to `/sitemap-index.xml` at the domain root, which is a 404 on the preview address | `src/pages/robots.txt.ts` | **Fixed:** built from the base path; `/cam-sitesi/sitemap-index.xml` returns 200 |
 | P5 | All photos are stock | everywhere | Owner's photos (client input B1) |
 | P6 | Brand, numbers, prices, reviews are placeholders | everywhere | Client inputs A1–A4, D2 |
 | P7 | Structured data has placeholder name, phone, address; no `sameAs`, no `geo` | `site.ts` | Fill from C1–C4 |
+| P8 | Service-page photo alts say "camla kapatılmış balkon" (enclosed glass balcony) but the stock photos `cam-balkon-cephe` and `cam-balkon-daire` show balconies with **glass railings** | `site.ts` services, `/cam-balkon/` | Correct the alts, or better, replace the photos with the owner's cam balkon work (R4) |
 
 ## Keywords — final or not?
 

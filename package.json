@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "lint:design": "designmd lint DESIGN.md",
-    "check:design": "npm run lint:design && node scripts/check-design.mjs"
+    "check:design": "npm run lint:design && node scripts/check-design.mjs",
+    "check:seo": "node scripts/check-seo.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

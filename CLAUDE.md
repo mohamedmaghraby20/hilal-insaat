@@ -34,6 +34,7 @@ npm run dev          # http://localhost:4321 (preview config "dev" in .claude/la
 npm run build        # production build at domain root
 npm run build:pages  # build under /cam-sitesi/ (what CI deploys)
 npm run check:design # lint DESIGN.md + its tokens must equal src/styles/tokens.css (runs in CI)
+npm run check:seo    # after a build: title/description length, one h1, canonical, alt on every page (runs in CI)
 ```
 
 There is no test suite. Verification = `npm run build` succeeds + the page checked in the browser preview at 1440px and 375px (no horizontal scroll) + the specific acceptance criteria of the spec.

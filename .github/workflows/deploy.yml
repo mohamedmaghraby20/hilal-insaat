@@ -32,6 +32,8 @@ jobs:
       - run: npm run build:pages
         env:
           BASE: /${{ github.event.repository.name }}/
+      # Every built page: title <= 60, description <= 160, one h1, canonical, alt attribute (spec 009).
+      - run: npm run check:seo
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

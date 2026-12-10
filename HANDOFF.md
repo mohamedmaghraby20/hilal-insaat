@@ -120,6 +120,7 @@ npm run dev          # local preview at http://localhost:4321
 npm run build        # production build at the domain root
 npm run build:pages  # build under /cam-sitesi/ (what the deploy uses)
 npm run check:design # DESIGN.md and the CSS tokens agree (runs before every deploy)
+npm run check:seo    # after a build: every page meets the SEO rules (runs in the deploy)
 ```
 
 **Spec-driven process.** No feature is coded without an approved specification:

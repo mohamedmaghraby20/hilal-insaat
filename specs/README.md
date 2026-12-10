@@ -53,7 +53,7 @@ Templates are in [_templates/](_templates/).
 | 006 | [Inner pages in EN/AR/RU](features/006-inner-pages-i18n/spec.md) | Draft — decide after launch |
 | 007 | [Conversion tracking](features/007-conversion-tracking/spec.md) | Draft — needs decision D7 |
 | 008 | [Design system: DESIGN.md, layered CSS, token check](features/008-design-system/spec.md) | Done |
-| 009 | [Pre-launch SEO fixes](features/009-seo-fixes/spec.md) | In progress |
+| 009 | [Pre-launch SEO fixes](features/009-seo-fixes/spec.md) | Done |
 
 ## Decisions
 

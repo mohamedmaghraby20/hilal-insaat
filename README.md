@@ -15,6 +15,7 @@ npm run build        # production build in dist/ (site at the domain root)
 npm run build:pages  # build for GitHub Pages under /cam-sitesi/
 npm run preview      # serve the last build
 npm run check:design # DESIGN.md lint + tokens equal src/styles/tokens.css (runs before every deploy)
+npm run check:seo    # after a build: title ≤ 60, description ≤ 160, one h1, canonical, alt (runs in the deploy)
 ```
 
 ## How work is done: spec-driven

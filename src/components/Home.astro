@@ -21,7 +21,7 @@ const qpText = JSON.stringify({ selected: d.qp.selected, approx: d.qp.approx, ms
 
   <!-- HERO with stepped panels -->
   <section class="hero2">
-    <Photo name="hero-cam-balkon-manzara" alt="" eager sizes="100vw" widths={[800, 1200, 1600, 2000]} />
+    <Photo name="hero-cam-balkon-manzara" alt={d.alts.hero} eager sizes="100vw" widths={[800, 1200, 1600, 2000]} />
     <div class="wrap top">
       <span class="eyebrow">{d.hero.eyebrow}</span>
       <h1 class="h1">{d.hero.h1}</h1>
@@ -74,7 +74,7 @@ const qpText = JSON.stringify({ selected: d.qp.selected, approx: d.qp.approx, ms
   <section class="section" id="hizmetler" style="padding-top:0">
     <div class="wrap g4 svc2">
       <div class="s2 media" aria-hidden="true">
-        {services.map((s, i) => <Photo class={i === 0 ? 'on' : ''} name={s.image} alt="" sizes="(max-width: 900px) 100vw, 50vw" />)}
+        {services.map((s, i) => <Photo class={i === 0 ? 'on' : ''} name={s.image} alt={d.alts.services[i]} sizes="(max-width: 900px) 100vw, 50vw" />)}
       </div>
       <div class="s2 list pm0">
         <span class="eyebrow">{d.services.eyebrow}</span>
@@ -146,6 +146,7 @@ const qpText = JSON.stringify({ selected: d.qp.selected, approx: d.qp.approx, ms
 
   <!-- REVIEWS over photo -->
   <section class="reviews2">
+    <!-- decorative backdrop behind the reviews: empty alt on purpose -->
     <Photo name="kis-bahcesi-teras" alt="" sizes="100vw" widths={[800, 1200, 1600, 2000]} />
     <div class="wrap">
       <h2 class="h2" style="max-width:760px">{d.reviews.h2}</h2>
@@ -192,7 +193,7 @@ const qpText = JSON.stringify({ selected: d.qp.selected, approx: d.qp.approx, ms
       <div class="g4 posts">
         {guidePosts.map((p, i) => (
           <article class="post card">
-            <Photo name={p.image} alt="" sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 25vw" widths={[480, 800]} />
+            <Photo name={p.image} alt={d.alts.guide[i]} sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 25vw" widths={[480, 800]} />
             <small><em>{d.guide.items[i].cat}</em> · {d.guide.soon}</small>
             <b>{d.guide.items[i].title}</b>
           </article>
@@ -214,7 +215,7 @@ const qpText = JSON.stringify({ selected: d.qp.selected, approx: d.qp.approx, ms
       </div>
     </div>
     <div class="s2 media zoom">
-      <Photo name="cam-balkon-daire" alt="" sizes="(max-width: 900px) 100vw, 50vw" />
+      <Photo name="cam-balkon-daire" alt={d.alts.contact} sizes="(max-width: 900px) 100vw, 50vw" />
     </div>
   </section>
 </Layout>

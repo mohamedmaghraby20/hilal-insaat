@@ -45,6 +45,8 @@ export type Dict = {
   faq: { eyebrow: string; h2: string; lead: string; ask: string; askMsg: string; all?: string; items: QA[] };
   guide: { eyebrow: string; h2: string; soon: string; items: { cat: string; title: string }[] };
   contact: { eyebrow: string; h2: string; phone: string; wa: string; waText: string; waMsg: string; address: string };
+  /** Photo descriptions: what the (stock) photo shows; no districts until the owner's own photos arrive (spec 009). */
+  alts: { hero: string; services: string[]; guide: string[]; contact: string };
 };
 
 const trFaq = faqsFor('home').slice(0, 5).map(({ q, a }) => ({ q, a }));
@@ -54,6 +56,12 @@ const tr: Dict = {
   brand: 'Marka Adı',
   title: 'Cam Balkon, Isıcam ve Duşakabin | Esenyurt',
   description: 'Esenyurt, Beylikdüzü, Avcılar ve İstanbul Avrupa yakasında katlanır, sürme ve giyotin cam balkon, ısıcam, duşakabin ve cam balkon tamiri.',
+  alts: {
+    hero: 'Cam korkuluklu yüksek kat balkonu ve şehir manzarası',
+    services: ['Apartman cephesinde cam korkuluklu balkonlar', 'Beyaz çerçeveli çift camlı pencere', 'Mermer banyoda temperli cam duşakabin', 'Sürme cam kapı ve alüminyum ray detayı', 'Ahşap basamaklı merdivende cam korkuluk'],
+    guide: ['Apartman balkonlarında beyaz dikmeli cam korkuluk', 'Beyaz çerçeveli çift camlı pencere', 'Apartman cephesinde cam korkuluklu balkonlar', 'Mermer banyoda temperli cam duşakabin'],
+    contact: 'Apartman balkonlarında beyaz dikmeli cam korkuluk',
+  },
   ui: {
     skip: 'İçeriğe geç', ribbonB: 'Taslak önizleme.', ribbon: 'Fotoğraflar temsilidir, firma bilgileri onay bekliyor.',
     ribbonMore: ' Marka adı, rakamlar, fiyatlar ve yorumlar örnektir; kesik çizgili metinler firma tarafından onaylanacak.',
@@ -170,8 +178,14 @@ const tr: Dict = {
 const en: Dict = {
   lang: 'en', dir: 'ltr', locale: 'en_US',
   brand: 'Brand Name',
-  title: 'Glass Balconies, Double Glazing and Shower Screens | Esenyurt, Istanbul',
-  description: 'Folding, sliding and guillotine glass balconies, double glazing, shower enclosures and repairs in Esenyurt, Beylikdüzü, Avcılar and across the European side of Istanbul.',
+  title: 'Glass Balconies & Double Glazing | Esenyurt',
+  description: 'Folding, sliding and guillotine glass balconies, double glazing, shower screens and repairs in Esenyurt, Beylikdüzü, Avcılar and Istanbul\'s European side.',
+  alts: {
+    hero: 'High-rise balcony with a glass railing and a city view',
+    services: ['Apartment facade with glass-railed balconies', 'White-framed double-glazed window', 'Tempered glass shower screen in a marble bathroom', 'Sliding glass door and aluminium track detail', 'Glass railing on a staircase with wooden steps'],
+    guide: ['Glass railings with white posts on apartment balconies', 'White-framed double-glazed window', 'Apartment facade with glass-railed balconies', 'Tempered glass shower screen in a marble bathroom'],
+    contact: 'Glass railings with white posts on apartment balconies',
+  },
   ui: {
     skip: 'Skip to content', ribbonB: 'Draft preview.', ribbon: 'Photos are illustrative; company details are awaiting approval.',
     ribbonMore: ' Brand name, figures, prices and reviews are samples; underlined text will be confirmed by the company.',
@@ -293,8 +307,14 @@ const en: Dict = {
 const ar: Dict = {
   lang: 'ar', dir: 'rtl', locale: 'ar_AR',
   brand: 'اسم العلامة',
-  title: 'شرفات زجاجية وزجاج عازل وكبائن استحمام | إسنيورت، إسطنبول',
+  title: 'شرفات زجاجية وزجاج عازل | إسنيورت',
   description: 'شرفات زجاجية قابلة للطي والانزلاق والرفع (جيوتين)، زجاج عازل مزدوج، كبائن استحمام وصيانة في إسنيورت وبيليك دوزو وأفجيلار والجانب الأوروبي من إسطنبول.',
+  alts: {
+    hero: 'شرفة في طابق مرتفع بدرابزين زجاجي وإطلالة على المدينة',
+    services: ['واجهة عمارة بشرفات ذات درابزين زجاجي', 'نافذة بزجاج مزدوج وإطار أبيض', 'كابينة استحمام من الزجاج المقسّى في حمام رخامي', 'باب زجاجي منزلق وتفصيل السكة الألومنيوم', 'درابزين زجاجي على درج بدرجات خشبية'],
+    guide: ['درابزين زجاجي بقوائم بيضاء على شرفات عمارة', 'نافذة بزجاج مزدوج وإطار أبيض', 'واجهة عمارة بشرفات ذات درابزين زجاجي', 'كابينة استحمام من الزجاج المقسّى في حمام رخامي'],
+    contact: 'درابزين زجاجي بقوائم بيضاء على شرفات عمارة',
+  },
   ui: {
     skip: 'انتقل إلى المحتوى', ribbonB: 'نسخة تجريبية.', ribbon: 'الصور توضيحية، وبيانات الشركة بانتظار الموافقة.',
     ribbonMore: ' اسم العلامة والأرقام والأسعار والآراء أمثلة فقط، والنصوص المسطّرة ستؤكدها الشركة.',
@@ -416,8 +436,14 @@ const ar: Dict = {
 const ru: Dict = {
   lang: 'ru', dir: 'ltr', locale: 'ru_RU',
   brand: 'Название бренда',
-  title: 'Остекление балконов, стеклопакеты и душевые | Эсеньюрт, Стамбул',
-  description: 'Раздвижное, складное и гильотинное остекление балконов, стеклопакеты, душевые кабины и ремонт в Эсеньюрте, Бейликдюзю, Авджыларе и на европейской стороне Стамбула.',
+  title: 'Остекление балконов и душевые | Эсеньюрт',
+  description: 'Раздвижное, складное и гильотинное остекление балконов, стеклопакеты, душевые и ремонт в Эсеньюрте, Бейликдюзю, Авджыларе и на европейской стороне Стамбула.',
+  alts: {
+    hero: 'Балкон высокого этажа со стеклянным ограждением и видом на город',
+    services: ['Фасад дома с балконами со стеклянным ограждением', 'Окно со стеклопакетом в белой раме', 'Душевая перегородка из закалённого стекла в мраморной ванной', 'Раздвижная стеклянная дверь и алюминиевая направляющая', 'Стеклянное ограждение лестницы с деревянными ступенями'],
+    guide: ['Стеклянное ограждение с белыми стойками на балконах дома', 'Окно со стеклопакетом в белой раме', 'Фасад дома с балконами со стеклянным ограждением', 'Душевая перегородка из закалённого стекла в мраморной ванной'],
+    contact: 'Стеклянное ограждение с белыми стойками на балконах дома',
+  },
   ui: {
     skip: 'Перейти к содержанию', ribbonB: 'Черновик.', ribbon: 'Фото условные, данные компании ждут подтверждения.',
     ribbonMore: ' Название бренда, цифры, цены и отзывы — примеры; подчёркнутый текст подтвердит компания.',
